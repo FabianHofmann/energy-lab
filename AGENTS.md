@@ -1,0 +1,82 @@
+# AGENTS.md
+
+This workspace runs experiments that change several packages at once. It
+holds no package code. The code lives in `repos/`, one git submodule per
+upstream repository, and every change lands upstream as ordinary pull
+requests.
+
+## The stack
+
+| Package      | Path               | What it is                                   | Imports              |
+| ------------ | ------------------ | -------------------------------------------- | -------------------- |
+| `mathspec`   | `repos/mathspec`   | An optimisation model's spec as YAML         | nothing of the stack |
+| `linopy`     | `repos/linopy`     | Linear optimisation on labelled arrays       | `mathspec`           |
+| `datarecord` | `repos/datarecord` | Dimensioned attribute data with a schema     | `mathspec`, `pypsa`  |
+| `pypsa`      | `repos/PyPSA`      | Power system modelling, built on linopy      | `linopy`             |
+
+Where the packages touch:
+
+- `linopy` → `mathspec`: `linopy/spec/` builds a linopy model from a spec.
+- `pypsa` → `linopy`: `pypsa/optimization/` and `pypsa/_linopy_compat.py`.
+- `datarecord` → `mathspec`: `datarecord/schema/` takes its dtypes from mathspec.
+- `datarecord` → `pypsa`: `datarecord/tools/pypsa.py`, behind the `pypsa` extra.
+
+A change lands in this order: `mathspec` first, then `linopy` and
+`datarecord`, then `pypsa`. A package can only use what a merged change
+below it provides.
+
+## Rules
+
+- **Each repository's own rules apply inside it.** Before you change, commit
+  or open a PR in `repos/<name>`, read its `AGENTS.md` (`PyPSA` has none:
+  read its `CONTRIBUTING.md` and `.github/pull_request_template.md`). Where
+  those rules differ from this file, they win inside that repository.
+- **The workspace environment is for runs across packages.** `uv sync` at the
+  root installs all four packages as editable installs from `repos/`, so each
+  one sees the others at their checked-out commits. Run cross-package tests
+  from the root: `uv run pytest repos/linopy/test/...`. A repository's own
+  gates (lint, docs, full suite) run in that repository's own environment.
+- **The `spec` extras of `pypsa` and `linopy` are not installed.** They pin
+  `mathspec` to a git commit, and that clashes with the editable install.
+  The root `pyproject.toml` lists their other dependencies directly.
+- **Decisions are made upstream.** An experiment ends in a proposal: an
+  upstream issue, a DEP in `datarecord`, or PRs. The argument goes there,
+  not only into this workspace.
+
+## Experiments
+
+An experiment answers one question across packages. Its name is a short
+slug, such as `spec-to-pypsa`.
+
+| Thing                         | Where                                           |
+| ----------------------------- | ----------------------------------------------- |
+| The combination of commits    | workspace branch `exp/<slug>`                   |
+| The code in each package      | branch `exp/<slug>` in each repository it uses |
+| The question, results, plan   | `experiments/<slug>.md` on `exp/<slug>`         |
+| The list of all experiments   | `experiments/README.md` on `main`               |
+
+Start one:
+
+```bash
+git switch -c exp/<slug>
+cd repos/<name> && git switch -c exp/<slug> && cd -   # for each repository it touches
+git config -f .gitmodules submodule.<name>.branch exp/<slug>
+cp experiments/_template.md experiments/<slug>.md
+```
+
+Then add a row to `experiments/README.md` on `main`.
+
+While you work, commit inside the repository first, push its branch, then
+commit the new submodule pointer in the workspace. A workspace commit then
+names one exact combination of upstream commits, which anyone can check out
+with `git switch exp/<slug> && git submodule update`.
+
+Show what is checked out where:
+
+```bash
+git submodule foreach --quiet 'echo "$name: $(git branch --show-current) $(git rev-parse --short HEAD)"'
+```
+
+End one: fill in the result and the landing plan in `experiments/<slug>.md`,
+and set its status in `experiments/README.md`. The landing plan lists the
+upstream PRs in landing order, and names the pins each one must bump.

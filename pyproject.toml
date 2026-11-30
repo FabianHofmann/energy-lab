@@ -1,0 +1,23 @@
+[project]
+name = "energy-stack-lab"
+version = "0"
+requires-python = ">=3.12"
+dependencies = [
+  "pypsa",
+  "linopy",
+  "datarecord[pypsa]",
+  "mathspec",
+  "highspy",
+  "pyarrow",
+  "pyyaml",
+  "pytest",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pypsa = { path = "repos/PyPSA", editable = true }
+linopy = { path = "repos/linopy", editable = true }
+datarecord = { path = "repos/datarecord", editable = true }
+mathspec = { path = "repos/mathspec", editable = true }
