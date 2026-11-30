@@ -9,7 +9,7 @@
 [submodule "datarecord"]
 	path = repos/datarecord
 	url = https://github.com/energy-models/datarecord.git
-	branch = main
+	branch = claude/loving-franklin-9ebc0i
 [submodule "mathspec"]
 	path = repos/mathspec
 	url = https://github.com/energy-models/mathspec.git
