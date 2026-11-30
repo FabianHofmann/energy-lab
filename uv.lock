@@ -1513,6 +1513,8 @@ requires-dist = [
     { name = "highspy" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.1.1" },
     { name = "linopy", specifier = ">=0.10.0" },
+    { name = "linopy", marker = "extra == 'spec'", git = "https://github.com/PyPSA/linopy.git?rev=bec6acf912fa1972853be6ab6e8f4446ded8ef75" },
+    { name = "mathspec", marker = "python_full_version >= '3.12' and extra == 'spec'", git = "https://github.com/energy-models/mathspec.git?rev=1ea31a70c18634892dede4258aa4c2ca2a07f264" },
     { name = "matplotlib" },
     { name = "mkdocs-autolinks-plugin", marker = "extra == 'docs'" },
     { name = "mkdocs-ezlinks-plugin", marker = "extra == 'docs'" },
@@ -1550,6 +1552,7 @@ requires-dist = [
     { name = "python-calamine", marker = "extra == 'docs'" },
     { name = "python-calamine", marker = "extra == 'excel'" },
     { name = "python-dotenv", marker = "extra == 'dotenv'" },
+    { name = "pyyaml", marker = "extra == 'spec'" },
     { name = "rapidfuzz", specifier = ">=3.9.0" },
     { name = "reuse", marker = "extra == 'dev'", specifier = ">=5.1.1" },
     { name = "ruff", marker = "extra == 'dev'" },
@@ -1565,7 +1568,7 @@ requires-dist = [
     { name = "validators" },
     { name = "xarray" },
 ]
-provides-extras = ["hdf5", "cartopy", "excel", "gurobipy", "cloudpath", "dotenv", "tsam", "test", "dev", "docs"]
+provides-extras = ["hdf5", "cartopy", "excel", "gurobipy", "cloudpath", "dotenv", "tsam", "spec", "test", "dev", "docs"]
 
 [[package]]
 name = "pytest"
