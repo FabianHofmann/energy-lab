@@ -1,6 +1,6 @@
 # spec-build
 
-Status: running
+Status: answered
 
 ## Question
 
@@ -30,7 +30,7 @@ mathspec pin, and mathspec changes only one line in `src/`
 | ---------------------------------------------------------------------------------- | ----------------------------------- |
 | linopy `test/test_spec_*.py`                                                       | 757 passed, 7 skipped               |
 | PyPSA `test_optimization_spec_equivalence.py`, `test_optimization_formulation.py` | 33 passed, 1 xfailed (the known one) |
-| PyPSA full suite, `PYPSA_PARAMS__OPTIMIZE__FORMULATION=spec`                       | PENDING                             |
+| PyPSA full suite, `PYPSA_PARAMS__OPTIMIZE__FORMULATION=spec`                       | 3028 passed, 3 failed, 2 errors     |
 | datarecord full suite, before the fix                                              | 304 errors and failures             |
 | datarecord full suite, after the fix                                               | 880 passed, 1 failed, 1 error       |
 
@@ -43,6 +43,16 @@ mathspec pin, and mathspec changes only one line in `src/`
   which the test does not expect.
 - The one error, `tests/test_store.py`, is a missing `botocore` in the
   workspace environment.
+- The three PyPSA failures are in `test_composites.py`, which PR 2128 adds.
+  `pypsa/composites.py:432` calls `DataFrame.drop(..., inplace=True)`, which
+  pandas 3.1 deprecates, and the suite turns the warning into an error.
+  PyPSA's own lock holds pandas 3.0.5, so its CI does not see this; the
+  workspace has pandas 3.1.2.
+- The two PyPSA errors are a missing `pypower` in the workspace environment.
+
+The answer: yes. The spec build of PR 2128 works with linopy `master` and
+mathspec `main`. Two changes are needed around it, neither caused by the
+new pins.
 
 ## Landing plan
 
@@ -51,4 +61,5 @@ mathspec pin, and mathspec changes only one line in `src/`
 2. `pypsa`: PR 2128 bumps the `spec` extra to linopy `bec6acf` and mathspec
    `1ea31a7`. Before merging, it needs a mathspec release and a linopy release
    with `Model.from_spec` (PyPI has mathspec `0.5.0a1` and linopy `0.10.1`;
-   `0.10.1` has no `from_spec`).
+   `0.10.1` has no `from_spec`). It should also drop `inplace=True` at
+   `pypsa/composites.py:432`, so that it works with pandas 3.1.
