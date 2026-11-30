@@ -267,7 +267,7 @@ wheels = [
 ]
 
 [[package]]
-name = "energy-stack-lab"
+name = "energy-lab"
 version = "0"
 source = { virtual = "." }
 dependencies = [

@@ -1,4 +1,4 @@
-# energy-stack-lab
+# energy-lab
 
 A workspace for experiments that change several packages of the PyPSA stack
 at once: [mathspec](https://github.com/energy-models/mathspec),
@@ -10,8 +10,8 @@ upstream pull requests. No package code lives here.
 ## Set up
 
 ```bash
-git clone --recurse-submodules https://github.com/FabianHofmann/energy-stack-lab
-cd energy-stack-lab
+git clone --recurse-submodules https://github.com/FabianHofmann/energy-lab
+cd energy-lab
 uv sync
 ```
 
