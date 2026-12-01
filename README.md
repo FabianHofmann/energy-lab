@@ -7,6 +7,26 @@ at once: [mathspec](https://github.com/energy-models/mathspec),
 [PyPSA](https://github.com/PyPSA/PyPSA). Each experiment ends in a plan of
 upstream pull requests. No package code lives here.
 
+## Goals
+
+Every experiment tests the stack against three goals:
+
+1. **Strict separation of responsibilities.** Each package owns one thing
+   and knows nothing it does not need.
+2. **Lean data pipelines.** Data crosses each package boundary once, in one
+   format, with no detour.
+3. **Clear compatibility layers.** Each boundary between two packages is one
+   public, documented and tested interface, used the same way on both sides.
+
+What each package owns:
+
+| Package      | Owns                                                 | Does not own                 |
+| ------------ | ---------------------------------------------------- | ---------------------------- |
+| `mathspec`   | what a model means, and which tables it needs        | data, building, solving      |
+| `datarecord` | storing, versioning and serving data                 | model building, domain logic |
+| `linopy`     | building and solving a model from a spec and tables  | storage, domain logic        |
+| `pypsa`      | the power-system domain: its spec and its user API   | storage, solver internals    |
+
 ## Set up
 
 ```bash
