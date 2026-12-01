@@ -11,8 +11,8 @@ and mathspec `main`, and does the rest of the stack still work against it?
 
 | Repository | Branch                          | Commit     | Why it changes                                                        |
 | ---------- | ------------------------------- | ---------- | --------------------------------------------------------------------- |
-| PyPSA      | `claude/loving-franklin-9ebc0i` | `080b31c1` | PR 2128 (`496a8f6e`), with the `spec` extra pinned to the two heads   |
-| datarecord | `claude/loving-franklin-9ebc0i` | `c726447`  | the PyPSA tool no longer imports `_CLASS_MAPPING`, which PR 2128 drops |
+| PyPSA      | `claude/loving-franklin-9ebc0i` | `001d80f9` | PR 2128 (`496a8f6e`), the `spec` extra pinned to the two heads, the pandas 3.1 fix |
+| datarecord | `claude/loving-franklin-9ebc0i` | `64c6be2`  | the PyPSA tool no longer imports `_CLASS_MAPPING`, which PR 2128 drops |
 | linopy     | `master`                        | `bec6acf`  | unchanged; it already pins mathspec `1ea31a7`                         |
 | mathspec   | `main`                          | `1ea31a7`  | unchanged                                                             |
 
@@ -56,10 +56,13 @@ new pins.
 
 ## Landing plan
 
-1. `datarecord`: stop using `_CLASS_MAPPING` (`c726447`). This must land
+1. `datarecord`: stop using `_CLASS_MAPPING`, energy-models/datarecord#184. This must land
    before or with PR 2128, and it also works on PyPSA `master`.
 2. `pypsa`: PR 2128 bumps the `spec` extra to linopy `bec6acf` and mathspec
    `1ea31a7`. Before merging, it needs a mathspec release and a linopy release
    with `Model.from_spec` (PyPI has mathspec `0.5.0a1` and linopy `0.10.1`;
    `0.10.1` has no `from_spec`). It should also drop `inplace=True` at
-   `pypsa/composites.py:432`, so that it works with pandas 3.1.
+   `pypsa/composites.py:432`, so that it works with pandas 3.1. Both changes
+   are on PyPSA branch `claude/loving-franklin-9ebc0i` (`080b31c1`,
+   `001d80f9`), on top of the PR head `496a8f6e`; the test of the fix:
+   `test_composites.py`, 77 passed with both formulations.
