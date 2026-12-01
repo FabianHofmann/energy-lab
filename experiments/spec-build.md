@@ -12,7 +12,7 @@ and mathspec `main`, and does the rest of the stack still work against it?
 | Repository | Branch                          | Commit     | Why it changes                                                        |
 | ---------- | ------------------------------- | ---------- | --------------------------------------------------------------------- |
 | PyPSA      | `claude/loving-franklin-9ebc0i` | `001d80f9` | PR 2128 (`496a8f6e`), the `spec` extra pinned to the two heads, the pandas 3.1 fix |
-| datarecord | `claude/loving-franklin-9ebc0i` | `a777f32`  | the PyPSA tool no longer imports `_CLASS_MAPPING`, which PR 2128 drops |
+| datarecord | `claude/loving-franklin-9ebc0i` | `bdd41f3`  | the PyPSA tool no longer imports `_CLASS_MAPPING`, which PR 2128 drops |
 | linopy     | `master`                        | `bec6acf`  | unchanged; it already pins mathspec `1ea31a7`                         |
 | mathspec   | `main`                          | `1ea31a7`  | unchanged                                                             |
 
