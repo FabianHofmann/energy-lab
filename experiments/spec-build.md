@@ -56,11 +56,11 @@ new pins.
 
 ## Landing plan
 
-1. `pypsa`: make `component_class`, `Multiport` and `unsuffixed_attrs` public,
+1. `pypsa`: make `COMPONENT_CLASSES`, `Multiport` and `unsuffixed_attrs` public,
    PyPSA/PyPSA#2231. A reviewer of datarecord#184 found the name rule there
    too arcane; public names remove datarecord's last PyPSA internals.
 2. `datarecord`: stop using PyPSA internals, energy-models/datarecord#184.
-   It moves to the names of #2231 once a PyPSA release has them (`f5c71f8`,
+   It moves to the names of #2231 once a PyPSA release has them (`8c03906`,
    datarecord branch `claude/loving-franklin-9ebc0i-public-names`). It must
    land before or with PR 2128.
 3. `pypsa`: PR 2128 bumps the `spec` extra to linopy `bec6acf` and mathspec
