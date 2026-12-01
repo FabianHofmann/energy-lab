@@ -54,8 +54,11 @@ issue in this repository. The experiment's name is a short slug, such as
 | The question                  | an issue in this repository                     |
 | The combination of commits    | workspace branch `exp/<slug>`                   |
 | The code in each package      | branch `exp/<slug>` in each repository it uses |
-| The result and follow-ups     | `experiments/<slug>.md` on `exp/<slug>`         |
+| The result and follow-ups     | `experiments/<slug>.md`, on `main` once answered |
 | The list of all experiments   | `experiments/README.md` on `main`               |
+
+Before you start one, read the reports in `experiments/` and the issues
+labelled with the packages it touches.
 
 Start one:
 
@@ -84,3 +87,12 @@ End one: fill in the result and the follow-ups in `experiments/<slug>.md`,
 and set its status in `experiments/README.md`. The follow-ups list the
 upstream PRs in landing order, with the pins each one must bump, and the new
 issues the experiment opened. The issue closes when its follow-ups are done.
+
+Then move the report to `main`, in a PR that changes only the report and its
+row. The copy on `main` is final; `exp/<slug>` keeps the submodule pointers
+and any scripts, so the runs stay reproducible.
+
+```bash
+git switch -c <branch> origin/main
+git checkout origin/exp/<slug> -- experiments/<slug>.md
+```
