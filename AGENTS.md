@@ -45,14 +45,16 @@ below it provides.
 
 ## Experiments
 
-An experiment answers one question across packages. Its name is a short
-slug, such as `spec-to-pypsa`.
+An experiment answers one question across packages. The question is an
+issue in this repository. The experiment's name is a short slug, such as
+`spec-to-pypsa`.
 
 | Thing                         | Where                                           |
 | ----------------------------- | ----------------------------------------------- |
+| The question                  | an issue in this repository                     |
 | The combination of commits    | workspace branch `exp/<slug>`                   |
 | The code in each package      | branch `exp/<slug>` in each repository it uses |
-| The question, results, plan   | `experiments/<slug>.md` on `exp/<slug>`         |
+| The result and follow-ups     | `experiments/<slug>.md` on `exp/<slug>`         |
 | The list of all experiments   | `experiments/README.md` on `main`               |
 
 Start one:
@@ -64,7 +66,8 @@ git config -f .gitmodules submodule.<name>.branch exp/<slug>
 cp experiments/_template.md experiments/<slug>.md
 ```
 
-Then add a row to `experiments/README.md` on `main`.
+Name the issue in the record, then add a row to `experiments/README.md` on
+`main`.
 
 While you work, commit inside the repository first, push its branch, then
 commit the new submodule pointer in the workspace. A workspace commit then
@@ -77,6 +80,7 @@ Show what is checked out where:
 git submodule foreach --quiet 'echo "$name: $(git branch --show-current) $(git rev-parse --short HEAD)"'
 ```
 
-End one: fill in the result and the landing plan in `experiments/<slug>.md`,
-and set its status in `experiments/README.md`. The landing plan lists the
-upstream PRs in landing order, and names the pins each one must bump.
+End one: fill in the result and the follow-ups in `experiments/<slug>.md`,
+and set its status in `experiments/README.md`. The follow-ups list the
+upstream PRs in landing order, with the pins each one must bump, and the new
+issues the experiment opened. The issue closes when its follow-ups are done.
