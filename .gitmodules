@@ -1,7 +1,7 @@
 [submodule "PyPSA"]
 	path = repos/PyPSA
 	url = https://github.com/PyPSA/PyPSA.git
-	branch = master
+	branch = exp/spec-on-datarecord-backend
 [submodule "linopy"]
 	path = repos/linopy
 	url = https://github.com/PyPSA/linopy.git

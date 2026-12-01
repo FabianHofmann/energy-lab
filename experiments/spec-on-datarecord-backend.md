@@ -14,9 +14,13 @@ memory?
 | Repository | Branch | Commit | Why it changes |
 | ---------- | ------ | ------ | -------------- |
 | PyPSA | `exp/spec-on-datarecord-backend` | `94e5f3e9` | PR 2128 (`2c2ed6f8`) merged with the backend (`lkstrp/datarecord-backend`, `3d44bba9`), the relation reader, integer snapshots, fixes for the merge |
-| linopy | – | `4e78d4e` | unchanged; the pin of PR 2128 |
-| mathspec | – | `v0.5.0a1` | unchanged |
-| datarecord | – | `v0.1.0a2` | unchanged |
+| linopy | `master` | `bec6acf` | unchanged |
+| mathspec | `main` | `1ea31a7` | unchanged |
+| datarecord | `main` | `c726447` | unchanged |
+
+The measurements below ran in PyPSA's own environment, with linopy
+`4e78d4e` (the pin of PR 2128), mathspec `0.5.0a1` and datarecord `0.1.0a2`.
+The tests also pass in this workspace at the commits above.
 
 The PyPSA commits on top of the merge `eaa7429f`:
 
@@ -50,6 +54,24 @@ PyPSA full suite on `94e5f3e9`, PyPSA's own environment: 3744 passed,
 1 failed, 565 skipped, 2 xfailed. The failure,
 `test_optimization_scaling.py::test_scaling_policy[multi_period-create-kwargs6]`,
 fails on `2c2ed6f8` too.
+
+| Run (workspace environment) | Result |
+| --------------------------- | ------ |
+| PyPSA `test_spec_record_direct.py` | 38 passed |
+| PyPSA `test_registries.py` | 80 passed, 16 skipped |
+| PyPSA `test_optimization_spec_equivalence.py`, `test_optimization_formulation.py` | 33 passed, 1 xfailed |
+| PyPSA `test_io_datarecord*.py` | 375 passed, 59 skipped |
+| linopy `test/test_spec_*.py` | 757 passed, 7 skipped |
+| PyPSA full suite | 3717 passed, 4 failed, 459 skipped, 2 xfailed, 2 errors |
+
+- Three failures are in `test_composites.py`: `pypsa/composites.py:432`
+  passes `inplace=True`, which pandas 3.1 deprecates. The workspace has
+  pandas 3.1.2, PyPSA's lock 3.0.5; with 3.0.5 the file passes. The line
+  comes from PR 2128, and spec-build already proposes the fix.
+- The fourth is the scaling failure above.
+- The two errors are a missing `pypower` in the workspace environment.
+- The workspace collects fewer tests: `test_docs.py` finds no `docs/` from
+  the workspace root, and `sklearn` is missing.
 
 ### Unchanged spec build on a lazy network
 
