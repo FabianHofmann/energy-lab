@@ -56,14 +56,17 @@ new pins.
 
 ## Landing plan
 
-1. `pypsa`: make `COMPONENT_CLASSES`, `Multiport` and `unsuffixed_attrs` public,
-   PyPSA/PyPSA#2231. A reviewer of datarecord#184 found the name rule there
-   too arcane; public names remove datarecord's last PyPSA internals.
-2. `datarecord`: stop using PyPSA internals, energy-models/datarecord#184.
-   It moves to the names of #2231 once a PyPSA release has them (`8c03906`,
-   datarecord branch `claude/loving-franklin-9ebc0i-public-names`). It must
-   land before or with PR 2128.
-3. `pypsa`: PR 2128 bumps the `spec` extra to linopy `bec6acf` and mathspec
+1. Open: how datarecord's PyPSA tool survives PR 2128, which removes
+   `pypsa.components.legacy._CLASS_MAPPING`. Two attempts were closed:
+   - energy-models/datarecord#184 derived the class from the list name; a
+     reviewer found that too arcane.
+   - PyPSA/PyPSA#2231 made `COMPONENT_CLASSES`, `Multiport` and
+     `unsuffixed_attrs` public; a reviewer asked to move the tool into PyPSA
+     instead. The switch to those names stays on datarecord branch
+     `claude/loving-franklin-9ebc0i-public-names` (`8c03906`), and the PyPSA
+     side on `claude/loving-franklin-9ebc0i-public-names` (`47312f18`).
+   This must be settled before or with PR 2128.
+2. `pypsa`: PR 2128 bumps the `spec` extra to linopy `bec6acf` and mathspec
    `1ea31a7`. Before merging, it needs a mathspec release and a linopy release
    with `Model.from_spec` (PyPI has mathspec `0.5.0a1` and linopy `0.10.1`;
    `0.10.1` has no `from_spec`). It should also drop `inplace=True` at
