@@ -1,0 +1,353 @@
+"""Does the record path save time or memory? Sweep size and density.
+
+    uv run python experiments/spec-on-record/sweep.py check
+    uv run python experiments/spec-on-record/sweep.py sweep [--runs 3] [--work DIR]
+    uv run python experiments/spec-on-record/sweep.py profile BUSES SNAPSHOTS [--out DIR]
+
+`check` asserts the three builds equal at 10 x 48 for every density. `sweep`
+writes each record once, then times each build in a fresh process and
+appends to `sweep.json`. Paths:
+
+- A: the synthetic network in memory, `create_model`.
+- B: `pypsa.Network(record)`, `create_model`.
+- C: as B, inside `record.direct()`.
+
+Every build is spec formulation, `create_model(consistency_check=False)`, no solve.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import resource
+import shutil
+import subprocess
+import sys
+import time
+import warnings
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "sweep.json"
+PATHS = ("A", "B", "C")
+SIZES = [(10, 168), (50, 730), (100, 1460), (300, 2190), (300, 4380)]
+DENSITY_SIZE = (100, 1460)
+TIMEOUT = 3600
+
+
+def rss_mb() -> float:
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmRSS:"):
+            return int(line.split()[1]) / 1024
+    raise RuntimeError("no VmRSS in /proc/self/status")
+
+
+def peak_mb() -> float:
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+
+
+def quiet() -> None:
+    warnings.simplefilter("ignore")
+    logging.disable(logging.WARNING)
+
+
+def imports() -> None:
+    sys.path.insert(0, str(HERE))
+    import datarecord  # noqa: F401
+    import duckdb  # noqa: F401
+    import linopy  # noqa: F401
+    import pypsa
+    import synthetic  # noqa: F401
+    from pypsa.optimization.spec import record  # noqa: F401
+
+    pypsa.options.params.optimize.formulation = "spec"
+
+
+def load(path: str, buses: int, snapshots: int, density: str, store: Path):
+    import pypsa
+    from synthetic import network
+
+    return network(buses, snapshots, density) if path == "A" else pypsa.Network(store)
+
+
+def build(path: str, n) -> None:
+    from pypsa.optimization.spec.record import direct
+
+    if path == "C":
+        with direct():
+            n.optimize.create_model(consistency_check=False)
+    else:
+        n.optimize.create_model(consistency_check=False)
+
+
+def child(
+    path: str, buses: int, snapshots: int, density: str, store: Path
+) -> dict[str, Any]:
+    quiet()
+    t0 = time.perf_counter()
+    imports()
+    t1 = time.perf_counter()
+    rss_import = rss_mb()
+    n = load(path, buses, snapshots, density, store)
+    t2 = time.perf_counter()
+    rss_load = rss_mb()
+    build(path, n)
+    t3 = time.perf_counter()
+    peak = peak_mb()
+    return {
+        "import_s": t1 - t0,
+        "load_s": t2 - t1,
+        "build_s": t3 - t2,
+        "rss_import_mb": rss_import,
+        "rss_load_mb": rss_load,
+        "peak_mb": peak,
+        "build_mb": peak - rss_import,
+        "nvars": int(n.model.nvars),
+        "ncons": int(n.model.ncons),
+    }
+
+
+def export(buses: int, snapshots: int, density: str, store: Path) -> dict[str, Any]:
+    quiet()
+    imports()
+    from synthetic import network
+
+    t0 = time.perf_counter()
+    n = network(buses, snapshots, density)
+    t1 = time.perf_counter()
+    n.export_to_datarecord(store)
+    t2 = time.perf_counter()
+    size = sum(f.stat().st_size for f in store.rglob("*") if f.is_file())
+    return {"generate_s": t1 - t0, "export_s": t2 - t1, "record_mb": size / 2**20}
+
+
+def spawn(args: list[str]) -> dict[str, Any]:
+    cmd = [sys.executable, __file__, *args]
+    try:
+        proc = subprocess.run(
+            cmd, capture_output=True, text=True, timeout=TIMEOUT, check=False
+        )
+    except subprocess.TimeoutExpired:
+        return {"error": f"timeout after {TIMEOUT} s"}
+    if proc.returncode != 0:
+        return {"error": f"exit {proc.returncode}", "stderr": proc.stderr[-3000:]}
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
+def point(
+    buses: int, snapshots: int, density: str, runs: int, work: Path
+) -> dict[str, Any]:
+    store = work / f"{density}-{buses}x{snapshots}"
+    shutil.rmtree(store, ignore_errors=True)
+    res: dict[str, Any] = {"buses": buses, "snapshots": snapshots, "density": density}
+    res["export"] = spawn(["_export", str(buses), str(snapshots), density, str(store)])
+    res["runs"] = {p: [] for p in PATHS}
+    for i in range(runs):
+        for p in PATHS:
+            if p != "A" and "error" in res["export"]:
+                continue
+            r = spawn(["_child", p, str(buses), str(snapshots), density, str(store)])
+            res["runs"][p].append(r)
+            msg = (
+                r.get("error") or f"build {r['build_s']:.1f}s peak {r['peak_mb']:.0f}MB"
+            )
+            print(f"{density} {buses}x{snapshots} {p} run{i}: {msg}", flush=True)
+    shutil.rmtree(store, ignore_errors=True)
+    return res
+
+
+def sweep(runs: int, work: Path) -> None:
+    work.mkdir(parents=True, exist_ok=True)
+    done = json.loads(OUT.read_text()) if OUT.exists() else []
+    have = {(d["buses"], d["snapshots"], d["density"]) for d in done}
+    points = [(b, s, "series") for b, s in SIZES]
+    points += [(*DENSITY_SIZE, d) for d in ("broadcast", "sparse")]
+    for b, s, d in points:
+        if (b, s, d) in have:
+            continue
+        done.append(point(b, s, d, runs, work))
+        OUT.write_text(json.dumps(done, indent=1) + "\n")
+        if any("error" in r for rs in done[-1]["runs"].values() for r in rs):
+            print(f"{d} {b}x{s}: failure recorded", flush=True)
+
+
+def check() -> None:
+    import tempfile
+    from collections import Counter
+
+    quiet()
+    imports()
+    import pypsa
+    from linopy.testing import assert_model_equal
+    from pypsa.optimization.spec.record import direct
+    from synthetic import DENSITIES, network
+
+    tmp = Path(tempfile.mkdtemp())
+    for density in DENSITIES:
+        a = network(10, 48, density)
+        a.export_to_datarecord(tmp / density)
+        a.optimize.create_model(consistency_check=False)
+        b = pypsa.Network(tmp / density)
+        b.optimize.create_model(consistency_check=False)
+        c = pypsa.Network(tmp / density)
+        with direct() as reads:
+            c.optimize.create_model(consistency_check=False)
+        for name, m in (("B", b.model), ("C", c.model)):
+            assert_model_equal(a.model, m)
+            print(f"{density}: A == {name}")
+        reasons = Counter(reads.pandas.values())
+        print(f"{density}: {len(reads.direct)} keys direct, pandas {dict(reasons)}")
+    shutil.rmtree(tmp)
+
+
+def profile(buses: int, snapshots: int, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    store = out / f"series-{buses}x{snapshots}"
+    shutil.rmtree(store, ignore_errors=True)
+    print(spawn(["_export", str(buses), str(snapshots), "series", str(store)]))
+    for p in ("B", "C"):
+        dump = out / f"profile-{p}-{buses}x{snapshots}.prof"
+        print(
+            p, spawn(["_profile", p, str(buses), str(snapshots), str(store), str(dump)])
+        )
+    shutil.rmtree(store)
+
+
+def _profile(
+    path: str, buses: int, snapshots: int, store: Path, dump: Path
+) -> dict[str, Any]:
+    import cProfile
+
+    quiet()
+    imports()
+    n = load(path, buses, snapshots, "series", store)
+    prof = cProfile.Profile()
+    t0 = time.perf_counter()
+    prof.runcall(build, path, n)
+    prof.dump_stats(dump)
+    return {"profiled_build_s": time.perf_counter() - t0, "dump": str(dump)}
+
+
+LAYERS = (
+    ("repos/PyPSA/", "pypsa"),
+    ("repos/datarecord/", "datarecord+duckdb"),
+    ("duckdb", "datarecord+duckdb"),
+    ("repos/linopy/", "linopy"),
+    ("repos/mathspec/", "mathspec"),
+    ("xarray", "xarray"),
+    ("polars", "polars"),
+    ("pandas", "pandas"),
+    ("numpy", "numpy"),
+)
+
+
+def layer(file: str, name: str) -> str:
+    where = f"{file} {name}"
+    return next((lab for key, lab in LAYERS if key in where), "other")
+
+
+def summarise(dump: Path, top: int) -> None:
+    import pstats
+
+    stats = pstats.Stats(str(dump)).stats
+    total = max(ct for _, _, _, ct, _ in stats.values())
+    own: dict[str, float] = {}
+    rows = []
+    for (file, line, name), (_, calls, tt, ct, _) in stats.items():
+        lab = layer(file, name)
+        own[lab] = own.get(lab, 0.0) + tt
+        short = file.split("/repos/")[-1].split("site-packages/")[-1]
+        rows.append((ct, tt, calls, lab, f"{short}:{line}({name})"))
+    print(f"## {dump.name}: {total:.1f} s\n\nself time by layer:")
+    for lab, tt in sorted(own.items(), key=lambda x: -x[1]):
+        print(f"  {lab:20s} {tt:7.1f} s  {100 * tt / total:5.1f} %")
+    print("\ntop cumulative:")
+    for ct, tt, calls, lab, where in sorted(rows, reverse=True)[:top]:
+        print(f"  {ct:7.1f} {tt:7.1f} {calls:8d}  {lab:18s} {where}")
+
+
+def report() -> None:
+    def best(runs: list[dict], key: str) -> str:
+        ok = [r[key] for r in runs if "error" not in r]
+        return f"{min(ok):.1f}" if ok else "fail"
+
+    print(
+        "| buses x snapshots | density | vars | export s | open s | "
+        + " | ".join(f"{p} build s" for p in PATHS)
+        + " | "
+        + " | ".join(f"{p} build MB" for p in PATHS)
+        + " | "
+        + " | ".join(f"{p} load MB" for p in PATHS)
+        + " |"
+    )
+    print("|" + " --- |" * 14)
+    for d in json.loads(OUT.read_text()):
+        runs = d["runs"]
+        ok = [r for rs in runs.values() for r in rs if "error" not in r]
+        nvars = f"{ok[0]['nvars'] / 1e6:.2f} M" if ok else "-"
+        load_mb = {
+            p: [
+                {"x": r["rss_load_mb"] - r["rss_import_mb"]}
+                for r in runs[p]
+                if "error" not in r
+            ]
+            for p in PATHS
+        }
+        cells = [
+            f"{d['buses']} x {d['snapshots']}",
+            d["density"],
+            nvars,
+            f"{d['export'].get('export_s', float('nan')):.1f}",
+            best(runs["B"], "load_s"),
+            *(best(runs[p], "build_s") for p in PATHS),
+            *(best(runs[p], "build_mb") for p in PATHS),
+            *(best(load_mb[p], "x") for p in PATHS),
+        ]
+        print("| " + " | ".join(cells) + " |")
+
+
+def main() -> None:
+    if sys.argv[1] == "_child":
+        path, b, s, d, store = sys.argv[2:]
+        print(json.dumps(child(path, int(b), int(s), d, Path(store))))
+        return
+    if sys.argv[1] == "_profile":
+        p, b, s, store, dump = sys.argv[2:]
+        print(json.dumps(_profile(p, int(b), int(s), Path(store), Path(dump))))
+        return
+    if sys.argv[1] == "_export":
+        b, s, d, store = sys.argv[2:]
+        print(json.dumps(export(int(b), int(s), d, Path(store))))
+        return
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("check")
+    sw = sub.add_parser("sweep")
+    sw.add_argument("--runs", type=int, default=3)
+    sw.add_argument("--work", type=Path, default=Path("/tmp/spec-on-record-sweep"))
+    pr = sub.add_parser("profile")
+    pr.add_argument("buses", type=int)
+    pr.add_argument("snapshots", type=int)
+    pr.add_argument("--out", type=Path, default=Path("/tmp/spec-on-record-sweep"))
+    sub.add_parser("report")
+    sm = sub.add_parser("summarise")
+    sm.add_argument("dumps", type=Path, nargs="+")
+    sm.add_argument("--top", type=int, default=25)
+    args = parser.parse_args()
+    if args.cmd == "check":
+        check()
+    elif args.cmd == "sweep":
+        sweep(args.runs, args.work)
+    elif args.cmd == "profile":
+        profile(args.buses, args.snapshots, args.out)
+    elif args.cmd == "report":
+        report()
+    else:
+        for dump in args.dumps:
+            summarise(dump, args.top)
+
+
+if __name__ == "__main__":
+    main()
