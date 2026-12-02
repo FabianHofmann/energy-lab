@@ -5,7 +5,7 @@
 [submodule "linopy"]
 	path = repos/linopy
 	url = https://github.com/PyPSA/linopy.git
-	branch = master
+	branch = exp/spec-on-record
 [submodule "datarecord"]
 	path = repos/datarecord
 	url = https://github.com/energy-models/datarecord.git
