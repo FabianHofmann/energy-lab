@@ -43,6 +43,21 @@ below it provides.
   upstream issue, a DEP in `datarecord`, or PRs. The argument goes there,
   not only into this workspace.
 
+## Agents and context
+
+The main thread holds decisions and results, not source code.
+
+- Reading code to answer a question goes to an Explore agent. Ask the question; it
+  returns the answer with `file:line` references, at most about 30 lines.
+- Each step of an experiment that writes code or runs things goes to its own agent:
+  the merge, the suite comparison, the baseline, the direct path, the sweeps. Give it
+  the goal, the branch and what is already known. It returns a table and the
+  commits it made.
+- Steps that do not depend on each other run in parallel.
+- Never print a file of more than 100 lines, or a diff of more than 50, in the main
+  thread. Grep for what you need. Long runs write to a log, and you read only the
+  summary lines.
+
 ## Experiments
 
 An experiment answers one question across packages. The question is an
