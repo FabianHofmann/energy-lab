@@ -271,10 +271,10 @@ path itself (`record.py`) is not proposed for merge: it costs more than it
 saves today (F8, F9).
 
 1. `mathspec`: nothing.
-2. `linopy`: the object-index fix, from `658bed03` (P?). No pin bump; the
+2. `linopy`: the object-index fix, from `658bed03` (PyPSA/linopy#1224). No pin bump; the
    `spec` extra already pins mathspec `1ea31a70`.
 3. `linopy`: a parameter table may leave out a constant dim, from
-   `206f3f4e` (P?). No pin bump.
+   `206f3f4e` (PyPSA/linopy#1225). No pin bump.
 4. `datarecord`: `tools/pypsa.py` reads `pypsa.components.port_table`
    instead of `_unsuffixed_attrs` (F10). It must land with
    PyPSA/PyPSA#2230, or the tool goes to PyPSA for good (#9). No pin bump;
@@ -294,9 +294,9 @@ saves today (F8, F9).
 
 New issues:
 
-- P?: PyPSA/linopy, bug: a table against an object index of `Timestamp`s
+- PyPSA/linopy#1224, bug: a table against an object index of `Timestamp`s
   or ints fails.
-- P?: PyPSA/linopy, proposal: let a spec parameter table omit a declared
+- PyPSA/linopy#1225, proposal: let a spec parameter table omit a declared
   dim and broadcast.
 
 ## Against spec-on-datarecord-backend
