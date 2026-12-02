@@ -1,6 +1,6 @@
 # spec-on-record
 
-Status: running
+Status: answered
 
 Issue: #15
 
@@ -11,16 +11,314 @@ record, and where can it skip pandas and give linopy the record's tables
 directly? Which interfaces make that possible, which are missing, and does
 it save time or memory?
 
+## Answer
+
+- **Yes, it reads a lazy record.** All 24 PyPSA spec test cases build a
+  model equal to the in-memory build [F1]. 12 of them need a labelled
+  workaround, because the backend refuses integer snapshots at export [F2].
+- **It skips pandas for the plain keys.** 24 to 87 keys per case go to
+  linopy as DuckDB relations, snapshot keys included, once a linopy bug is
+  fixed [F5]. The rest stay on pandas for five reasons; most are `@source`
+  keys that a provider derives in pandas [F4].
+- **It saves neither time nor memory today.** The lazy pandas path (B) costs
+  2.0 to 2.8 s and 67 to 97 MB more than memory (A) [F6]. The direct path
+  (C) costs 2 to 4 times A's time, and about twice its memory at 300 buses [F7]. With linopy
+  broadcasting over the dims a table leaves out (C2), C's cost halves, but
+  C2 still takes about 2 times A's build time [F8]. The input data is at
+  most 4 % of the build's memory, so no read path can save much [F9].
+
+Labels: *ran* = measured or tested here; *read* = from the code or docs;
+*inferred* = a conclusion not tested directly.
+
 ## Branches
 
-| Repository | Branch | Why it changes |
-| ---------- | ------ | -------------- |
-| PyPSA | `exp/spec-on-record` | PR 2128 merged with PR 2230 |
+| Repository | Branch | Head | Why it changes |
+| ---------- | ------ | ---- | -------------- |
+| PyPSA | `exp/spec-on-record` | `ded77f19` | PyPSA/PyPSA#2128 merged with PyPSA/PyPSA#2230, then the direct path |
+| linopy | `exp/spec-on-record` | `206f3f4e` | object-index fix, a table may leave out a dim; on `master` `bec6acf9` |
+| datarecord | `main` | `c7264478` | unchanged (upstream `main` is now `aad31c0b`) |
+| mathspec | `main` | `1ea31a70` | unchanged (upstream `main` is now `218b5ddc`) |
 
-## Result
+| Repository | Commit | What it does |
+| ---------- | ------ | ------------ |
+| PyPSA | `b4c9e9a4` | merge of `feat/mathspec-formulation` @ `9e7a7648` and `datarecord-backend` @ `ab8b65d7`, base `34509119` |
+| PyPSA | `1921a488` | `pypsa/optimization/spec/record.py`: serve the plain keys off the record |
+| PyPSA | `9104840f` | serve snapshot-keyed keys directly (drops the object-snapshot refusal) |
+| PyPSA | `0f9191e7` | `direct(expand=False)`: a key's table leaves out the dims it does not vary along (C2) |
+| PyPSA | `ded77f19` | C2 takes those dims from its type's own flags |
+| linopy | `658bed03` | match a table against an object index by its values (F5) |
+| linopy | `206f3f4e` | a parameter table may leave out a dim its values are constant over |
 
-Running.
+All heads are pushed (read: `git ls-remote`). The head of PyPSA/PyPSA#2128
+has moved to `e5baf9c8` since the merge. It renames `NetworkSources` to
+`SpecSources`, which `record.py` uses (read).
+
+## Merge choices
+
+From the merge commit message of `b4c9e9a4` (read).
+
+| File | Choice |
+| ---- | ------ |
+| `components/components.py` | the backend's lazy `ComponentsData` and `__deepcopy__`; the spec's `NetworkTable` keeps the dunders and the spec's bases and traits; `Components.empty` reads names without loading the static frame; `_get_data_containers` moves to `InMemorySource` |
+| `components/table.py` | `NetworkTable.__setitem__` accepts the data containers, which are now properties (static, dynamic, piecewise) |
+| `links.py`, `processes.py` | the spec's `_traits` and `_power_variable`; the backend's port table replaces `_unsuffixed_attrs`, which datarecord's PyPSA tool still reads [F10] |
+| `io.py` → `io/` | the backend's split (`io/mixin.py`, `csv`, `excel`, `hdf5`, `netcdf`); the spec's registries I/O, boolean export cast and tag fill ported into it, and `_registries` through the datarecord schema meta, with a new test |
+| `networks.py`, `transform.py`, `conftest.py`, `test_docs.py` | both sides kept |
+| `pyproject.toml`, `uv.lock` | both extras; the `spec` extra's mathspec pin `cc531151` → `1ea31a70`, because datarecord `0.1.0a2` needs `mathspec>=0.5.0a1`; re-locked |
+
+## Suites
+
+The merge adds no failure (ran). Detail:
+[`suites.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/suites.md).
+
+| Checkout | Commit | Passed | Failed | Errors |
+| -------- | ------ | ------ | ------ | ------ |
+| merge | `b4c9e9a4` | 3689 | 4 | 2 |
+| spec head | `9e7a7648` | 3206 | 4 | 2 |
+| backend head | `ab8b65d7` | 3238 | 1 | 2 |
+
+The merge fails the union of the heads' failures: three `test_composites.py`
+cases (pandas 3.1 deprecates `inplace=`), one scaling case that fails on all
+three, and two errors for a missing `pypower`. At the heads of this branch,
+linopy `test_long.py` and `test_spec_*.py` give 1056 passed, 7 skipped, and
+PyPSA `test_optimization_spec_record.py` gives 40 passed (ran).
+
+## Step 1: the lazy build
+
+Each case is written to a record, opened lazily, and built unchanged with
+the spec formulation. Detail:
+[`baseline.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/baseline.md).
+
+- **Equal models** (F1). All 24 cases of `test/_cases.py` give the same
+  model as in memory (`linopy.testing.assert_model_equal` after HiGHS, same
+  objective), with the consistency check on and off. Ran.
+- **Integer snapshots are refused at export** (F2). The backend's schema
+  declares `snapshot` and `timestep` as `datetime`
+  (`pypsa/network/io/datarecord/schema.py:642-648`), and `to_datarecord`
+  raises (`tool.py:586`). datarecord itself carries `int` dims. Read.
+  *Workaround (ran):* relabel integer snapshots to hourly datetimes before
+  export (`baseline.py`, `relabel_snapshots`). No API relabels snapshots
+  and keeps data: `set_snapshots` reindexes (read).
+- **Laziness saves no reads** [F3]. In every case the build reads every
+  series the record holds (one exception: `Store.p_max_pu` in
+  `model_energy`, read only by a check). Ran.
+
+| Who loads | Callers (paths in `pypsa/`) | Needs the data? |
+| --------- | --------------------------- | --------------- |
+| spec build | `spec/sources.py` `_numeric` and `da`, `_piecewise.py` `_breakpoint`, `calculate_dependent_values` | yes. `_numeric` asks for every numeric attribute, so most calls return empty frames (ran) |
+| `consistency_check()` | `check_nans_for_component_default_attrs`, `check_time_series` | only to check it; first reader of every series when on (ran); `consistency_check=False` halves the `dynamic` calls, same series read |
+| spec `check()` | `spec/checks.py` `_check_invariants`, `_has_costs` | first reader of every static frame; runs even with `consistency_check=False` (`spec/build.py:109`, read) |
+| results | `optimization/common.py` `_set_dynamic_data` | no: it reads output frames the record does not hold (read) |
+
+## Step 2: the direct path
+
+Inside `record.direct()`, the build gives linopy a `RecordSources` wrapper.
+A plain key (no `@source`) becomes one DuckDB relation: the record's rows,
+settled by `datarecord.settle` over the build's units, scenarios and
+snapshots, plus one row holding the schema default (*workaround*, see
+datarecord gaps). Detail:
+[`direct.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/direct.md).
+
+- The 12 cases with datetime snapshots build an equal model. The other 12
+  never reach this path without the snapshot workaround (F2). Ran.
+- **linopy bug** (F5). An object index of `Timestamp`s or ints fails
+  against a polars or Arrow table: `_family` types it by its values, but
+  `_as_polars` makes it a polars `Object` series and `_lookup` cannot cast
+  the table's column to it. Fixed in `658bed03` (`infer_objects()` in both).
+  The MRE
+  [`mre-linopy-object-index.py`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/mre-linopy-object-index.py)
+  raises `InvalidOperationError` at linopy `master` `bec6acf9` and prints
+  `[1. 2.]` with the fix. Ran.
+- **Keys per case** (F4). Ran.
+
+| Case | Direct | Provider | Not in record | Rewritten | Filled | No column |
+| ---- | ------ | -------- | ------------- | --------- | ------ | --------- |
+| ac_dc_meshed (and 4 variants) | 47 | 140 | 35 | 2 | 1 | 0 |
+| storage_hvdc (and operational limit) | 71–72 | 146 | 24 | 2 | 1 | 0 |
+| scigrid_de (and 2 variants) | 54 | 111–117 | 24 | 2 | 2 | 1 |
+| model_energy | 87 | 124 | 15 | 2 | 0 | 0 |
+| stochastic_network | 24 | 91 | 40 | 0 | 0 | 0 |
+
+Why a key stays on pandas:
+
+| Class | Why it cannot go direct | Basis |
+| ----- | ----------------------- | ----- |
+| provider | `@source`: a PyPSA provider derives it, dims included, from pandas frames. A direct form needs each provider rewritten as a query. | read |
+| not in record | the component type has no members in the record, so its data lives in memory | read |
+| rewritten | `calculate_dependent_values` writes it in memory before the build (Line/Link/Store `carrier`, Transformer `s_nom`); the record holds the stale value | read |
+| filled | the component lacks the attribute; `NetworkSources` fills the spec's `missing` value | read |
+| no column | the column is not in the record's members relation (Transformer `carrier`) | ran |
+| multi-period snapshot | labels are `(period, timestep)` tuples; linopy refuses a `STRUCT` column (`TypeError`). No record case hit it | ran |
+
+## Step 3: time and memory
+
+Synthetic network (`synthetic.py`): N buses, 3 generators, a load and a
+battery per bus. `create_model(consistency_check=False)`, no solve, fresh
+process per build, minimum of 3 runs. A, B, C and C2 build equal models
+(ran). Detail:
+[`sweep.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/sweep.md).
+
+| Path | What it is |
+| ---- | ---------- |
+| A | network in memory |
+| B | `pypsa.Network(record)`, lazy, all keys through pandas |
+| C | B inside `direct()`: plain keys as relations, every snapshot key settled to one row per unit × snapshot |
+| C2 | B inside `direct(expand=False)`: a key's table leaves out the dims its type does not vary along; linopy `206f3f4e` broadcasts |
+
+Size sweep, series data (ran). Build time in s, build memory in MB.
+
+| Buses × snapshots | Variables | A s | B s | C s | C2 s | A MB | B MB | C MB | C2 MB |
+| ----------------- | --------- | --- | --- | --- | ---- | ---- | ---- | ---- | ----- |
+| 10 × 168 | 0.01 M | 2.8 | 4.8 | 6.0 | 5.7 | 35 | 102 | 136 | 122 |
+| 100 × 1460 | 1.12 M | 3.3 | 5.3 | 8.9 | 6.8 | 388 | 468 | 906 | 571 |
+| 300 × 2190 | 5.06 M | 5.4 | 7.6 | 18.5 | 10.1 | 1673 | 1764 | 3600 | 2071 |
+| 300 × 4380 | 10.11 M | 7.6 | 10.4 | 29.7 | 14.9 | 3277 | 3374 | 6876 | 3748 |
+
+Density sweep at 100 × 1460 (ran).
+
+| Variant | A s | B s | C s | C2 s | A MB | B MB | C MB | C2 MB |
+| ------- | --- | --- | --- | ---- | ---- | ---- | ---- | ----- |
+| series | 3.3 | 5.3 | 8.9 | 6.8 | 388 | 468 | 906 | 571 |
+| broadcast (static) | 3.2 | 5.1 | 8.7 | 6.5 | 383 | 459 | 909 | 430 |
+| sparse (`missing: absent` ramps) | 3.5 | 5.5 | 9.6 | 7.3 | 483 | 555 | 1002 | 550 |
+
+What linopy reads at 300 × 2190 (ran):
+
+| Path | Frames | Rows | MB | Frames over snapshots |
+| ---- | ------ | ---- | -- | --------------------- |
+| C | 69 | 22 283 066 | 660 | 35 |
+| C2 | 69 | 4 620 025 | 117 | 3 |
+
+- **B saves nothing** (F6). +2.0 to 2.8 s and +67 to 97 MB at every size.
+  Opening takes 0.9 s and about 80 MB, whatever the size (ran). The cProfile
+  at 300 × 4380 puts the extra time in the spec `check()` reading static
+  frames (2.0 s) and the providers reading series (2.2 s against 0.9 s in A)
+  (ran).
+- **C costs the long form** (F7). linopy's contract wants one column per
+  declared dim, so C settles a value stored once to one row per unit ×
+  snapshot. A string unit and scenario per row make the frames 4 times the
+  float arrays linopy builds from them (660 MB against 170 MB). 60 % of C's
+  build is linopy reading 69 relations; 16.7 s of it is polars pulling the
+  DuckDB streams. Ran (profile, frame sizes).
+- **C2 halves C, not below A** (F8). Build time 1.9 to 2.0 times A's at 300
+  buses (C: 3.4 to 3.9); the memory gap over A falls from 3.6 GB to 0.47 GB
+  at 300 × 4380. With static data, C2 needs 430 MB, less than B. Ran. The
+  rest is the reads (5.9 s against 0.8 s) and the three real series
+  (inferred from the profile).
+- **Input data is not the cost** (F9). At 300 × 4380, A's network takes
+  117 MB and its build 3.3 GB: under 4 %. A network with many scenarios, or
+  one never fully needed, could differ (inferred, not tested).
+- **Absent rows save C nothing** [F11]. `settle` builds the full cross
+  product before the NaN filter, and linopy lays every parameter out on its
+  cube (`linopy/long.py:334`). Ran (numbers), read (code).
+- Rendering the spec (`build_spec`, pyparsing and pydantic) is about 5.8 s
+  of every profiled build and is cached only within a process (ran).
+- No DuckDB error in any run, duckdb 2.0.0 (ran).
+
+## Interface gaps
+
+Each row: where the code reaches today, and the public interface that
+would replace it. `record.py` lines at `9104840f`. All read, unless marked.
+
+**PyPSA** (most of it is the backend of PyPSA/PyPSA#2230)
+
+| Private reach or gap | Proposed public interface |
+| -------------------- | ------------------------- |
+| `Components._source` (`record.py:167,301`) | `Components.source`, or `c.record` (None in memory) |
+| `RecordSource._attributes(ctype)` (`record.py:312`) | `RecordSource.rows(ctype, attr) -> (relation, Flags)` and `RecordSource.members(ctype)` |
+| `RecordSource._con` (`record.py:306`) | `RecordSource.connection` |
+| `RecordSource._settled` plus record-wide `Flags` (C2, `record.py:312` at `ded77f19`) | per-type `Flags` of the resolved rows; record-wide ones cost C2 1.1 s and 0.2 GB at 300 × 4380 (ran) |
+| `NetworkSources._providers`, `_component` (`record.py:159,163`) | `provided(name)`, `component(name)` on `SpecSources` |
+| `NetworkSources._derived`, a wrap of `da` (`record.py:100,107`) | a read log on `SpecSources` |
+| `WRITTEN`: a hand list of what `calculate_dependent_values` writes | a per-component set of attributes written since open, or export dependent values |
+| plain parameters are `missing: refused` although PyPSA has a default, so the direct path densifies | `missing: <registry default>` in the spec |
+| integer snapshots refused at export (F2) | let the schema's `snapshot` dim take `int` |
+| `check()` and providers read the lazy network through pandas (F6) | none proposed; it pays only once input data matters (F9) |
+
+**datarecord**
+
+| Gap | Proposed public interface |
+| --- | ------------------------- |
+| no read of an attribute densified with its schema default (*workaround*: `_default_row` unions a row NULL in every dim, `record.py:339`) | `settle(rel, labels, flags, default=...)` or `Record.dense(attr, labels)` |
+| `settle` builds the full cross product before dropping absent rows (F11) | settle without materialising absent cells |
+| `tools/pypsa.py:1849` reads `cls._unsuffixed_attrs`, which PyPSA/PyPSA#2230 removes (F10) | use `pypsa.components.port_table`, public in PyPSA/PyPSA#2230 |
+
+(F10) datarecord breaks against the merge: its suite gives 114 failed and
+192 errors; 304 of the 306 raise `AttributeError: type object 'Links' has
+no attribute '_unsuffixed_attrs'` (ran). One more failure,
+`test_to_datarecord_rejects_a_cross_type_name_collision`, meets PyPSA's
+unique-name `ValueError` first (ran; cause inferred: the backend's
+`network/names.py`). PyPSA's own suite does not see this: the backend
+vendors its own copy of the tool (`pypsa/network/io/datarecord/`, read).
+
+**linopy**
+
+| Gap | Proposed interface | State |
+| --- | ------------------ | ----- |
+| object index against a table (F5) | match by value, as `doc/user-guide/spec-data.md` "Label types" says | fixed, `658bed03` |
+| a parameter table must name every declared dim; deliberate since PyPSA/linopy#1093 | a dim the values are constant over may have no column; broadcast as a read-only view | done, `206f3f4e` (F8) |
+| tuple labels have no table form | accept a `STRUCT` column, or several key columns, for a dim of tuples | not tried |
+| a series key with some static units expands them over snapshots | a parameter from two tables, or a null label meaning "every label" (the contract refuses it on purpose) | not tried |
+
+**mathspec**: none found. `record.py` takes each key's dims and dtype from
+the parsed spec (`spec.parameters`, `declared`) and needed nothing more
+(read).
 
 ## Follow-ups
 
-Pending.
+Upstream changes in landing order, with the pins each one bumps. The direct
+path itself (`record.py`) is not proposed for merge: it costs more than it
+saves today (F8, F9).
+
+1. `mathspec`: nothing.
+2. `linopy`: the object-index fix, from `658bed03` (P?). No pin bump; the
+   `spec` extra already pins mathspec `1ea31a70`.
+3. `linopy`: a parameter table may leave out a constant dim, from
+   `206f3f4e` (P?). No pin bump.
+4. `datarecord`: `tools/pypsa.py` reads `pypsa.components.port_table`
+   instead of `_unsuffixed_attrs` (F10). It must land with
+   PyPSA/PyPSA#2230, or the tool goes to PyPSA for good (#9). No pin bump;
+   the `pypsa` extra is `pypsa>=1.4`.
+5. `datarecord`: a densified read with the default, and a settle that does
+   not materialise absent cells. Only if the direct path is pursued.
+6. `pypsa`, PyPSA/PyPSA#2230: the schema's `snapshot` and `timestep` take
+   `int` (F2); public `RecordSource.rows`, `members`, `connection`, per-type
+   `Flags`, `Components.source`. Bumps `datarecord==0.1.0a2` if 5 lands.
+7. `pypsa`, PyPSA/PyPSA#2128: bump the `spec` extra's linopy pin `4e78d4ea`
+   to a commit or release with 2 (and 3), and mathspec `cc531151` →
+   `1ea31a70` as the merge does. Drop `inplace=True` in `composites.py` for
+   pandas 3.1 (as in #12).
+8. `pypsa`, after 6 and 7: `SpecSources.provided`, `component` and a read
+   log, and `missing: <registry default>` in the spec. Only if the direct
+   path is pursued.
+
+New issues:
+
+- P?: PyPSA/linopy, bug: a table against an object index of `Timestamp`s
+  or ints fails.
+- P?: PyPSA/linopy, proposal: let a spec parameter table omit a declared
+  dim and broadcast.
+
+## Against spec-on-datarecord-backend
+
+That run (#14, closed as "not run through the official experiment
+pipeline. unsure claim") made these claims.
+
+| Claim | Here | Evidence |
+| ----- | ---- | -------- |
+| the spec build runs on a lazy record and gives the same model | confirmed, 24 cases (it had 12) | ran (F1) |
+| merge: lazy `ComponentsData`, port table over `_unsuffixed_attrs`, registries I/O ported, `mathspec>=0.5.0a1` | confirmed; this merge made the same choices | read |
+| full suite: 3 composites failures, 1 scaling failure, 2 `pypower` errors | confirmed, and none from the merge | ran |
+| the lazy build costs 1–2.5 s more, about fixed per build (#14) | confirmed: +2.0 to 2.8 s, flat in size; the cause is now profiled | ran (F6) |
+| every static frame loads whole, mostly through `spec/checks.py` | confirmed: `_check_invariants` is the first reader | ran |
+| the default consistency check reads every time series | confirmed | ran |
+| `_numeric` loads frames only to test `.columns.empty` | confirmed in substance: it asks for every numeric attribute, most come back empty | ran |
+| relations cost more than pandas for dense series (+1.5 s, +700 MB) | confirmed and explained: the long form (F7) | ran |
+| relations could pay for sparse data | refuted for this design: absent rows save C nothing (F11) | ran |
+| the peak is mostly the linopy model | confirmed (F9) | ran |
+| linopy `long.py` object-index bug | confirmed, fixed, MRE (F5) | ran |
+| the spec should declare `snapshot` as an `int` dim (positions), a spec break; the linopy bug then does not matter | not needed: with the linopy fix, the `str` dim stays and snapshot keys go direct | ran |
+| integer positions make every build about 10 % faster | not tested | — |
+| DuckDB 2.0.0 internal error on a `x IS NULL OR x = y` join | not reproduced. No run here raised it, but `datarecord.settle` avoids that join shape by design (`settle.py:159,220`), so this run cannot refute it | ran, read |
+| record-aware consistency checks load a quarter of the series | not tested | — |
+| the record holds no defaults; NULL means "all" | confirmed: the direct path needs the default-row workaround | read |
