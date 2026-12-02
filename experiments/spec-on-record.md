@@ -4,12 +4,87 @@ Status: answered
 
 Issue: #15
 
+## In short
+
+- **The question.** PyPSA can build its optimisation model from a written
+  spec. Can this build read its data from a record file, without loading
+  the whole network first? Does that save time or memory?
+- **Reading from a record works.** We wrote 24 test networks to records,
+  opened them lazily and built each model. All 24 models are the same as
+  the models built from memory. 12 networks needed a small trick, because
+  the record export does not accept integer snapshots.
+- **Part of the data can skip pandas.** Stored values (24 to 87 per
+  network) can go from the record to linopy as DuckDB tables. Values that
+  PyPSA computes still go through pandas. This needs one linopy bug fix
+  (PyPSA/linopy#1224).
+- **It saves no time and no memory.** The lazy build is 2–3 s slower. The
+  direct path is 2–4 times slower and needs about twice the memory: it
+  repeats each value for every unit and hour before linopy reads it.
+- **One linopy change halves that cost.** If a table may leave out a
+  dimension (PyPSA/linopy#1225), linopy reads only the stored rows. The
+  direct path then still takes about twice as long as the in-memory build.
+- **Why the gain is small.** The input data is less than 4 % of the memory
+  a build uses. The model is the cost, not the reading of the data.
+- **Next.** Land the linopy fix. Discuss the linopy proposal. Let the
+  record export take integer snapshots. Do not merge the direct path now.
+
 ## Question
 
 Can PyPSA's spec build take its data from a network opened lazily from a
 record, and where can it skip pandas and give linopy the record's tables
 directly? Which interfaces make that possible, which are missing, and does
 it save time or memory?
+
+## How it fits together
+
+A *record* is a network's data in a DuckDB file, written and read by the
+datarecord backend of PyPSA/PyPSA#2230. A network opened lazily from a
+record loads a table only when code asks for it. The *spec build* of
+PyPSA/PyPSA#2128 turns the model's YAML spec into a linopy model. It asks
+its *sources* for each parameter by name (a *key*). A plain key is a stored
+attribute, such as `Generator_p_nom`; an `@source` key is computed by PyPSA
+code. linopy takes a key as a pandas object, or as a table with one column
+per dimension and one value column. Lazy reading could skip data the build
+never needs. Direct tables could skip the copy into pandas.
+
+```mermaid
+flowchart LR
+  mem[("network<br/>in memory")]
+  file[("record<br/>DuckDB file")]
+  lazy["lazy network<br/>RecordSource"]
+  pd["pandas frames"]
+  src["spec sources<br/>NetworkSources"]
+  settle["datarecord.settle"]
+  rel["DuckDB tables"]
+  lin["linopy<br/>Model.from_spec"]
+
+  mem -->|"export"| file
+  file --> lazy
+  lazy -->|"B: on demand"| pd
+  mem -->|"A"| pd
+  pd --> src
+  src -->|"all keys in A and B,<br/>@source keys in C and C2"| lin
+  file --> settle
+  settle -->|"C: every unit × hour"| rel
+  settle -->|"C2: stored rows only"| rel
+  rel -->|"plain keys in C and C2"| lin
+
+  g1{{"PyPSA: integer snapshots refused"}} -.- file
+  g2{{"PyPSA: private RecordSource reads"}} -.- settle
+  g3{{"datarecord: no read with defaults"}} -.- settle
+  g4{{"linopy issue 1224: object index bug"}} -.- rel
+  g5{{"linopy issue 1225: table may omit a dim"}} -.- rel
+```
+
+Hexagons mark the interface gaps (see [Interface gaps](#interface-gaps)).
+The four builds:
+
+| Build | What it is |
+| ----- | ---------- |
+| A | network in memory, unchanged spec build |
+| B | `pypsa.Network(record)`, lazy; every key goes through pandas |
+| C | B inside `direct()`: plain keys go as DuckDB tables, settled to one row per unit × snapshot |
+| C2 | B inside `direct(expand=False)`: a key's table leaves out the dims its type does not vary along; linopy `206f3f4e` broadcasts |
 
 ## Answer
 
@@ -158,12 +233,8 @@ process per build, minimum of 3 runs. A, B, C and C2 build equal models
 (ran). Detail:
 [`sweep.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/sweep.md).
 
-| Path | What it is |
-| ---- | ---------- |
-| A | network in memory |
-| B | `pypsa.Network(record)`, lazy, all keys through pandas |
-| C | B inside `direct()`: plain keys as relations, every snapshot key settled to one row per unit × snapshot |
-| C2 | B inside `direct(expand=False)`: a key's table leaves out the dims its type does not vary along; linopy `206f3f4e` broadcasts |
+The builds A, B, C and C2 are defined in
+[How it fits together](#how-it-fits-together).
 
 Size sweep, series data (ran). Build time in s, build memory in MB.
 
