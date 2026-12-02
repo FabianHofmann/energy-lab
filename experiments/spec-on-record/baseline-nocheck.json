@@ -1,5 +1,6 @@
 {
  "ac_dc_meshed": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    -3474256.0405499237,
@@ -9,251 +10,273 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set"
+   ]
+  }
  },
  "ac_dc_meshed_operational_limit": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    -20175408.84083016,
@@ -263,251 +286,273 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set"
+   ]
+  }
  },
  "ac_dc_meshed_stochastic": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    647824.2579447845,
@@ -517,241 +562,263 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set"
+   ]
+  }
  },
  "ac_dc_meshed_snapshot_subset": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    -6343686.4596364815,
@@ -761,251 +828,273 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set"
+   ]
+  }
  },
  "ac_dc_meshed_inactive_unit": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    -640283.6054241548,
@@ -1015,251 +1104,273 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set"
+   ]
+  }
  },
  "storage_hvdc": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    14670508.82535924,
@@ -1269,356 +1380,383 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "StorageUnit.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_store_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.spill",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.state_of_charge_set",
+    "StorageUnit.inflow",
+    "StorageUnit.p_max_pu"
+   ]
+  }
  },
  "storage_hvdc_operational_limit": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    1171438.5423186065,
@@ -1628,356 +1766,383 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "dynamic",
     "StorageUnit.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_store_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.spill",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Link",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.state_of_charge_set",
+    "StorageUnit.inflow",
+    "StorageUnit.p_max_pu"
+   ]
+  }
  },
  "scigrid_de": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    1038959.8073416828,
@@ -1987,291 +2152,314 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Transformer",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Transformer.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/flow_based.py:_build_domain"
+    "optimization/flow_based.py:100:_build_domain"
    ],
    [
     "dynamic",
     "StorageUnit.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.phase_shift",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_store_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.phase_shift_opt",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Transformer.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Transformer.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "Transformer",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.p_max_pu"
+   ]
+  }
  },
  "scigrid_de_security_constrained": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    339758.4578240181,
@@ -2281,486 +2469,314 @@
    [
     "static",
     "Line",
-    "networks.py:<genexpr>"
+    "networks.py:1324:<genexpr>"
    ],
    [
     "static",
     "Transformer",
-    "networks.py:<genexpr>"
-   ],
-   [
-    "static",
-    "LineType",
-    "network/power_flow.py:apply_line_types"
+    "networks.py:1324:<genexpr>"
    ],
    [
     "static",
     "Bus",
-    "network/power_flow.py:calculate_dependent_values"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "consistency.py:check_for_unknown_carriers"
-   ],
-   [
-    "dynamic",
-    "Bus.v_mag_pu_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Bus.p",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Bus.q",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Bus.v_mag_pu",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Bus.v_ang",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Bus.marginal_price",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Bus.net_position",
-    "consistency.py:check_nans_for_component_default_attrs"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "consistency.py:_bus_pointers"
-   ],
-   [
-    "dynamic",
-    "Generator.p_min_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.p_max_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.p_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.q_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.marginal_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.marginal_cost_quadratic",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.efficiency",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.start_up_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.shut_down_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.stand_by_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.ramp_limit_up",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.ramp_limit_down",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Generator.p",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.q",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.status",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.start_up",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.shut_down",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.maintenance",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.maintenance_start",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.mu_upper",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.mu_lower",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.mu_p_set",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.mu_ramp_limit_up",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.mu_ramp_limit_down",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Generator.marginal_cost_piecewise_opt",
-    "consistency.py:check_nans_for_component_default_attrs"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "consistency.py:_bus_pointers"
-   ],
-   [
-    "dynamic",
-    "Load.p_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Load.q_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Load.p",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Load.q",
-    "consistency.py:check_nans_for_component_default_attrs"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "consistency.py:_bus_pointers"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
-    "dynamic",
-    "StorageUnit.p_min_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_max_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.q_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_dispatch_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_store_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.spill_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.marginal_cost",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.marginal_cost_quadratic",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.marginal_cost_storage",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.state_of_charge_set",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.efficiency_store",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.efficiency_dispatch",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.standing_loss",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.inflow",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_dispatch",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.p_store",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.q",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.state_of_charge",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.spill",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.mu_upper",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.mu_lower",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.mu_state_of_charge_set",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.mu_energy_balance",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "StorageUnit.marginal_cost_piecewise_opt",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.s_max_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Line.p0",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.q0",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.p1",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.q1",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.mu_lower",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Line.mu_upper",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.s_max_pu",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Transformer.phase_shift",
-    "consistency.py:check_time_series"
-   ],
-   [
-    "dynamic",
-    "Transformer.p0",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.q0",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.p1",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.q1",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.mu_lower",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.mu_upper",
-    "consistency.py:check_nans_for_component_default_attrs"
-   ],
-   [
-    "dynamic",
-    "Transformer.phase_shift_opt",
-    "consistency.py:check_nans_for_component_default_attrs"
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "consistency.py:_bus_pointers"
-   ],
-   [
-    "static",
-    "GlobalConstraint",
-    "consistency.py:check_investment_periods"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Transformer.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.inflow",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Transformer.phase_shift",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_dispatch",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_store",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.standing_loss",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Transformer.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_storage",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.spill_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Transformer.phase_shift_opt",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Transformer.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Transformer.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "Transformer",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.p_max_pu"
+   ]
+  }
  },
  "scigrid_de_transmission_losses": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    470053.5850706215,
@@ -2770,291 +2786,314 @@
    [
     "static",
     "Line",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:63:_check_invariants"
    ],
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Transformer",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Line.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Transformer.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/flow_based.py:_build_domain"
+    "optimization/flow_based.py:100:_build_domain"
    ],
    [
     "dynamic",
     "StorageUnit.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.phase_shift",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Line.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_store_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.s_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Transformer.phase_shift_opt",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Line.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Transformer.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Transformer.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "Transformer",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.p_max_pu"
+   ]
+  }
  },
  "model_energy": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    6088729141.034209,
@@ -3064,426 +3103,453 @@
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Link",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Store",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "StorageUnit",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "LineType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "TransformerType",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Link.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Store.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Store.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.marginal_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "StorageUnit.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/flow_based.py:_build_domain"
+    "optimization/flow_based.py:100:_build_domain"
    ],
    [
     "dynamic",
     "StorageUnit.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.inflow",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.efficiency",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_down",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.ramp_limit_up",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.p_store_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.e_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.efficiency_dispatch",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.efficiency_store",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.standing_loss",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.e_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.e_max_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.marginal_cost_dispatch",
-    "optimization/spec/_storage.py:_store_split_dispatch"
+    "optimization/spec/_storage.py:47:_store_split_dispatch"
    ],
    [
     "dynamic",
     "Store.marginal_cost_store",
-    "optimization/spec/_storage.py:_store_split_dispatch"
+    "optimization/spec/_storage.py:47:_store_split_dispatch"
    ],
    [
     "dynamic",
     "Store.p_min_pu",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.p_set",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.shut_down_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.stand_by_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Link.start_up_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "StorageUnit.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.marginal_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.marginal_cost_quadratic",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.marginal_cost_storage",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Store.spill_cost",
-    "optimization/spec/sources.py:_numeric"
+    "optimization/spec/sources.py:519:_numeric"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p0",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Link.p1",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_dispatch",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "StorageUnit.state_of_charge",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Store.e",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Store.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Store.p_store",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Link",
+    "Load",
+    "StorageUnit",
+    "Store",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Generator.p_max_pu",
+    "Link.p_set",
+    "Link.p_max_pu",
+    "Load.p_set",
+    "StorageUnit.p_set",
+    "StorageUnit.p_max_pu",
+    "Store.p_set",
+    "Store.p_max_pu"
+   ]
+  }
  },
  "stochastic_network": {
+  "relabelled": false,
   "model": "equal",
   "objective": [
    141599.50972738944,
@@ -3493,154 +3559,2558 @@
    [
     "static",
     "Bus",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Carrier",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Generator",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "static",
     "Load",
-    "optimization/spec/checks.py:_check_invariants"
+    "optimization/spec/checks.py:66:_check_invariants"
    ],
    [
     "piecewise",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "dynamic",
     "Generator.marginal_cost",
-    "optimization/spec/checks.py:_has_costs"
+    "optimization/spec/checks.py:200:_has_costs"
    ],
    [
     "piecewise",
     "Generator.capital_cost",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "piecewise",
     "Generator.efficiency",
-    "optimization/spec/_piecewise.py:_breakpoint"
+    "optimization/spec/_piecewise.py:79:_breakpoint"
    ],
    [
     "static",
     "SubNetwork",
-    "networks.py:determine_network_topology"
+    "networks.py:1411:determine_network_topology"
    ],
    [
     "static",
     "GlobalConstraint",
-    "optimization/flow_based.py:_build_domain"
+    "optimization/flow_based.py:100:_build_domain"
    ],
    [
     "dynamic",
     "Load.p_set",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_min_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_max_pu",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_down",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.ramp_limit_up",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p_set",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.marginal_cost_quadratic",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.shut_down_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.stand_by_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.start_up_cost",
-    "optimization/spec/sources.py:da"
+    "optimization/spec/sources.py:476:da"
    ],
    [
     "dynamic",
     "Generator.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Bus.marginal_price",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ],
    [
     "dynamic",
     "Load.p",
-    "optimization/common.py:_set_dynamic_data"
+    "optimization/common.py:67:_set_dynamic_data"
    ]
-  ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_max_pu"
+   ]
+  }
  },
  "multi_period": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis (the `timestep` level of a multi-period network): call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   106764.61538461539,
+   106764.61538461539
+  ],
+  "loads": [
+   [
+    "static",
+    "Line",
+    "optimization/spec/checks.py:63:_check_invariants"
+   ],
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Line.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "multi_period_expansion_limits": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis (the `timestep` level of a multi-period network): call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   142233.10744810745,
+   142233.10744810745
+  ],
+  "loads": [
+   [
+    "static",
+    "Line",
+    "optimization/spec/checks.py:63:_check_invariants"
+   ],
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Line.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.efficiency",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "multi_period_growth_limit": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis (the `timestep` level of a multi-period network): call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   1183057.027972028,
+   1183057.027972028
+  ],
+  "loads": [
+   [
+    "static",
+    "Line",
+    "optimization/spec/checks.py:63:_check_invariants"
+   ],
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Line.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "multi_period_storage_primary_energy": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis (the `timestep` level of a multi-period network): call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   496853.91631701635,
+   496853.91631701635
+  ],
+  "loads": [
+   [
+    "static",
+    "Line",
+    "optimization/spec/checks.py:63:_check_invariants"
+   ],
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "StorageUnit",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "StorageUnit.marginal_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "StorageUnit.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Line.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.inflow",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.efficiency",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_dispatch",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_store",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.standing_loss",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_storage",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.spill_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set",
+    "StorageUnit.p_set"
+   ]
+  }
  },
  "multi_period_storage_stochastic": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis (the `timestep` level of a multi-period network): call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   628626.7099242425,
+   628626.7099242425
+  ],
+  "loads": [
+   [
+    "static",
+    "Line",
+    "optimization/spec/checks.py:63:_check_invariants"
+   ],
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "StorageUnit",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "StorageUnit.marginal_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "StorageUnit.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Line.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.inflow",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Line.s_max_pu",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_dispatch",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.efficiency_store",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.standing_loss",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_max_pu",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_min_pu",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge_set",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_quadratic",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.marginal_cost_storage",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.spill_cost",
+    "optimization/spec/sources.py:476:da"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Line.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_dispatch",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.p_store",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "StorageUnit.state_of_charge",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "Line",
+    "LineType",
+    "Load",
+    "StorageUnit",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set",
+    "StorageUnit.p_set"
+   ]
+  }
  },
  "unit_commitment": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   762500.0,
+   762500.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.status",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/optimize.py:1579:post_processing"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "unit_commitment_link": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   267333.0,
+   267333.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Link",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Link.marginal_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Link.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Link.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Link.efficiency",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.marginal_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Link.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.shut_down",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.start_up",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Link.status",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/optimize.py:1579:post_processing"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Link",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Link.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "unit_commitment_extendable": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   14700.0,
+   14700.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/_commitment.py:106:_big_m"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/_commitment.py:106:_big_m"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "network/descriptors.py:152:get_switchable_as_dense"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.status",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/optimize.py:1579:post_processing"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "unit_commitment_extendable_linearized": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   14700.0,
+   14700.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Carrier",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Generator",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Load",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "LineType",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/checks.py:118:_check_tightening"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/checks.py:119:_check_tightening"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/_commitment.py:106:_big_m"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/_commitment.py:106:_big_m"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "network/descriptors.py:152:get_switchable_as_dense"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.status",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "unit_commitment_linearized": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   1241250.0,
+   1241250.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Carrier",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Generator",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "Load",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "LineType",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "consistency.py:1663:check_no_modular_committables"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/checks.py:118:_check_tightening"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/checks.py:119:_check_tightening"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.status",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "piecewise_costs": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   7970.0,
+   7970.0
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_piecewise_opt",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/optimize.py:1579:post_processing"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set"
+   ]
+  }
  },
  "multiport_process": {
-  "case": "UnsupportedRecordError: the network has snapshots of dtype `int64`, but a record keeps a datetime snapshot axis: call `n.set_snapshots(...)` with datetime snapshots first"
+  "relabelled": true,
+  "model": "equal",
+  "objective": [
+   2571.4285714285716,
+   2571.4285714285716
+  ],
+  "loads": [
+   [
+    "static",
+    "Bus",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Carrier",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Generator",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Load",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "LineType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "Process",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "static",
+    "TransformerType",
+    "optimization/spec/checks.py:66:_check_invariants"
+   ],
+   [
+    "piecewise",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost",
+    "optimization/spec/checks.py:200:_has_costs"
+   ],
+   [
+    "piecewise",
+    "Generator.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Generator.efficiency",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Process.marginal_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Process.capital_cost",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "piecewise",
+    "Process.rate",
+    "optimization/spec/_piecewise.py:79:_breakpoint"
+   ],
+   [
+    "static",
+    "SubNetwork",
+    "networks.py:1411:determine_network_topology"
+   ],
+   [
+    "static",
+    "GlobalConstraint",
+    "optimization/flow_based.py:100:_build_domain"
+   ],
+   [
+    "dynamic",
+    "Load.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.rate0",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.rate1",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.rate2",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.p_min_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.p_max_pu",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.ramp_limit_down",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.ramp_limit_up",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.p_set",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.marginal_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.marginal_cost_quadratic",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.shut_down_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.stand_by_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Process.start_up_cost",
+    "optimization/spec/sources.py:519:_numeric"
+   ],
+   [
+    "dynamic",
+    "Generator.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Process.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Process.p0",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Process.p1",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Process.p2",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Bus.marginal_price",
+    "optimization/common.py:67:_set_dynamic_data"
+   ],
+   [
+    "dynamic",
+    "Load.p",
+    "optimization/common.py:67:_set_dynamic_data"
+   ]
+  ],
+  "held": {
+   "types": [
+    "Bus",
+    "Carrier",
+    "Generator",
+    "GlobalConstraint",
+    "LineType",
+    "Load",
+    "Process",
+    "SubNetwork",
+    "TransformerType"
+   ],
+   "series": [
+    "Generator.p_set",
+    "Load.p_set",
+    "Process.p_set"
+   ]
+  }
  }
 }
