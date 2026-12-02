@@ -1,7 +1,7 @@
 # spec-on-record, step 1: baseline
 
 Issue #15. Workspace branch `exp/spec-on-record`; PyPSA `exp/spec-on-record` at `b4c9e9a4`.
-Harness: `baseline.py`. Raw data: `baseline.json` (consistency check on), `baseline-nocheck.json` (off).
+Harness: `baseline.py`. Line numbers refer to the committed sources at those revisions. Raw data: `baseline.json` (consistency check on), `baseline-nocheck.json` (off).
 
 **Result (ran).** All 24 cases of `repos/PyPSA/test/_cases.py` build the same linopy model
 from a lazily opened record as from the in-memory network, in both modes
@@ -127,7 +127,7 @@ role (build, check, results) comes from the code (read) unless marked inferred.
   `optimization/flow_based.py:100` `_build_domain`: build sources, a few calls each.
 - `network/power_flow.py:827,887,891` `calculate_dependent_values` and
   `network/power_flow.py:432,439,484` `apply_line_types`/`apply_transformer_types`: the build
-  calls `n.calculate_dependent_values()` (`optimization/spec/build.py:122`). Static frames.
+  calls `n.calculate_dependent_values()` (`optimization/spec/build.py:117`). Static frames.
 - `networks.py:1411` `determine_network_topology`: reads the `SubNetwork` frame. The caller
   outside `networks.py` is not on the recorded frame; the build calls it from
   `optimization/spec/_passive_branch.py:298` (inferred).
