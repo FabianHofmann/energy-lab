@@ -1,6 +1,7 @@
 # spec-on-datarecord-backend
 
-Status: answered
+Status: superseded by [spec-on-record](spec-on-record.md). Its section
+"Against spec-on-datarecord-backend" checks each claim below.
 
 ## Question
 
