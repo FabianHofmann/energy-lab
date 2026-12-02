@@ -2,6 +2,8 @@
 
 Status: answered
 
+Issue: #12
+
 ## Question
 
 Does the spec build of PyPSA PR 2128 work with the heads of linopy `master`
@@ -54,7 +56,9 @@ The answer: yes. The spec build of PR 2128 works with linopy `master` and
 mathspec `main`. Two changes are needed around it, neither caused by the
 new pins.
 
-## Landing plan
+## Follow-ups
+
+Tracked in #12.
 
 1. Open: how datarecord's PyPSA tool survives PR 2128, which removes
    `pypsa.components.legacy._CLASS_MAPPING`. Two attempts were closed:
