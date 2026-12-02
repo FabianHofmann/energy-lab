@@ -6,12 +6,16 @@
     uv run python experiments/spec-on-record/sweep.py handed BUSES SNAPSHOTS [--paths C C2]
 
 `check` asserts the builds equal at 10 x 48 for every density. `sweep`
-writes each record once, then times each build in a fresh process and
-appends to `sweep.json`; a point already there gets the paths it lacks.
-`handed` counts the rows and MB linopy reads from the sources. Paths:
+writes each record once, then times each path from the record, end to end,
+in a fresh process and appends to `sweep.json`; a point already there gets
+the paths it lacks. `profile` profiles the same end-to-end run. `handed`
+counts the rows and MB linopy reads from the sources. Paths:
 
-- A: the synthetic network in memory, `create_model`.
-- B: `pypsa.Network(record)`, `create_model`.
+- A: the synthetic network generated in memory, `create_model`. Reference
+  only: it does not start from a record.
+- A': `PyPSA.build(record)` (open, then read every frame into pandas),
+  `create_model`.
+- B: `pypsa.Network(record)` (lazy), `create_model`.
 - C: as B, inside `record.direct()`.
 - C2: as B, inside `record.direct(expand=False)`.
 
@@ -34,7 +38,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "sweep.json"
-PATHS = ("A", "B", "C", "C2")
+PATHS = ("A'", "B", "C", "C2", "A")
 SIZES = [(10, 168), (50, 730), (100, 1460), (300, 2190), (300, 4380)]
 DENSITY_SIZE = (100, 1460)
 TIMEOUT = 3600
@@ -63,16 +67,49 @@ def imports() -> None:
     import linopy  # noqa: F401
     import pypsa
     import synthetic  # noqa: F401
+    from pypsa.network.io.datarecord import PyPSA  # noqa: F401
     from pypsa.optimization.spec import record  # noqa: F401
 
     pypsa.options.params.optimize.formulation = "spec"
 
 
-def load(path: str, buses: int, snapshots: int, density: str, store: Path):
+def eager(store: Path) -> tuple[Any, float]:
+    """`PyPSA.build` on the store's one revision, and the seconds until its `open` returned."""
+    from datarecord import Workspace
+    from pypsa.network.io.datarecord import PyPSA
+
+    t0 = time.perf_counter()
+    opened: list[float] = []
+    lazy_open = PyPSA.open
+
+    def timed_open(record: Any) -> Any:
+        n = lazy_open(record)
+        opened.append(time.perf_counter() - t0)
+        return n
+
+    (revision,) = Workspace.process().store(str(store)).revisions()
+    PyPSA.open = timed_open
+    try:
+        n = PyPSA.build(revision.record)
+    finally:
+        del PyPSA.open
+    return n, opened[0]
+
+
+def load(
+    path: str, buses: int, snapshots: int, density: str, store: Path
+) -> tuple[Any, float]:
+    """The network and the seconds spent opening the record, 0 for A."""
     import pypsa
     from synthetic import network
 
-    return network(buses, snapshots, density) if path == "A" else pypsa.Network(store)
+    if path == "A":
+        return network(buses, snapshots, density), 0.0
+    if path == "A'":
+        return eager(store)
+    t0 = time.perf_counter()
+    n = pypsa.Network(store)
+    return n, time.perf_counter() - t0
 
 
 def build(path: str, n) -> None:
@@ -93,7 +130,7 @@ def child(
     imports()
     t1 = time.perf_counter()
     rss_import = rss_mb()
-    n = load(path, buses, snapshots, density, store)
+    n, open_s = load(path, buses, snapshots, density, store)
     t2 = time.perf_counter()
     rss_load = rss_mb()
     build(path, n)
@@ -101,12 +138,14 @@ def child(
     peak = peak_mb()
     return {
         "import_s": t1 - t0,
-        "load_s": t2 - t1,
+        "open_s": open_s,
+        "load_s": t2 - t1 - open_s,
         "build_s": t3 - t2,
+        "total_s": t3 - t1,
         "rss_import_mb": rss_import,
         "rss_load_mb": rss_load,
         "peak_mb": peak,
-        "build_mb": peak - rss_import,
+        "mb": peak - rss_import,
         "nvars": int(n.model.nvars),
         "ncons": int(n.model.ncons),
     }
@@ -155,9 +194,7 @@ def point(
                 continue
             r = spawn(["_child", p, str(buses), str(snapshots), density, str(store)])
             res["runs"][p].append(r)
-            msg = (
-                r.get("error") or f"build {r['build_s']:.1f}s peak {r['peak_mb']:.0f}MB"
-            )
+            msg = r.get("error") or f"total {r['total_s']:.1f}s {r['mb']:.0f}MB"
             print(f"{density} {buses}x{snapshots} {p} run{i}: {msg}", flush=True)
     shutil.rmtree(store, ignore_errors=True)
     return res
@@ -191,6 +228,7 @@ def check() -> None:
     imports()
     import pypsa
     from linopy.testing import assert_model_equal
+    from pypsa.components.components import _UNREAD
     from pypsa.optimization.spec.record import direct
     from synthetic import DENSITIES, network
 
@@ -199,9 +237,18 @@ def check() -> None:
         a = network(10, 48, density)
         a.export_to_datarecord(tmp / density)
         a.optimize.create_model(consistency_check=False)
+        a_eager, _ = eager(tmp / density)
+        unread = {
+            c.name
+            for c in a_eager.components
+            for store in (c._static, c.dynamic, c.piecewise)
+            if store is _UNREAD or getattr(store, "pending", None)
+        }
+        assert not unread, f"A' left unread: {unread}"
+        a_eager.optimize.create_model(consistency_check=False)
         b = pypsa.Network(tmp / density)
         b.optimize.create_model(consistency_check=False)
-        built = {"B": b.model}
+        built = {"A'": a_eager.model, "B": b.model}
         for name in ("C", "C2"):
             c = pypsa.Network(tmp / density)
             with direct(expand=name == "C") as reads:
@@ -235,12 +282,16 @@ def _profile(
 
     quiet()
     imports()
-    n = load(path, buses, snapshots, "series", store)
+
+    def run() -> None:
+        n, _ = load(path, buses, snapshots, "series", store)
+        build(path, n)
+
     prof = cProfile.Profile()
     t0 = time.perf_counter()
-    prof.runcall(build, path, n)
+    prof.runcall(run)
     prof.dump_stats(dump)
-    return {"profiled_build_s": time.perf_counter() - t0, "dump": str(dump)}
+    return {"profiled_total_s": time.perf_counter() - t0, "dump": str(dump)}
 
 
 def handed(buses: int, snapshots: int, paths: list[str]) -> None:
@@ -268,7 +319,7 @@ def _handed(path: str, buses: int, snapshots: int, store: Path) -> dict[str, Any
         return frame
 
     attach._as_frame = counted
-    n = load(path, buses, snapshots, "series", store)
+    n, _ = load(path, buses, snapshots, "series", store)
     build(path, n)
     with_snapshot = [f for f in frames if "snapshot" in f.columns]
     return {
@@ -282,6 +333,7 @@ def _handed(path: str, buses: int, snapshots: int, store: Path) -> dict[str, Any
 
 
 LAYERS = (
+    ("repos/PyPSA/pypsa/network/io/datarecord/", "pypsa record backend"),
     ("repos/PyPSA/", "pypsa"),
     ("repos/datarecord/", "datarecord+duckdb"),
     ("duckdb", "datarecord+duckdb"),
@@ -319,44 +371,64 @@ def summarise(dump: Path, top: int) -> None:
         print(f"  {ct:7.1f} {tt:7.1f} {calls:8d}  {lab:18s} {where}")
 
 
-def report() -> None:
-    def best(runs: list[dict], key: str) -> str:
-        ok = [r[key] for r in runs if "error" not in r]
-        return f"{min(ok):.1f}" if ok else "fail"
+def best(runs: list[dict[str, Any]], key: str) -> float | None:
+    ok = [r[key] for r in runs if "error" not in r]
+    return min(ok) if ok else None
 
+
+def cell(x: float | None, fmt: str = ".1f") -> str:
+    return "fail" if x is None else format(x, fmt)
+
+
+def report() -> None:
+    """Print the summary table, then one row per point and path; each cell is the minimum over runs."""
+    points = json.loads(OUT.read_text())
+    record_paths = [p for p in PATHS if p != "A"]
     print(
-        "| buses x snapshots | density | vars | export s | open s | "
-        + " | ".join(f"{p} build s" for p in PATHS)
+        "| buses × snapshots | density | variables | record MB | "
+        + " | ".join(f"{p} total s" for p in PATHS)
         + " | "
-        + " | ".join(f"{p} build MB" for p in PATHS)
-        + " | "
-        + " | ".join(f"{p} load MB" for p in PATHS)
+        + " | ".join(f"{p} MB" for p in PATHS)
         + " |"
     )
-    print("|" + " --- |" * (5 + 3 * len(PATHS)))
-    for d in json.loads(OUT.read_text()):
+    print("|" + " --- |" * (4 + 2 * len(PATHS)))
+    for d in points:
         runs = d["runs"]
         ok = [r for rs in runs.values() for r in rs if "error" not in r]
-        nvars = f"{ok[0]['nvars'] / 1e6:.2f} M" if ok else "-"
-        load_mb = {
-            p: [
-                {"x": r["rss_load_mb"] - r["rss_import_mb"]}
-                for r in runs.get(p, [])
-                if "error" not in r
-            ]
-            for p in PATHS
-        }
         cells = [
-            f"{d['buses']} x {d['snapshots']}",
+            f"{d['buses']} × {d['snapshots']}",
             d["density"],
-            nvars,
-            f"{d['export'].get('export_s', float('nan')):.1f}",
-            best(runs["B"], "load_s"),
-            *(best(runs.get(p, []), "build_s") for p in PATHS),
-            *(best(runs.get(p, []), "build_mb") for p in PATHS),
-            *(best(load_mb[p], "x") for p in PATHS),
+            f"{ok[0]['nvars'] / 1e6:.2f} M" if ok else "-",
+            cell(d["export"].get("record_mb"), ".2f"),
+            *(cell(best(runs.get(p, []), "total_s")) for p in PATHS),
+            *(cell(best(runs.get(p, []), "mb"), ".0f") for p in PATHS),
         ]
         print("| " + " | ".join(cells) + " |")
+    print()
+    print(
+        "| buses × snapshots | density | path | open s | load s | build s | total s | load MB | peak MB |"
+    )
+    print("|" + " --- |" * 9)
+    for d in points:
+        for p in [*record_paths, "A"]:
+            runs = d["runs"].get(p, [])
+            load_mb = [
+                {"x": r["rss_load_mb"] - r["rss_import_mb"]}
+                for r in runs
+                if "error" not in r
+            ]
+            cells = [
+                f"{d['buses']} × {d['snapshots']}",
+                d["density"],
+                p,
+                *(
+                    cell(best(runs, k))
+                    for k in ("open_s", "load_s", "build_s", "total_s")
+                ),
+                cell(best(load_mb, "x"), ".0f"),
+                cell(best(runs, "mb"), ".0f"),
+            ]
+            print("| " + " | ".join(cells) + " |")
 
 
 def main() -> None:
