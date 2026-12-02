@@ -1,8 +1,9 @@
 """Step 2: build each record case directly, and tabulate per key whether it was served off the record.
 
-    uv run python experiments/spec-on-record/direct.py OUT.md [case ...]
+    uv run python experiments/spec-on-record/direct.py OUT.md [--lean] [case ...]
 
 Writes a markdown table per reason, and the counts per case, to OUT.md.
+`--lean` builds inside `direct(expand=False)`, path C2.
 """
 
 from __future__ import annotations
@@ -24,12 +25,12 @@ from test_optimization_spec_record import RECORD_CASES, built
 DIRECT = "direct"
 
 
-def main(out: Path, cases: list[str]) -> None:
+def main(out: Path, cases: list[str], expand: bool) -> None:
     status: dict[str, set[str]] = defaultdict(set)
     both: set[str] = set()
     counts = {}
     for case in cases:
-        logs = built(case, Path(tempfile.mkdtemp()))
+        logs = built(case, Path(tempfile.mkdtemp()), expand)
         per = Counter()
         for log in logs:
             for key in log.direct:
@@ -81,4 +82,6 @@ def main(out: Path, cases: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2:] or RECORD_CASES)
+    lean = "--lean" in sys.argv
+    cases = [a for a in sys.argv[2:] if a != "--lean"]
+    main(Path(sys.argv[1]), cases or RECORD_CASES, expand=not lean)

@@ -1,16 +1,19 @@
 """Does the record path save time or memory? Sweep size and density.
 
     uv run python experiments/spec-on-record/sweep.py check
-    uv run python experiments/spec-on-record/sweep.py sweep [--runs 3] [--work DIR]
-    uv run python experiments/spec-on-record/sweep.py profile BUSES SNAPSHOTS [--out DIR]
+    uv run python experiments/spec-on-record/sweep.py sweep [--runs 3] [--work DIR] [--paths C2]
+    uv run python experiments/spec-on-record/sweep.py profile BUSES SNAPSHOTS [--out DIR] [--paths C2]
+    uv run python experiments/spec-on-record/sweep.py handed BUSES SNAPSHOTS [--paths C C2]
 
-`check` asserts the three builds equal at 10 x 48 for every density. `sweep`
+`check` asserts the builds equal at 10 x 48 for every density. `sweep`
 writes each record once, then times each build in a fresh process and
-appends to `sweep.json`. Paths:
+appends to `sweep.json`; a point already there gets the paths it lacks.
+`handed` counts the rows and MB linopy reads from the sources. Paths:
 
 - A: the synthetic network in memory, `create_model`.
 - B: `pypsa.Network(record)`, `create_model`.
 - C: as B, inside `record.direct()`.
+- C2: as B, inside `record.direct(expand=False)`.
 
 Every build is spec formulation, `create_model(consistency_check=False)`, no solve.
 """
@@ -31,7 +34,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "sweep.json"
-PATHS = ("A", "B", "C")
+PATHS = ("A", "B", "C", "C2")
 SIZES = [(10, 168), (50, 730), (100, 1460), (300, 2190), (300, 4380)]
 DENSITY_SIZE = (100, 1460)
 TIMEOUT = 3600
@@ -75,8 +78,8 @@ def load(path: str, buses: int, snapshots: int, density: str, store: Path):
 def build(path: str, n) -> None:
     from pypsa.optimization.spec.record import direct
 
-    if path == "C":
-        with direct():
+    if path in ("C", "C2"):
+        with direct(expand=path == "C"):
             n.optimize.create_model(consistency_check=False)
     else:
         n.optimize.create_model(consistency_check=False)
@@ -137,16 +140,18 @@ def spawn(args: list[str]) -> dict[str, Any]:
 
 
 def point(
-    buses: int, snapshots: int, density: str, runs: int, work: Path
+    res: dict[str, Any], paths: list[str], runs: int, work: Path
 ) -> dict[str, Any]:
+    buses, snapshots, density = res["buses"], res["snapshots"], res["density"]
     store = work / f"{density}-{buses}x{snapshots}"
     shutil.rmtree(store, ignore_errors=True)
-    res: dict[str, Any] = {"buses": buses, "snapshots": snapshots, "density": density}
-    res["export"] = spawn(["_export", str(buses), str(snapshots), density, str(store)])
-    res["runs"] = {p: [] for p in PATHS}
+    export = spawn(["_export", str(buses), str(snapshots), density, str(store)])
+    res.setdefault("export", export)
+    res.setdefault("runs", {})
+    res["runs"].update({p: [] for p in paths})
     for i in range(runs):
-        for p in PATHS:
-            if p != "A" and "error" in res["export"]:
+        for p in paths:
+            if p != "A" and "error" in export:
                 continue
             r = spawn(["_child", p, str(buses), str(snapshots), density, str(store)])
             res["runs"][p].append(r)
@@ -158,18 +163,23 @@ def point(
     return res
 
 
-def sweep(runs: int, work: Path) -> None:
+def sweep(runs: int, work: Path, paths: list[str]) -> None:
     work.mkdir(parents=True, exist_ok=True)
     done = json.loads(OUT.read_text()) if OUT.exists() else []
-    have = {(d["buses"], d["snapshots"], d["density"]) for d in done}
+    have = {(d["buses"], d["snapshots"], d["density"]): d for d in done}
     points = [(b, s, "series") for b, s in SIZES]
     points += [(*DENSITY_SIZE, d) for d in ("broadcast", "sparse")]
     for b, s, d in points:
-        if (b, s, d) in have:
+        res = have.get((b, s, d))
+        if res is None:
+            res = {"buses": b, "snapshots": s, "density": d}
+            done.append(res)
+        lacking = [p for p in paths if p not in res.get("runs", {})]
+        if not lacking:
             continue
-        done.append(point(b, s, d, runs, work))
+        point(res, lacking, runs, work)
         OUT.write_text(json.dumps(done, indent=1) + "\n")
-        if any("error" in r for rs in done[-1]["runs"].values() for r in rs):
+        if any("error" in r for p in lacking for r in res["runs"][p]):
             print(f"{d} {b}x{s}: failure recorded", flush=True)
 
 
@@ -191,10 +201,13 @@ def check() -> None:
         a.optimize.create_model(consistency_check=False)
         b = pypsa.Network(tmp / density)
         b.optimize.create_model(consistency_check=False)
-        c = pypsa.Network(tmp / density)
-        with direct() as reads:
-            c.optimize.create_model(consistency_check=False)
-        for name, m in (("B", b.model), ("C", c.model)):
+        built = {"B": b.model}
+        for name in ("C", "C2"):
+            c = pypsa.Network(tmp / density)
+            with direct(expand=name == "C") as reads:
+                c.optimize.create_model(consistency_check=False)
+            built[name] = c.model
+        for name, m in built.items():
             assert_model_equal(a.model, m)
             print(f"{density}: A == {name}")
         reasons = Counter(reads.pandas.values())
@@ -202,12 +215,12 @@ def check() -> None:
     shutil.rmtree(tmp)
 
 
-def profile(buses: int, snapshots: int, out: Path) -> None:
+def profile(buses: int, snapshots: int, out: Path, paths: list[str]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     store = out / f"series-{buses}x{snapshots}"
     shutil.rmtree(store, ignore_errors=True)
     print(spawn(["_export", str(buses), str(snapshots), "series", str(store)]))
-    for p in ("B", "C"):
+    for p in paths:
         dump = out / f"profile-{p}-{buses}x{snapshots}.prof"
         print(
             p, spawn(["_profile", p, str(buses), str(snapshots), str(store), str(dump)])
@@ -228,6 +241,44 @@ def _profile(
     prof.runcall(build, path, n)
     prof.dump_stats(dump)
     return {"profiled_build_s": time.perf_counter() - t0, "dump": str(dump)}
+
+
+def handed(buses: int, snapshots: int, paths: list[str]) -> None:
+    """Print, per path, the frames, rows and MB linopy reads from the sources at one size."""
+    import tempfile
+
+    store = Path(tempfile.mkdtemp()) / "store"
+    print(spawn(["_export", str(buses), str(snapshots), "series", str(store)]))
+    for p in paths:
+        print(p, spawn(["_handed", p, str(buses), str(snapshots), str(store)]))
+    shutil.rmtree(store.parent)
+
+
+def _handed(path: str, buses: int, snapshots: int, store: Path) -> dict[str, Any]:
+    quiet()
+    imports()
+    from linopy.spec import attach
+
+    frames: list[Any] = []
+    as_frame = attach._as_frame
+
+    def counted(obj: Any) -> Any:
+        frame = as_frame(obj)
+        frames.append(frame)
+        return frame
+
+    attach._as_frame = counted
+    n = load(path, buses, snapshots, "series", store)
+    build(path, n)
+    with_snapshot = [f for f in frames if "snapshot" in f.columns]
+    return {
+        "frames": len(frames),
+        "rows": sum(len(f) for f in frames),
+        "mb": sum(f.estimated_size() for f in frames) / 2**20,
+        "frames_with_snapshot": len(with_snapshot),
+        "rows_with_snapshot": sum(len(f) for f in with_snapshot),
+        "largest": sorted(((len(f), f.columns[-1]) for f in frames), reverse=True)[:4],
+    }
 
 
 LAYERS = (
@@ -282,7 +333,7 @@ def report() -> None:
         + " | ".join(f"{p} load MB" for p in PATHS)
         + " |"
     )
-    print("|" + " --- |" * 14)
+    print("|" + " --- |" * (5 + 3 * len(PATHS)))
     for d in json.loads(OUT.read_text()):
         runs = d["runs"]
         ok = [r for rs in runs.values() for r in rs if "error" not in r]
@@ -290,7 +341,7 @@ def report() -> None:
         load_mb = {
             p: [
                 {"x": r["rss_load_mb"] - r["rss_import_mb"]}
-                for r in runs[p]
+                for r in runs.get(p, [])
                 if "error" not in r
             ]
             for p in PATHS
@@ -301,8 +352,8 @@ def report() -> None:
             nvars,
             f"{d['export'].get('export_s', float('nan')):.1f}",
             best(runs["B"], "load_s"),
-            *(best(runs[p], "build_s") for p in PATHS),
-            *(best(runs[p], "build_mb") for p in PATHS),
+            *(best(runs.get(p, []), "build_s") for p in PATHS),
+            *(best(runs.get(p, []), "build_mb") for p in PATHS),
             *(best(load_mb[p], "x") for p in PATHS),
         ]
         print("| " + " | ".join(cells) + " |")
@@ -317,6 +368,10 @@ def main() -> None:
         p, b, s, store, dump = sys.argv[2:]
         print(json.dumps(_profile(p, int(b), int(s), Path(store), Path(dump))))
         return
+    if sys.argv[1] == "_handed":
+        p, b, s, store = sys.argv[2:]
+        print(json.dumps(_handed(p, int(b), int(s), Path(store))))
+        return
     if sys.argv[1] == "_export":
         b, s, d, store = sys.argv[2:]
         print(json.dumps(export(int(b), int(s), d, Path(store))))
@@ -327,10 +382,16 @@ def main() -> None:
     sw = sub.add_parser("sweep")
     sw.add_argument("--runs", type=int, default=3)
     sw.add_argument("--work", type=Path, default=Path("/tmp/spec-on-record-sweep"))
+    sw.add_argument("--paths", nargs="+", default=list(PATHS))
     pr = sub.add_parser("profile")
     pr.add_argument("buses", type=int)
     pr.add_argument("snapshots", type=int)
     pr.add_argument("--out", type=Path, default=Path("/tmp/spec-on-record-sweep"))
+    pr.add_argument("--paths", nargs="+", default=["B", "C"])
+    hd = sub.add_parser("handed")
+    hd.add_argument("buses", type=int)
+    hd.add_argument("snapshots", type=int)
+    hd.add_argument("--paths", nargs="+", default=["C", "C2"])
     sub.add_parser("report")
     sm = sub.add_parser("summarise")
     sm.add_argument("dumps", type=Path, nargs="+")
@@ -339,9 +400,11 @@ def main() -> None:
     if args.cmd == "check":
         check()
     elif args.cmd == "sweep":
-        sweep(args.runs, args.work)
+        sweep(args.runs, args.work, args.paths)
     elif args.cmd == "profile":
-        profile(args.buses, args.snapshots, args.out)
+        profile(args.buses, args.snapshots, args.out, args.paths)
+    elif args.cmd == "handed":
+        handed(args.buses, args.snapshots, args.paths)
     elif args.cmd == "report":
         report()
     else:
