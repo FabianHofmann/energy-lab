@@ -64,15 +64,15 @@ flowchart LR
 
   mem -->|"export"| file
   file --> lazy
-  lazy -->|"B: on demand"| pd
+  lazy -->|"C: on demand"| pd
   mem -->|"A"| pd
-  file -->|"A′: load all"| pd
+  file -->|"B: load all"| pd
   pd --> src
-  src -->|"all keys in A and B,<br/>@source keys in C and C2"| lin
+  src -->|"all keys in A and C,<br/>@source keys in D and E"| lin
   file --> settle
-  settle -->|"C: every unit × hour"| rel
-  settle -->|"C2: stored rows only"| rel
-  rel -->|"plain keys in C and C2"| lin
+  settle -->|"D: every unit × hour"| rel
+  settle -->|"E: stored rows only"| rel
+  rel -->|"plain keys in D and E"| lin
 
   g1{{"PyPSA: integer snapshots refused"}} -.- file
   g2{{"PyPSA: private RecordSource reads"}} -.- settle
@@ -87,10 +87,10 @@ The five builds:
 | Build | What it is |
 | ----- | ---------- |
 | A | network generated in memory, unchanged spec build; a reference only, it reads no file |
-| A′ | `PyPSA.build(record)`: the whole record loaded into pandas, then the unchanged build |
-| B | `pypsa.Network(record)`, lazy; every key goes through pandas |
-| C | B inside `direct()`: plain keys go as DuckDB tables, settled to one row per unit × snapshot |
-| C2 | B inside `direct(expand=False)`: a key's table leaves out the dims its type does not vary along; linopy `206f3f4e` broadcasts |
+| B | `PyPSA.build(record)`: the whole record loaded into pandas, then the unchanged build |
+| C | `pypsa.Network(record)`, lazy; every key goes through pandas |
+| D | C inside `direct()`: plain keys go as DuckDB tables, settled to one row per unit × snapshot |
+| E | C inside `direct(expand=False)`: a key's table leaves out the dims its type does not vary along; linopy `206f3f4e` broadcasts |
 
 ## Answer
 
@@ -102,11 +102,11 @@ The five builds:
   fixed [F5]. The rest stay on pandas for five reasons; most are `@source`
   keys that a provider derives in pandas [F4].
 - **Little to gain in time or memory.** Timed from the record file (open,
-  load and build), the lazy pandas path (B) is 0.4 to 0.8 s faster than
-  loading the record eagerly (A′), at the same peak memory [F6]. The direct
-  path (C) costs 1.2 to 2.6 times A′'s time and 1.4 to 2.0 times its memory
-  [F7]. With linopy broadcasting over the dims a table leaves out (C2), it
-  costs 1.0 to 1.3 times A′'s time, and less memory than A′ on static data
+  load and build), the lazy pandas path (C) is 0.4 to 0.8 s faster than
+  loading the record eagerly (B), at the same peak memory [F6]. The direct
+  path (D) costs 1.2 to 2.6 times B's time and 1.4 to 2.0 times its memory
+  [F7]. With linopy broadcasting over the dims a table leaves out (E), it
+  costs 1.0 to 1.3 times B's time, and less memory than B on static data
   [F8]. The input data is at most 4 % of the build's memory, so no read path
   can save much [F9].
 
@@ -127,8 +127,8 @@ Labels: *ran* = measured or tested here; *read* = from the code or docs;
 | PyPSA | `b4c9e9a4` | merge of `feat/mathspec-formulation` @ `9e7a7648` and `datarecord-backend` @ `ab8b65d7`, base `34509119` |
 | PyPSA | `1921a488` | `pypsa/optimization/spec/record.py`: serve the plain keys off the record |
 | PyPSA | `9104840f` | serve snapshot-keyed keys directly (drops the object-snapshot refusal) |
-| PyPSA | `0f9191e7` | `direct(expand=False)`: a key's table leaves out the dims it does not vary along (C2) |
-| PyPSA | `ded77f19` | C2 takes those dims from its type's own flags |
+| PyPSA | `0f9191e7` | `direct(expand=False)`: a key's table leaves out the dims it does not vary along (E) |
+| PyPSA | `ded77f19` | E takes those dims from its type's own flags |
 | linopy | `658bed03` | match a table against an object index by its values (F5) |
 | linopy | `206f3f4e` | a parameter table may leave out a dim its values are constant over |
 
@@ -237,13 +237,14 @@ Why a key stays on pandas:
 
 Synthetic network (`synthetic.py`): N buses, 3 generators, a load and a
 battery per bus. `create_model(consistency_check=False)`, no solve, fresh
-process per run, minimum of 3 runs. A, A′, B, C and C2 build equal models
+process per run, minimum of 3 runs. A, B, C, D and E build equal models
 (ran). Detail:
-[`sweep.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/sweep.md).
+[`sweep.md`](https://github.com/FabianHofmann/energy-lab/blob/exp/spec-on-record/experiments/spec-on-record/sweep.md). It names the builds
+A, A′, B, C and C2; here they are A, B, C, D and E.
 
 Every path except A starts from the record file. Its time is open + load
-(A′ only) + build, measured after imports; its memory is peak RSS minus RSS
-after imports. Opening takes 1.0 to 1.1 s. A′ loads the whole record into
+(B only) + build, measured after imports; its memory is peak RSS minus RSS
+after imports. Opening takes 1.0 to 1.1 s. B loads the whole record into
 pandas with the public `PyPSA.build(record)` (`network/io/datarecord/tool.py:494`)
 in 2.1 to 2.7 s. A, the network generated in memory, is a reference only:
 it reads no file. The builds are defined in
@@ -251,7 +252,7 @@ it reads no file. The builds are defined in
 
 Size sweep, series data (ran). Total time in s, peak memory in MB.
 
-| Buses × snapshots | Variables | A′ s | B s | C s | C2 s | A s (ref) | A′ MB | B MB | C MB | C2 MB | A MB (ref) |
+| Buses × snapshots | Variables | B s | C s | D s | E s | A s (ref) | B MB | C MB | D MB | E MB | A MB (ref) |
 | ----------------- | --------- | ---- | --- | --- | ---- | --------- | ----- | ---- | ---- | ----- | ---------- |
 | 10 × 168 | 0.01 M | 6.1 | 5.7 | 7.4 | 6.9 | 3.0 | 85 | 87 | 117 | 104 | 29 |
 | 50 × 730 | 0.28 M | 6.5 | 6.1 | 8.5 | 7.5 | 3.2 | 171 | 176 | 314 | 215 | 114 |
@@ -261,7 +262,7 @@ Size sweep, series data (ran). Total time in s, peak memory in MB.
 
 Density sweep at 100 × 1460 (ran), same columns.
 
-| Variant | A′ s | B s | C s | C2 s | A s (ref) | A′ MB | B MB | C MB | C2 MB | A MB (ref) |
+| Variant | B s | C s | D s | E s | A s (ref) | B MB | C MB | D MB | E MB | A MB (ref) |
 | ------- | ---- | --- | --- | ---- | --------- | ----- | ---- | ---- | ----- | ---------- |
 | series | 7.4 | 6.6 | 9.9 | 7.7 | 3.5 | 454 | 458 | 885 | 550 | 383 |
 | broadcast (static) | 6.8 | 6.3 | 10.6 | 7.9 | 3.6 | 441 | 440 | 876 | 414 | 377 |
@@ -271,33 +272,33 @@ What linopy reads at 300 × 2190 (ran):
 
 | Path | Frames | Rows | MB | Frames over snapshots |
 | ---- | ------ | ---- | -- | --------------------- |
-| C | 69 | 22 283 066 | 660 | 35 |
-| C2 | 69 | 4 620 025 | 117 | 3 |
+| D | 69 | 22 283 066 | 660 | 35 |
+| E | 69 | 4 620 025 | 117 | 3 |
 
-- **B saves a little time against A′, no memory** (F6). 0.4 to 0.8 s less
-  at all 7 points, within B's run-to-run spread (up to 1.5 s) but with the
-  same sign every time; peaks within 7 MB (ran). A′ and B run the same
-  readers. At 300 × 4380, A′ reads all 94 keys (static 1.22 s, series
-  1.76 s); B reads the 37 the build asks for (static 1.32 s, mostly under
+- **C saves a little time against B, no memory** (F6). 0.4 to 0.8 s less
+  at all 7 points, within C's run-to-run spread (up to 1.5 s) but with the
+  same sign every time; peaks within 7 MB (ran). B and C run the same
+  readers. At 300 × 4380, B reads all 94 keys (static 1.22 s, series
+  1.76 s); C reads the 37 the build asks for (static 1.32 s, mostly under
   `check()`, series 1.11 s). Most of the cost is DuckDB binding one query per
-  key (A′ 4 472 binds, 1.6 s; B 3 445, 1.35 s), not moving data, so the load
+  key (B 4 472 binds, 1.6 s; C 3 445, 1.35 s), not moving data, so the load
   barely grows with the record (ran, cProfile). Starting from a record at
   all costs 3.1 to 3.9 s and 56 to 84 MB over A (ran).
-- **C costs the long form** (F7). linopy's contract wants one column per
-  declared dim, so C settles a value stored once to one row per unit ×
+- **D costs the long form** (F7). linopy's contract wants one column per
+  declared dim, so D settles a value stored once to one row per unit ×
   snapshot. A string unit and scenario per row make the frames 4 times the
-  float arrays linopy builds from them (660 MB against 170 MB). 60 % of C's
+  float arrays linopy builds from them (660 MB against 170 MB). 60 % of D's
   build is linopy reading 69 relations; 16.7 s of it is polars pulling the
   DuckDB streams. Ran (profile, frame sizes).
-- **C2 comes close to A′** (F8). 1.0 to 1.3 times A′'s time (C: 1.2 to
-  2.6). Memory 1.1 to 1.3 times A′'s on series data, and below A′ on static
+- **E comes close to B** (F8). 1.0 to 1.3 times B's time (D: 1.2 to
+  2.6). Memory 1.1 to 1.3 times B's on series data, and below B on static
   data (414 against 441 MB broadcast, 537 against 544 MB sparse). Ran. In
-  the earlier build-only profile, the rest of C2's cost is linopy's reads
+  the earlier build-only profile, the rest of E's cost is linopy's reads
   (5.9 s against 0.8 s) and the three real series (inferred).
 - **Input data is not the cost** (F9). At 300 × 4380, A's network takes
   117 MB and its build 3.3 GB: under 4 %. A network with many scenarios, or
   one never fully needed, could differ (inferred, not tested).
-- **Absent rows save C nothing** [F11]. `settle` builds the full cross
+- **Absent rows save D nothing** [F11]. `settle` builds the full cross
   product before the NaN filter, and linopy lays every parameter out on its
   cube (`linopy/long.py:334`). Ran (numbers), read (code).
 - Rendering the spec (`build_spec`, pyparsing and pydantic) is about 5.8 s
@@ -316,7 +317,7 @@ would replace it. `record.py` lines at `9104840f`. All read, unless marked.
 | `Components._source` (`record.py:167,301`) | `Components.source`, or `c.record` (None in memory) |
 | `RecordSource._attributes(ctype)` (`record.py:312`) | `RecordSource.rows(ctype, attr) -> (relation, Flags)` and `RecordSource.members(ctype)` |
 | `RecordSource._con` (`record.py:306`) | `RecordSource.connection` |
-| `RecordSource._settled` plus record-wide `Flags` (C2, `record.py:312` at `ded77f19`) | per-type `Flags` of the resolved rows; record-wide ones cost C2 1.1 s and 0.2 GB at 300 × 4380 (ran) |
+| `RecordSource._settled` plus record-wide `Flags` (E, `record.py:312` at `ded77f19`) | per-type `Flags` of the resolved rows; record-wide ones cost E 1.1 s and 0.2 GB at 300 × 4380 (ran) |
 | `NetworkSources._providers`, `_component` (`record.py:159,163`) | `provided(name)`, `component(name)` on `SpecSources` |
 | `NetworkSources._derived`, a wrap of `da` (`record.py:100,107`) | a read log on `SpecSources` |
 | `WRITTEN`: a hand list of what `calculate_dependent_values` writes | a per-component set of attributes written since open, or export dependent values |
@@ -357,7 +358,7 @@ the parsed spec (`spec.parameters`, `declared`) and needed nothing more
 ## Follow-ups
 
 Upstream changes in landing order, with the pins each one bumps. The direct
-path itself (`record.py`) is not proposed for merge: even C2 costs 1.0 to
+path itself (`record.py`) is not proposed for merge: even E costs 1.0 to
 1.3 times the eager pandas path (F8, F9).
 
 1. `mathspec`: nothing.
@@ -404,7 +405,7 @@ pipeline. unsure claim") made these claims.
 | the default consistency check reads every time series | confirmed | ran |
 | `_numeric` loads frames only to test `.columns.empty` | confirmed in substance: it asks for every numeric attribute, most come back empty | ran |
 | relations cost more than pandas for dense series (+1.5 s, +700 MB) | confirmed and explained: the long form (F7) | ran |
-| relations could pay for sparse data | refuted for this design: absent rows save C nothing (F11) | ran |
+| relations could pay for sparse data | refuted for this design: absent rows save D nothing (F11) | ran |
 | the peak is mostly the linopy model | confirmed (F9) | ran |
 | linopy `long.py` object-index bug | confirmed, fixed, MRE (F5) | ran |
 | the spec should declare `snapshot` as an `int` dim (positions), a spec break; the linopy bug then does not matter | not needed: with the linopy fix, the `str` dim stays and snapshot keys go direct | ran |
