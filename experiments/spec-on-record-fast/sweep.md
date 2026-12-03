@@ -12,8 +12,9 @@ Answer:
   and 0.1 to 0.8 s faster than B from 50 buses on. The run-to-run spread
   is larger than the gap to C.
 - **Memory: yes, on series data.** H peaks 8 % below B and C at
-  300 × 4380 (3081 against 3364 MB), and below the in-memory reference A
-  (3272 MB). On static data the gain is 6 %, on sparse data 3 %.
+  300 × 4380 (3081 against 3364 MB). On static data the gain is 6 %, but E and
+  F have it too, so the dense layout does not cause it. On sparse data
+  the gain is 3 %.
 - **The old path was wasteful, the colleagues are right about that.** E
   spent 5.6 s on 69 keys that pandas reads in 1.1 s. The new path reads
   them in 0.9 s.
@@ -70,7 +71,10 @@ build after the imports. Memory = peak RSS − RSS after the imports.
 Equality (ran): `sweep.py check` builds A to H at 10 × 48 for series,
 broadcast and sparse. Every model equals A's
 (`linopy.testing.assert_model_equal`). In G and H all 69 direct keys take
-the new route; none falls back to the relation.
+the new route; none falls back to the relation. An independent review
+repeated this at 300 × 4380: G and H equal A, 69 of 69 keys as arrays
+(ran). The PyPSA unit test asserts only that some key takes the new
+route, so a partial fallback would pass it.
 
 ## Where the time went before: C against E
 
@@ -95,7 +99,10 @@ excludes the steps nested in it. Ran.
 | total | 11.81 | 17.27 | 13.84 | 11.85 | 10.64 |
 
 The instrumented totals are 0.6 to 2 s above the plain ones, and one run
-varies by about 0.5 s. Read the rows, not the last digit.
+varies by about 0.5 s. Read the rows, not the last digit. The budget is
+one run per path, and C's key cost is counted differently from G's (C's
+includes its `lazy.dynamic` reads). Differences below 0.5 s between
+columns are not established.
 
 - **The 69 plain keys** cost C 1.14 s (its `lazy.dynamic` and
   `NetworkSources` rows less H's). They cost E 5.57 s, F 2.47 s, G 0.87 s
@@ -155,8 +162,10 @@ Total time from the record in s, and peak MB. Ran.
 | 300 × 2190 | 1749 | 1754 | 3594 | 2084 | 1984 | 1609 | 1601 | 1668 |
 | 300 × 4380 | 3363 | 3364 | 6883 | 3729 | 3807 | 3098 | 3081 | 3272 |
 
-Spread of the 3 runs in total time: under 0.7 s for most cells, up to
-1.7 s (G, 300 × 4380: 10.9, 10.9, 12.6 s) and 3.2 s for D. Peak MB varies by under 4 %.
+Spread of the 3 runs in total time: above 0.7 s in half of the 56 cells,
+up to 2.1 s (F, 300 × 4380: 11.9, 14.0, 12.5 s) and 3.2 s for D. Peak MB
+varies by up to 6 %. At 300 × 4380 the memory ranges of G and H
+(3081 to 3119 MB) and of C (3364 to 3395 MB) do not overlap.
 `sweep.py report` prints open, load and build for every point and path.
 
 ## Density sweep (100 buses × 1460 snapshots)
@@ -177,13 +186,12 @@ Spread of the 3 runs in total time: under 0.7 s for most cells, up to
 
 1. **[F1] The direct path now ties lazy pandas in time.** G and H are
    within 0.3 s of C at every size from 50 buses, and 0.1 to 0.4 s slower
-   at 10 × 168. The spread of a cell is 0.2 to 1.7 s, so the sign of the
+   at 10 × 168. The spread of a cell is 0.2 to 2.1 s, so the sign of the
    gap is not established. Ran.
 2. **[F2] It beats eager pandas by a little.** H is 0.1 to 0.8 s faster
    than B at every point but 10 × 168, where they tie. C already was. Ran.
 3. **[F3] It needs less memory on series data.** G and H peak 7 to 8 %
-   below B and C at 300 buses (−266 and −283 MB at 300 × 4380) and below
-   A. At 100 × 1460: −7 % for series, −6 % for broadcast, −3 % for sparse.
+   below B and C at 300 buses (−266 and −283 MB at 300 × 4380). At 100 × 1460: −7 % for series, −6 % for broadcast, −3 % for sparse.
    At 50 buses and below there is no gain. Ran. Cause, inferred: C keeps
    the series twice, as the lazy network's pandas frames and as the
    arrays linopy reads; G keeps only the arrays. The shares are not

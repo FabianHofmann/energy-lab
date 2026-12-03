@@ -9,7 +9,7 @@ Issue: #20
 - **The question.** [spec-on-record](spec-on-record.md) found the direct
   DuckDB path slower than pandas. Was the path only written badly?
 - **Partly, yes.** The old direct path (E) spent 5.6 s on 69 keys that
-  pandas reads in 1.1 s. A tuned path (H) reads them in 0.9 s.
+  pandas reads in about 1 s. A tuned path (H) also reads them in about 1 s.
 - **Time: a tie.** At 300 buses × 4380 snapshots, H builds in 10.8 s, lazy
   pandas (C) in 11.0 s, eager pandas (B) in 11.6 s. The gap to C is smaller
   than the run-to-run spread.
@@ -82,15 +82,19 @@ Where the time goes at 300 × 4380, one instrumented run, s (ran):
 | Step | C | E | H |
 | ---- | - | - | - |
 | the 69 plain keys | 1.14 | 5.57 | 0.86 |
-| everything else | 10.7 | 11.7 | – |
+| everything else | 10.7 | 11.7 | 9.8 |
+
+One run per path, with about 0.5 s of noise, and C's key cost is counted
+a little differently from H's. Only E's column stands out.
 
 - **The direct path ties lazy pandas in time** [F1]. G and H are within
-  0.3 s of C at every size from 50 buses. A cell's spread is 0.2 to 1.7 s,
+  0.3 s of C at every size from 50 buses. A cell's spread is 0.2 to 2.1 s,
   so the sign of the gap is not established. Ran.
 - **It beats eager pandas by a little** [F2]. H is 0.1 to 0.8 s faster than
   B from 50 buses on. C already was. Ran.
 - **It needs less memory on series data** [F3]. 7 to 8 % below B and C at
-  300 buses, and below A. Cause inferred: C holds the series twice, as
+  300 buses; the run ranges do not overlap (ran). On static data E and F
+  save as much, so the dense layout is not the cause there. Cause inferred: C holds the series twice, as
   pandas frames and as linopy's arrays; G holds only the arrays.
 - **E lost to its SQL, then to the table form** [F4]. E joined a default
   row to every coordinate, so a window ran over 7.9 M rows: 3.3 s. The
@@ -123,6 +127,19 @@ Checks (ran): A to H build equal models at 10 × 48 for all three densities
 (`linopy.testing.assert_model_equal`). PyPSA's three spec test files: 257
 passed, 1 xfailed.
 
+An independent review (ran, read) found the timed region the same for all
+builds, B and C untouched by the diff, and every table cell equal to
+`sweep.json`. It repeated the equality check at 300 × 4380: G and H equal
+A, and all 69 direct keys go as arrays. Open points it raised:
+
+- G places values by row position. It relies on the record's `_pos`
+  matching the pandas index order (`row_number() OVER ()`, no `ORDER BY`).
+  A mismatch would misplace values without an error. It held in every
+  check.
+- The unit test asserts that some key goes as an array, not all.
+- `sweep.json` holds no commit hash and no timestamp.
+- The probe (H) can differ from pandas for a network with no snapshots.
+
 Not tried: providers and `check()` as queries; one scan per series
 attribute over all types; multi-period snapshots and `int` or `str`
 parameters in G (they fall back to the table path); stochastic networks
@@ -154,6 +171,6 @@ New issues: none yet.
 | the direct path (D) costs 1.2 to 2.6 times B's time | confirmed for D; reproduced | ran |
 | E costs 1.0 to 1.3 times B's time | confirmed for E; a tuned path costs 0.9 to 1.0 times | ran (F1, F2) |
 | the direct path needs a linopy change to come close (PyPSA/linopy#1225) | refuted: G needs no linopy change | ran (F5) |
-| E uses less memory than B only on static data | refined: G and H use less on series data too | ran (F3) |
+| E uses less memory than B only on static data | confirmed; G and H use less on series data too | ran (F3) |
 | the input data is not the cost, so no read path can save much | confirmed | ran (F6) |
 | do not merge the direct path now | stands, for a different reason: it ties, it does not lose | inferred |
