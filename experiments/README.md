@@ -9,3 +9,4 @@ the commit combination.
 | [spec-build](spec-build.md) | Does PyPSA PR 2128 work with the linopy and mathspec heads? | PyPSA, datarecord | answered |
 | [spec-on-datarecord-backend](spec-on-datarecord-backend.md) | Can the spec build run on a lazily opened datarecord record, and do DuckDB relations beat pandas as the carrier? | PyPSA | superseded by [spec-on-record](spec-on-record.md) |
 | [spec-on-record](spec-on-record.md) | Can the spec build read a lazily opened record, and hand linopy the record's tables directly? | PyPSA, linopy | answered |
+| [spec-on-record-fast](spec-on-record-fast.md) | With a careful implementation, does the direct DuckDB path of the spec build beat pandas? | PyPSA | answered |
