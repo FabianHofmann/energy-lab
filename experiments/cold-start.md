@@ -27,7 +27,7 @@ be removed without caching anything on disk?
 
 | Repository | Branch | Head | Why it changes |
 | ---------- | ------ | ---- | -------------- |
-| PyPSA | `exp/cold-start` | `a56a39f` | the fixes, on `v2` @ `49be419` |
+| PyPSA | `exp/cold-start` | PyPSA/PyPSA#2244 | the fixes, on `v2` @ `49be419` |
 | mathspec | `exp/cold-start` | `05263d3` | head of energy-models/mathspec#1045 |
 | datarecord | `exp/cold-start` | one commit on `c726447` | imports `NAME` from `mathspec._grammar`, which PR 1045 needs |
 | linopy | `exp/cold-start` | `4e78d4e` | unchanged, the pin of `v2` |
@@ -95,7 +95,7 @@ Upstream PRs in landing order:
 1. `mathspec`: merge energy-models/mathspec#1045.
 2. `datarecord`: take `NAME` from `mathspec._grammar` (branch
    `exp/cold-start`), with #1045. Still a private name, so #2 stays open.
-3. `pypsa`: the PyPSA commits above, into `v2`; bump the `mathspec` pin to
+3. `pypsa`: PyPSA/PyPSA#2244, into `v2`; bump the `mathspec` pin to
    the merge of #1045.
 
 Open decisions:
