@@ -1,0 +1,352 @@
+{
+ "C": {
+  "open": [
+   1.0697808909999367,
+   1
+  ],
+  "check()": [
+   0.2566706620000332,
+   1
+  ],
+  "calculate_dependent_values": [
+   0.012904184000035457,
+   2
+  ],
+  "spec render": [
+   2.2443277120000857,
+   1
+  ],
+  "lazy.static (pandas)": [
+   1.0660814840002786,
+   11
+  ],
+  "lazy.dynamic (pandas)": [
+   0.9609472500005722,
+   37
+  ],
+  "NetworkSources keys (pandas)": [
+   0.6332733099989127,
+   234
+  ],
+  "direct: refusal": [
+   0,
+   0
+  ],
+  "direct: build the query": [
+   0,
+   0
+  ],
+  "direct: run the query, to polars": [
+   0,
+   0
+  ],
+  "direct: linopy table ingest": [
+   0,
+   0
+  ],
+  "direct: linopy grid": [
+   0,
+   0
+  ],
+  "linopy from_spec, the rest": [
+   5.370114312000169,
+   1
+  ],
+  "relabel, scale, split": [
+   8.341000011569122e-06,
+   1
+  ],
+  "load after open": [
+   8.443000297120307e-06,
+   1
+  ],
+  "create_model, the rest": [
+   0.1999918289998277,
+   1
+  ],
+  "total": [
+   11.81410841800016,
+   1
+  ]
+ },
+ "E": {
+  "open": [
+   1.0972008119997554,
+   1
+  ],
+  "check()": [
+   0.2644912799996746,
+   1
+  ],
+  "calculate_dependent_values": [
+   0.012638318999961484,
+   2
+  ],
+  "spec render": [
+   2.3102573719997963,
+   1
+  ],
+  "lazy.static (pandas)": [
+   1.091891915000815,
+   11
+  ],
+  "lazy.dynamic (pandas)": [
+   0.3078692169997339,
+   3
+  ],
+  "NetworkSources keys (pandas)": [
+   0.4777618910043202,
+   165
+  ],
+  "direct: refusal": [
+   0.04522885000687893,
+   211
+  ],
+  "direct: build the query": [
+   0.786981072994422,
+   211
+  ],
+  "direct: run the query, to polars": [
+   3.7482060019997334,
+   69
+  ],
+  "direct: linopy table ingest": [
+   0.7827849960017375,
+   62
+  ],
+  "direct: linopy grid": [
+   0.20090544399954524,
+   62
+  ],
+  "linopy from_spec, the rest": [
+   5.948325506993115,
+   1
+  ],
+  "relabel, scale, split": [
+   1.1014999927283498e-05,
+   1
+  ],
+  "load after open": [
+   1.7909000234794803e-05,
+   1
+  ],
+  "create_model, the rest": [
+   0.1939936030003082,
+   1
+  ],
+  "total": [
+   17.26856520499996,
+   1
+  ]
+ },
+ "F": {
+  "open": [
+   1.1670151289999922,
+   1
+  ],
+  "check()": [
+   0.24058578799895258,
+   1
+  ],
+  "calculate_dependent_values": [
+   0.012329266000051575,
+   2
+  ],
+  "spec render": [
+   2.1324960459996873,
+   1
+  ],
+  "lazy.static (pandas)": [
+   1.123457706001318,
+   11
+  ],
+  "lazy.dynamic (pandas)": [
+   0.2705254210000021,
+   3
+  ],
+  "NetworkSources keys (pandas)": [
+   0.4439366320020781,
+   165
+  ],
+  "direct: refusal": [
+   0.05245468800148956,
+   211
+  ],
+  "direct: build the query": [
+   0.5082806089981204,
+   211
+  ],
+  "direct: run the query, to polars": [
+   1.093954118997317,
+   69
+  ],
+  "direct: linopy table ingest": [
+   0.7114640699996926,
+   62
+  ],
+  "direct: linopy grid": [
+   0.11405994600045233,
+   62
+  ],
+  "linopy from_spec, the rest": [
+   5.80080207400033,
+   1
+  ],
+  "relabel, scale, split": [
+   9.898999905999517e-06,
+   1
+  ],
+  "load after open": [
+   7.205000201793155e-06,
+   1
+  ],
+  "create_model, the rest": [
+   0.17129531200043857,
+   1
+  ],
+  "total": [
+   13.84267391000003,
+   1
+  ]
+ },
+ "G": {
+  "open": [
+   1.101206080999873,
+   1
+  ],
+  "check()": [
+   0.24705580399995597,
+   1
+  ],
+  "calculate_dependent_values": [
+   0.01255466400016303,
+   2
+  ],
+  "spec render": [
+   2.162841268000193,
+   1
+  ],
+  "lazy.static (pandas)": [
+   1.0641797650000626,
+   11
+  ],
+  "lazy.dynamic (pandas)": [
+   0.2882855709999603,
+   3
+  ],
+  "NetworkSources keys (pandas)": [
+   0.430349755001771,
+   165
+  ],
+  "direct: refusal": [
+   0.04979826799217335,
+   375
+  ],
+  "direct: build the query": [
+   0.8237328680052087,
+   211
+  ],
+  "direct: run the query, to polars": [
+   0,
+   0
+  ],
+  "direct: linopy table ingest": [
+   0,
+   0
+  ],
+  "direct: linopy grid": [
+   0,
+   0
+  ],
+  "linopy from_spec, the rest": [
+   5.476296841000931,
+   1
+  ],
+  "relabel, scale, split": [
+   8.673999673192156e-06,
+   1
+  ],
+  "load after open": [
+   8.194000201910967e-06,
+   1
+  ],
+  "create_model, the rest": [
+   0.19251222099956067,
+   1
+  ],
+  "total": [
+   11.848829973999727,
+   1
+  ]
+ },
+ "H": {
+  "open": [
+   0.9476567100000466,
+   1
+  ],
+  "check()": [
+   0.22216445500043847,
+   1
+  ],
+  "calculate_dependent_values": [
+   0.01125807100061138,
+   2
+  ],
+  "spec render": [
+   2.0707257849999223,
+   1
+  ],
+  "lazy.static (pandas)": [
+   0.9285515079996003,
+   11
+  ],
+  "lazy.dynamic (pandas)": [
+   0.017335382999590365,
+   2
+  ],
+  "NetworkSources keys (pandas)": [
+   0.428862813001615,
+   165
+  ],
+  "direct: refusal": [
+   0.04889982400391091,
+   375
+  ],
+  "direct: build the query": [
+   0.8087006349919648,
+   211
+  ],
+  "direct: run the query, to polars": [
+   0,
+   0
+  ],
+  "direct: linopy table ingest": [
+   0,
+   0
+  ],
+  "direct: linopy grid": [
+   0,
+   0
+  ],
+  "linopy from_spec, the rest": [
+   4.983166640002764,
+   1
+  ],
+  "relabel, scale, split": [
+   9.875999694486381e-06,
+   1
+  ],
+  "load after open": [
+   7.252000159496674e-06,
+   1
+  ],
+  "create_model, the rest": [
+   0.16952769599947715,
+   1
+  ],
+  "total": [
+   10.636866647999796,
+   1
+  ]
+ }
+}
