@@ -176,9 +176,12 @@ holds both.
 
 - Form A costs about 20 B held per grid cell, whatever the share; its
   constraint keeps one CSR row per grid cell (measured).
-- **[F33] `at` peaks high (measured; cause inferred).** At 10k entities the
-  link costs about 1.8 GiB peak beyond `power` and B, freed after the build.
-  It looks like a full-grid intermediate in linopy's `at`.
+- **[F33] A two-variable objective peaks high (measured).** At 10k entities
+  "+link" peaks about 1.7 GiB above `power` and B alone, freed after the
+  build. The cause is not `at`: dropping the link constraint changes the peak
+  by less than 5 MiB. The spec objective `sum(status) + sum(power)` peaks at
+  4561 MiB against 2873 MiB for `sum(power)` alone; plain linopy
+  `x.sum() + y.sum()` does not (PyPSA/linopy#1228).
 - `from_spec` builds sparse models only, so a dense store cannot be compared.
 
 ### D22 prototype: `given:` dimensions and relations
@@ -223,17 +226,23 @@ Upstream PRs in landing order, each with the pins it bumps:
    `905dfae1`, `6b23a0f9`) and `f13d6301` (`*_nom_set` scenario-invariant,
    D21). Bumps the `linopy` and `mathspec` pins.
 
-Issues to open:
+Issues opened:
 
-- linopy: `at` holds a full-grid intermediate (F33).
-- datarecord: `flags()` rebuilds the owner map per call (F44);
-  `WorkingRecord.set` refuses curves (F43); a deterministic record has an
-  empty `scenario` axis (F40); `Workspace.process().write` fails on a
-  record staged on another connection (I6); the PyPSA tool fails against
-  PyPSA `v2` (U1: 114 failed, 191 errors).
-- datarecord and PyPSA: the scenario-invariant lists lack `v_nom`,
-  `x_pu_eff`, `r_pu_eff` and `(cyclic_)delay` (F51).
-- mathspec: `merge` compares relation fields by spelling (I11).
+- PyPSA/linopy#1228: a spec objective over two variables peaks high (F33).
+- energy-models/datarecord#200: `WorkingRecord.flags()` rebuilds the owner
+  map per call, 0.148 s against 0.007 s for `Record.flags()` (F44).
+- energy-models/datarecord#201: `WorkingRecord.set` refuses curves (F43).
+- energy-models/datarecord#202: should a deterministic record's empty
+  `scenario` axis swallow rows NULL in `scenario`? (F40)
+- energy-models/datarecord#203: writing a record staged on another
+  workspace fails (I6).
+- energy-models/datarecord#204: the scenario-invariant lists lack
+  `v_nom`, `x_pu_eff`, `r_pu_eff` and `(cyclic_)delay`, in datarecord and
+  in PyPSA's copy (F51).
+- energy-models/mathspec#1082: `merge` compares relation fields by
+  spelling (I11).
+- Already covered: the PyPSA tool fails against PyPSA `v2` (U1), by the
+  open PR energy-models/datarecord#193.
 
 ## Decisions
 
