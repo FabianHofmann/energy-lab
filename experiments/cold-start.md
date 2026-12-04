@@ -95,7 +95,7 @@ Upstream PRs in landing order:
 1. `mathspec`: merge energy-models/mathspec#1045.
 2. `datarecord`: take `NAME` from `mathspec._grammar` (branch
    `exp/cold-start`), with #1045. Still a private name, so #2 stays open.
-3. `pypsa`: PyPSA/PyPSA#2244, into `v2`; bump the `mathspec` pin to
+3. `pypsa`: PyPSA/PyPSA#2244, merged into `v2` (`a2d76d6`). Still to do: bump the `mathspec` pin to
    the merge of #1045.
 
 Open decisions:
@@ -107,3 +107,7 @@ Open decisions:
   setting, so not for the library.
 - pre-built Lark tables (30–45 ms); not worth the coupling to Lark's version.
 - the 1.5 s import of pypsa: the next target.
+- `test_a_trait_is_a_spec_of_its_own` renames both sides as text, so it would
+  miss a placeholder in a label or case name, which `mathspec.rename` keeps.
+  Compare against `mathspec.rename` plus descriptions only. The lasting fix:
+  `mathspec.rename` without loading twice, so PyPSA can call it again.
