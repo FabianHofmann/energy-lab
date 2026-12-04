@@ -13,4 +13,4 @@
 [submodule "mathspec"]
 	path = repos/mathspec
 	url = https://github.com/energy-models/mathspec.git
-	branch = main
+	branch = exp/flat-entity-record
