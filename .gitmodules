@@ -1,15 +1,15 @@
 [submodule "PyPSA"]
 	path = repos/PyPSA
 	url = https://github.com/PyPSA/PyPSA.git
-	branch = master
+	branch = exp/flat-entity-record
 [submodule "linopy"]
 	path = repos/linopy
 	url = https://github.com/PyPSA/linopy.git
-	branch = master
+	branch = exp/flat-entity-record
 [submodule "datarecord"]
 	path = repos/datarecord
 	url = https://github.com/energy-models/datarecord.git
-	branch = main
+	branch = exp/flat-entity-record
 [submodule "mathspec"]
 	path = repos/mathspec
 	url = https://github.com/energy-models/mathspec.git

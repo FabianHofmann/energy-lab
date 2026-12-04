@@ -15,6 +15,7 @@ dependencies = [
 
 [tool.uv]
 package = false
+override-dependencies = ["linopy", "mathspec", "datarecord", "pypsa"]
 
 [tool.uv.sources]
 pypsa = { path = "repos/PyPSA", editable = true }
