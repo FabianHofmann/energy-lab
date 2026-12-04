@@ -1,0 +1,206 @@
+# flat-entity-record
+
+Status: answered
+
+Issue: #22
+
+## In short
+
+- **The question.** Can one flat spec over one `entity` dimension, fed only
+  from a datarecord `WorkingRecord`, reproduce `n.optimize()` with no rename
+  layer? What does it cost in memory?
+- **Yes.** The flat build reads only the record and matches `n.optimize()`
+  on three networks, an LP and a MILP among them. Its variables carry the
+  spec's names: `power`, `power_capacity`, `energy_capacity`, `status`.
+- **The record and the spec meet through a checked contract.** datarecord
+  turns the record's schema into a mathspec fragment, and `mathspec.merge`
+  refuses a spec that reads the data differently. The contract found a
+  real error in the record schema (F34).
+- **No pandas between record and linopy.** `settle`, `default_by` and the
+  curve split run in DuckDB and hand linopy Arrow tables.
+- **Subset dimensions are needed.** A variable masked over the full
+  `entity` grid costs about 20 B per grid cell, whatever share of entities
+  has it. Over a subset dimension it costs 35× less at 10k entities (I2).
+- **Next.** Land mathspec#1025 and its linopy pair. Fix the record schema.
+  Decide D21–D25.
+
+## Question
+
+Can one flat spec, fed only from a datarecord working record, reproduce
+today's `n.optimize()` without the rename layer, and at what memory cost?
+
+## Branches
+
+| Repository | Branch | Base | Why it changes |
+| --- | --- | --- | --- |
+| mathspec | `exp/flat-entity-record` | `feat/tuple-unstack` (energy-models/mathspec#1025) | tuple dimensions and `at` spreads; unchanged |
+| linopy | `exp/flat-entity-record` | `claude/intelligent-edison-7g2rq4` | builds #1025; two fixes on top |
+| datarecord | `exp/flat-entity-record` | `main` | `tools/mathspec.py`: fragment, tables, widened schema |
+| PyPSA | `exp/flat-entity-record` | `v2` | flat build, cherry-picked from `claude/flat-entity-prototype` |
+
+The workspace overrides PyPSA's git pins of `linopy` and `mathspec` with
+`override-dependencies` (I4). The edison branch passes every linopy spec
+test; linopy `master` with #1025 fails 6.
+
+## Result
+
+All six steps pass. Labels: **measured** means a test or run shows it;
+**inferred** follows from code or a measurement.
+
+| Step | Pass | Evidence |
+| --- | --- | --- |
+| 1 Contract | yes | `test_contract_refuses_a_spec_drifting_from_the_record` (4 cases), datarecord `test_merge_refuses_a_spec_that_drifts_from_the_record` |
+| 2 Data route | yes | `test_sources_are_arrow_tables_built_without_pandas`: pandas constructors raise while the tables are built |
+| 3 Math | yes | `test_matches_optimize`: 3-bus objective 10814.17234262126 on both, max `power` gap 0; `model_energy` 9231398738.931208 on both, gap 1.8e-12 |
+| 4 Relations | yes | `test_committable_matches_optimize`: MILP 8665.854489164087 against 8665.854489164089 |
+| 5 Results | yes | `test_results_read_back[lp, milp]`: every variable and the `nodal_balance` dual read back exactly, fresh and after a write |
+| 6 Memory | yes | `scripts/flat-entity-record/memory.py`, 114 runs in `results/memory.jsonl` |
+
+### Step 1: contract
+
+`datarecord.tools.mathspec.fragment(schema, names)` declares the record's
+dimensions and the parameters the spec reads, with dims and dtype. The flat
+spec lists them under `given:`. `mathspec.merge` refuses every drift tried:
+other dims, other dtype, a `str` snapshot.
+
+- **[F34] The `p_nom_set` refusal is right; the record schema is wrong
+  (measured).** The record declares `p_nom_set`, `s_nom_set` and `e_nom_set`
+  over `scenario`. PyPSA's checks treat them as scenario-invariant
+  (`pypsa/optimization/spec/checks.py:67`). `_SCENARIO_INVARIANT` in
+  datarecord `tools/pypsa.py:137` and its copy in PyPSA's
+  `network/io/datarecord/schema.py:122` lack them.
+- **[F35] A dtype refusal says "Restate the dims" (measured).** The message
+  comes from `_fits` in mathspec `_composition.py:592`. Fragments passed as
+  mappings are named only `#1` and `#2`.
+- **[F39] `given:` cannot read dimensions or relations (measured).** The
+  spec restates them, down to the record's 9 component types.
+- **[F41] A `given` entry cannot state `missing:` (measured).** The schema
+  default decides, so `p_nom` reads 0 for a Load. Which types a bound
+  applies to is a spec condition (`power_rated`), not PyPSA's registry.
+- **[F42] The full schema is not one fragment (measured).** The attribute
+  `sub_network` clashes with the dimension `sub_network`, so the fragment
+  covers only the names the spec reads.
+
+### Step 2: data route
+
+`datarecord.tools.mathspec.tables(record, program)` settles each key with
+`settle`, adds default rows from `default_by` where they differ from the
+spec's `missing:`, and splits curves off. Every value is a `pa.Table`.
+linopy converts tables to pandas coordinates inside itself.
+
+- **[F36] `connection` needs no integer labels (measured).** With #1025 the
+  tuple dimension passes through as member columns `entity` and `port`.
+  linopy needed one fix: a dimension's labels from a one-column table.
+- **[F40] A deterministic record has an empty `scenario` axis (measured).**
+  The record declares 142 of 156 attributes over `scenario`, so their NULL
+  rows would settle onto nothing. `as_one_scenario` stages a scenario
+  `base` of weight 1.
+- **[F43] `WorkingRecord.set` cannot stage a curve (measured).** It refuses
+  the `breakpoint` column (`mutable.py:981`).
+- **[F44] Tables from a record are slow (measured).** 5.4 s on the 3-bus
+  network, down from 10.7 s once `flags()` is called once: it rebuilds the
+  owner map on every call. The rest is about 75 ms per DuckDB query
+  (inferred).
+
+### Step 3: math
+
+One `power_upper` and one `power_lower` bound every type. `power_capacity`
+is an expression: the extendable variable, `energy_capacity / max_hours` for
+a Store, or `p_nom`. `v2`'s Store carries `max_hours`. The 3-bus model has
+63 variables and 132 constraints, against 69 and 153.
+
+- **[F37] `Store-p_store` has no counterpart (measured).** A store has one
+  signed `power`.
+- **[F38] `model_energy` has several optima (measured).** Wind and solar
+  both cost 0. The test adds tie-breaking costs of 0.001–0.02.
+
+### Step 4: relations
+
+The record route builds `committable` from the entities whose `committable`
+is true, with relations `committable_entity` and `entity_committable`
+(PyPSA `flat/record.py:72`). `status[scenario, snapshot, committable]`
+meets `power` through `at(power, by=committable_entity[entity])`.
+
+- **[F47] The #1025 member form also works, but the record cannot hold its
+  reverse relation (measured).** datarecord refuses a property that refers
+  to a member dimension (`schema/schema.py:315`). The relation form is the
+  one to use.
+- **[F48] One namespace for all names (measured).** The dimension
+  `committable` collides with the parameter `committable`.
+- Extendable and committable together is refused with `NotImplementedError`
+  (big-M, D24).
+
+### Step 5: results
+
+- **[F49] The result schema is generated from the program (measured).**
+  `datarecord.tools.mathspec.widened` adds the program's dimensions,
+  relations, and one float attribute per variable and constraint over its
+  own dims. A result replaces a same-named attribute only if it holds no
+  rows. PyPSA's empty `status` over `entity` becomes `status` over
+  `committable` (D23).
+- **[F50] A MILP has no duals (measured).** `set_results` writes none.
+
+### Step 6: memory (I2)
+
+T = 8760, median of 3 fresh processes, linopy `18db018b`, mathspec
+`d3a141c5`. Form A masks `status[snapshot, entity]` with `where:`; form B
+declares `status[snapshot, committable]`. "+link" adds a full
+`power[snapshot, entity]` and a constraint joining the two.
+
+| N | share | A held MiB | B held MiB | A+link held | B+link held | A build s | B build s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1000 | 1 % | 215 | 5.4 | 488 | 149 | 0.83 | 0.03 |
+| 1000 | 10 % | 245 | 46 | 572 | 258 | 0.86 | 0.11 |
+| 5000 | 1 % | 856 | 25 | 2217 | 741 | 3.9 | 0.07 |
+| 5000 | 10 % | 943 | 174 | 2384 | 1038 | 4.4 | 0.43 |
+| 10000 | 1 % | 1708 | 49 | 4431 | 1480 | 8.8 | 0.12 |
+| 10000 | 10 % | 1883 | 347 | 4765 | 2066 | 10.7 | 1.0 |
+
+Peak RSS is about twice the held RSS for A and 1.2–1.7× for B; the jsonl
+holds both.
+
+- Form A costs about 20 B held per grid cell, whatever the share; its
+  constraint keeps one CSR row per grid cell (measured).
+- **[F33] `at` peaks high (measured; cause inferred).** At 10k entities the
+  link costs about 1.8 GiB peak beyond `power` and B, freed after the build.
+  It looks like a full-grid intermediate in linopy's `at`.
+- `from_spec` builds sparse models only, so a dense store cannot be compared.
+
+## Follow-ups
+
+Upstream PRs in landing order, each with the pins it bumps:
+
+1. `mathspec`: land the #1025 stack (#1012 → #1013 → #1014 → #1025).
+   Name the dtype in the `_fits` refusal (F35).
+2. `linopy`: land `claude/intelligent-edison-7g2rq4` with `ac33847d` (a
+   dimension from a one-column table) and `61a89dba` (an empty str
+   dimension meets an empty relation, I5). Bumps the `mathspec` pin.
+3. `datarecord`: `3abee3a7` (import `NAME` from `mathspec._grammar`, I3);
+   `tools/mathspec.py` with `fragment`, `tables`, `widened`, merged with
+   the spec-to-schema direction of PR 145; `*_nom_set` scenario-invariant
+   (F34, D21). Bumps the `mathspec` pin.
+4. `pypsa`: the flat build on `v2` (`baf14f3e`, `6059f409`, `9cb4eb82`) and
+   the scenario-invariant copy (F34). Bumps the `linopy` and `mathspec`
+   pins.
+
+Issues to open:
+
+- mathspec: may `given:` read dimensions and relations (F39, D22)?
+- linopy: `at` holds a full-grid intermediate (F33).
+- datarecord: `flags()` rebuilds the owner map per call (F44);
+  `WorkingRecord.set` refuses curves (F43); a deterministic record has an
+  empty `scenario` axis (F40); a property may not refer to a member
+  dimension (F47, D25); `Workspace.process().write` fails on a record
+  staged on another connection (I6); the PyPSA tool fails against PyPSA
+  `v2` (U1: 114 failed, 191 errors).
+
+Open decisions:
+
+- **D21.** Drop `scenario` from `*_nom_set` in the record schema, or read
+  them over `scenario` in the spec. Recommended: the schema.
+- **D22.** Let `given:` read dimensions and relations, so the spec does not
+  restate PyPSA's types.
+- **D23.** Generate result schemas from the program (F49), or declare them
+  in the PyPSA record schema.
+- **D24.** Add big-M for extendable and committable, or keep refusing.
+- **D25.** Let datarecord properties refer to member dimensions.
