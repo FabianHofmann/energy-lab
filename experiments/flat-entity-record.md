@@ -21,7 +21,8 @@ Issue: #22
 - **Subset dimensions are needed.** A variable masked over the full
   `entity` grid costs about 20 B per grid cell, whatever share of entities
   has it. Over a subset dimension it costs 35× less at 10k entities (I2).
-- **Next.** Land mathspec#1025 and its linopy pair. Decide D22 and D23.
+- **Next.** Land mathspec#1025 and its linopy pair (PyPSA/linopy#1142).
+  Decide D23.
 
 ## Question
 
@@ -212,9 +213,9 @@ it.
 Upstream PRs in landing order, each with the pins it bumps:
 
 1. `mathspec`: land the #1025 stack (#1012 → #1013 → #1014 → #1025).
-   Name the dtype in the `_fits` refusal (F35). If D22 is yes: `f2edb8a5`
-   (`given:` dimensions and relations).
-2. `linopy`: land `claude/intelligent-edison-7g2rq4` with `ac33847d` (a
+   Name the dtype in the `_fits` refusal (F35). `f2edb8a5`: `given:`
+   dimensions and relations (D22, energy-models/mathspec#1085).
+2. `linopy`: land PyPSA/linopy#1142, which now holds `ac33847d` (a
    dimension from a one-column table) and `61a89dba` (an empty str
    dimension meets an empty relation, I5). Bumps the `mathspec` pin.
 3. `datarecord`: `3abee3a7` (import `NAME` from `mathspec._grammar`, I3);
@@ -248,9 +249,9 @@ Issues opened:
 
 - **D21, decided: fix the schema.** `*_nom_set` are scenario-invariant in
   both copies (`2ccd10f6`, `f13d6301`).
-- **D22, open, leaning yes.** The prototype removes every value the spec
+- **D22, decided: yes.** The prototype removes every value the spec
   restates from the record and keeps the label check, at merge (F61,
-  F63). It saves no lines.
+  F63). It saves no lines. Proposed in energy-models/mathspec#1085.
 - **D23, open.** Generate result schemas from the program (F49), or declare
   them in the PyPSA record schema. Recommended: generate. Results are
   named after the variables (D19, D20), so the program is their one source.
