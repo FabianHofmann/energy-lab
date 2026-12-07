@@ -106,6 +106,19 @@ linopy converts tables to pandas coordinates inside itself.
   network, down from 10.7 s once `flags()` is called once: it rebuilds the
   owner map on every call. The rest is about 75 ms per DuckDB query
   (inferred).
+- **[F64] The default fill copies unmerged work (measured).** About 70–80 %
+  of `tables()`'s fill (`_filled`, `_defaults`) repeats `_fill` of the open
+  energy-models/datarecord#145, written against an older `main`. On `main`
+  the reader fills defaults (`data-model.md:180`); three readers now do it
+  apart: PR 145, `tables()` and the PyPSA tool's `_resolved`.
+- **[F65] The engine can fill every default (inferred).** linopy already
+  applies a plain `missing:` at build (`attach.py:1178`), and `fragment`
+  already writes the schema's plain `default` there. Only `default_by` and
+  curves fall back to `absent`, so `tables()` adds their rows itself.
+  energy-models/mathspec#1008 lets `missing:` read per category
+  (`{by, fill, otherwise}`). Once linopy reads it, `fragment` writes
+  `default_by` as `missing:` and `tables()` stops filling. The tables keep
+  only stored rows. Unchecked: whether `missing:` covers curves.
 
 ### Step 3: math
 
@@ -223,6 +236,10 @@ Upstream PRs in landing order, each with the pins it bumps:
    `widened`), merged with the spec-to-schema direction of PR 145;
    `2ccd10f6` (`*_nom_set` scenario-invariant, D21). Bumps the `mathspec`
    pin.
+   After energy-models/mathspec#1008 and its linopy support: `fragment`
+   writes `default_by` as `missing: {by, fill, otherwise}`, and `tables()`
+   drops its default fill (D27, F65). DEP 32
+   (energy-models/datarecord#111) takes the same form.
 4. `pypsa`: the flat build on `v2` (`baf14f3e`, `6059f409`, `9cb4eb82`,
    `905dfae1`, `6b23a0f9`) and `f13d6301` (`*_nom_set` scenario-invariant,
    D21). Bumps the `linopy` and `mathspec` pins.
@@ -260,3 +277,9 @@ Issues opened:
 - **D25, decided: no.** Properties may not refer to member dimensions; it
   would not fit linopy and mathspec. The relation form stays the only form
   for subset dimensions (F47).
+- **D26, deferred.** `settle(..., default=...)` for readers outside
+  mathspec (F64). Not proposed for now.
+- **D27, decided: the engine fills.** On the linopy route a default is the
+  declaring fragment's `missing:`, not rows the record adds (F65). One rule,
+  in the spec. `given:` needs nothing: the record fragment declares the
+  parameter, so its `missing:` reaches the merged spec as is.
