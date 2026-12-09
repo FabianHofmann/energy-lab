@@ -10,6 +10,14 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+overrides = [
+    { name = "datarecord", editable = "repos/datarecord" },
+    { name = "linopy", editable = "repos/linopy" },
+    { name = "mathspec", editable = "repos/mathspec" },
+    { name = "pypsa", editable = "repos/PyPSA" },
+]
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -224,15 +232,10 @@ dependencies = [
     { name = "pydantic" },
 ]
 
-[package.optional-dependencies]
-pypsa = [
-    { name = "pypsa" },
-]
-
 [package.metadata]
 requires-dist = [
     { name = "boto3", marker = "extra == 'remote'", specifier = ">=1.35.69" },
-    { name = "duckdb", specifier = "<=2.0.0,>=2.0.0" },
+    { name = "duckdb", specifier = ">=2.0.0,<=2.0.1" },
     { name = "mathspec", specifier = ">=0.5.0a1" },
     { name = "pydantic", specifier = ">=2.12" },
     { name = "pypsa", marker = "extra == 'pypsa'", specifier = ">=1.4" },
@@ -271,7 +274,7 @@ name = "energy-lab"
 version = "0"
 source = { virtual = "." }
 dependencies = [
-    { name = "datarecord", extra = ["pypsa"] },
+    { name = "datarecord" },
     { name = "highspy" },
     { name = "linopy" },
     { name = "mathspec" },
@@ -577,6 +580,15 @@ wheels = [
 ]
 
 [[package]]
+name = "lark"
+version = "1.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/da/34/28fff3ab31ccff1fd4f6c7c7b0ceb2b6968d8ea4950663eadcb5720591a0/lark-1.3.1.tar.gz", hash = "sha256:b426a7a6d6d53189d318f2b6236ab5d6429eaf09259f1ca33eb716eed10d2905", size = 382732, upload-time = "2025-10-27T18:25:56.653Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/82/3d/14ce75ef66813643812f3093ab17e46d3a206942ce7376d31ec2d36229e7/lark-1.3.1-py3-none-any.whl", hash = "sha256:c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12", size = 113151, upload-time = "2025-10-27T18:25:54.882Z" },
+]
+
+[[package]]
 name = "linopy"
 source = { editable = "repos/linopy" }
 dependencies = [
@@ -596,32 +608,32 @@ requires-dist = [
     { name = "coptpy", marker = "extra == 'solvers'", specifier = "!=7.2.1" },
     { name = "cplex", marker = "sys_platform != 'darwin' and extra == 'solvers'" },
     { name = "cuopt-cu12", marker = "sys_platform == 'linux' and extra == 'gpu'", specifier = ">=26.8" },
-    { name = "dask", marker = "extra == 'benchmarks'", specifier = "==2026.8.0" },
+    { name = "dask", marker = "extra == 'benchmarks'", specifier = "==2026.11.0" },
     { name = "dask", marker = "extra == 'dask'", specifier = ">=0.18.0" },
     { name = "gurobipy", marker = "extra == 'dev'" },
     { name = "gurobipy", marker = "extra == 'docs'", specifier = ">=13.0.0" },
     { name = "gurobipy", marker = "extra == 'solvers'" },
-    { name = "highspy", marker = "python_full_version >= '3.12' and extra == 'solvers'", specifier = ">=1.7.1,!=1.14.0,!=1.16.0" },
-    { name = "highspy", marker = "python_full_version < '3.12' and extra == 'solvers'", specifier = ">=1.5.0,!=1.14.0,!=1.16.0" },
+    { name = "highspy", marker = "python_full_version >= '3.12' and extra == 'solvers'", specifier = ">=1.7.1,!=1.14.0,!=1.16.0,!=1.16.1" },
+    { name = "highspy", marker = "python_full_version < '3.12' and extra == 'solvers'", specifier = ">=1.5.0,!=1.14.0,!=1.16.0,!=1.16.1" },
     { name = "highspy", marker = "extra == 'benchmarks'", specifier = "==1.15.1" },
     { name = "highspy", marker = "extra == 'dev'" },
     { name = "highspy", marker = "extra == 'docs'", specifier = ">=1.7.1" },
     { name = "ipykernel", marker = "extra == 'docs'", specifier = "==7.4.0" },
-    { name = "ipython", marker = "extra == 'docs'", specifier = "==9.17.1" },
+    { name = "ipython", marker = "extra == 'docs'", specifier = "==9.19.1" },
     { name = "jupyter", marker = "extra == 'dev'" },
     { name = "knitro", marker = "extra == 'solvers'", specifier = ">=15.1.0" },
     { name = "linopy", extras = ["dask"], marker = "extra == 'dev'" },
-    { name = "mathspec", marker = "python_full_version >= '3.12' and extra == 'spec'", git = "https://github.com/energy-models/mathspec.git?rev=1ea31a70c18634892dede4258aa4c2ca2a07f264" },
+    { name = "mathspec", marker = "python_full_version >= '3.12' and extra == 'spec'", git = "https://github.com/energy-models/mathspec.git?rev=581b59cc8b31b5d75a28fbc0af0e0a0f4eb130b0" },
     { name = "matplotlib", marker = "extra == 'dev'" },
     { name = "matplotlib", marker = "extra == 'docs'", specifier = "==3.11.2" },
     { name = "mindoptpy", marker = "extra == 'solvers'" },
     { name = "mkdocs-jupyter", marker = "python_full_version >= '3.12' and extra == 'docs'", specifier = "==0.27.0" },
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = "==9.8.0" },
     { name = "mkdocs-redirects", marker = "extra == 'docs'", specifier = "==1.2.3" },
-    { name = "mkdocstrings-python", marker = "extra == 'docs'", specifier = "==2.0.10" },
+    { name = "mkdocstrings-python", marker = "extra == 'docs'", specifier = "==2.0.11" },
     { name = "mosek", marker = "extra == 'solvers'" },
     { name = "mypy", marker = "extra == 'dev'" },
-    { name = "netcdf4", marker = "extra == 'benchmarks'", specifier = "==1.7.4" },
+    { name = "netcdf4", marker = "extra == 'benchmarks'", specifier = "==1.7.5.1.post1" },
     { name = "netcdf4", marker = "extra == 'dev'" },
     { name = "numpy" },
     { name = "numpy", marker = "extra == 'benchmarks'", specifier = "==2.4.6" },
@@ -770,15 +782,15 @@ wheels = [
 name = "mathspec"
 source = { editable = "repos/mathspec" }
 dependencies = [
+    { name = "lark" },
     { name = "pydantic" },
-    { name = "pyparsing" },
     { name = "pyyaml" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "lark", specifier = ">=1.1.3" },
     { name = "pydantic", specifier = ">=2.1" },
-    { name = "pyparsing", specifier = ">=3.1" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
 
@@ -1481,6 +1493,7 @@ dependencies = [
     { name = "geopandas" },
     { name = "highspy" },
     { name = "linopy" },
+    { name = "mathspec" },
     { name = "matplotlib" },
     { name = "netcdf4" },
     { name = "networkx" },
@@ -1490,6 +1503,7 @@ dependencies = [
     { name = "plotly" },
     { name = "pyarrow" },
     { name = "pydeck" },
+    { name = "pyyaml" },
     { name = "rapidfuzz" },
     { name = "scipy" },
     { name = "seaborn" },
@@ -1506,15 +1520,16 @@ requires-dist = [
     { name = "cloudpathlib", marker = "extra == 'cloudpath'" },
     { name = "coverage", marker = "extra == 'dev'" },
     { name = "coverage", marker = "extra == 'test'" },
+    { name = "datarecord", marker = "python_full_version >= '3.12' and extra == 'datarecord'", specifier = "==0.1.0a2" },
+    { name = "datarecord", marker = "python_full_version >= '3.12' and extra == 'dev'", specifier = "==0.1.0a2" },
     { name = "deprecation" },
     { name = "geopandas", specifier = ">=0.9" },
     { name = "gurobipy", marker = "extra == 'docs'" },
     { name = "gurobipy", marker = "extra == 'gurobipy'" },
     { name = "highspy" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.1.1" },
-    { name = "linopy", specifier = ">=0.10.0" },
-    { name = "linopy", marker = "extra == 'spec'", git = "https://github.com/PyPSA/linopy.git?rev=bec6acf912fa1972853be6ab6e8f4446ded8ef75" },
-    { name = "mathspec", marker = "python_full_version >= '3.12' and extra == 'spec'", git = "https://github.com/energy-models/mathspec.git?rev=1ea31a70c18634892dede4258aa4c2ca2a07f264" },
+    { name = "linopy", git = "https://github.com/PyPSA/linopy.git?rev=4e78d4ea58858b2ecd9e8fb0afe7bc439e4c79c1" },
+    { name = "mathspec", git = "https://github.com/energy-models/mathspec.git?rev=1ea31a70c18634892dede4258aa4c2ca2a07f264" },
     { name = "matplotlib" },
     { name = "mkdocs-autolinks-plugin", marker = "extra == 'docs'" },
     { name = "mkdocs-ezlinks-plugin", marker = "extra == 'docs'" },
@@ -1552,7 +1567,7 @@ requires-dist = [
     { name = "python-calamine", marker = "extra == 'docs'" },
     { name = "python-calamine", marker = "extra == 'excel'" },
     { name = "python-dotenv", marker = "extra == 'dotenv'" },
-    { name = "pyyaml", marker = "extra == 'spec'" },
+    { name = "pyyaml" },
     { name = "rapidfuzz", specifier = ">=3.9.0" },
     { name = "reuse", marker = "extra == 'dev'", specifier = ">=5.1.1" },
     { name = "ruff", marker = "extra == 'dev'" },
@@ -1568,7 +1583,7 @@ requires-dist = [
     { name = "validators" },
     { name = "xarray" },
 ]
-provides-extras = ["hdf5", "cartopy", "excel", "gurobipy", "cloudpath", "dotenv", "tsam", "spec", "test", "dev", "docs"]
+provides-extras = ["hdf5", "cartopy", "excel", "gurobipy", "cloudpath", "dotenv", "tsam", "datarecord", "test", "dev", "docs"]
 
 [[package]]
 name = "pytest"
