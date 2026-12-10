@@ -1,0 +1,35 @@
+diff --git a/src/mathspec/_lowering.py b/src/mathspec/_lowering.py
+index f5ce3293..0c94e35d 100644
+--- a/src/mathspec/_lowering.py
++++ b/src/mathspec/_lowering.py
+@@ -209,7 +209,8 @@ def lower(spec: Spec) -> Program:
+         curves[pname] = (links, walks, where, gate)
+ 
+     linked = {pname: links for pname, (links, *_) in curves.items()}
+-    errors.extend(_zero_divisor_refusals(spec, variables, entries, constraints, objective, linked))
++    guarded = {pname: (links, where) for pname, (links, _, where, _) in curves.items()}
++    errors.extend(_zero_divisor_refusals(spec, variables, entries, constraints, objective, guarded))
+     if errors:
+         raise ns.error(errors)
+ 
+@@ -366,7 +367,7 @@ def _zero_divisor_refusals(
+     entries: Mapping[str, ExpressionReference],
+     constraints: Mapping[str, Constraint],
+     objective: Objective | None,
+-    curves: Mapping[str, tuple[Expression, ...]],
++    curves: Mapping[str, tuple[tuple[Expression, ...], Mask | None]],
+ ) -> list[str]:
+     """[`zero_divisor_refusals`][mathspec._divisors.zero_divisor_refusals] over every expression the file declares.
+ 
+@@ -384,9 +385,9 @@ def _zero_divisor_refusals(
+             found += zero_divisor_refusals(side, f"Constraint '{name}'", spec.parameters, masks, c.where)
+     if objective is not None:
+         found += zero_divisor_refusals(objective.expression, 'The objective', spec.parameters, masks)
+-    for name, links in curves.items():
++    for name, (links, where) in curves.items():
+         for link in links:
+-            found += zero_divisor_refusals(link, f"piecewise '{name}'", spec.parameters, masks)
++            found += zero_divisor_refusals(link, f"piecewise '{name}'", spec.parameters, masks, where)
+     return list(dict.fromkeys(found))
+ 
+ 

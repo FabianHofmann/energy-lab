@@ -257,7 +257,7 @@ Issues to open, none opened yet. The first ones are proposals:
 - mathspec: a readable multi-period record (F44, after D6); a sum grouped
   by two relations of one key (F45); the link zero-divisor check reads
   `where` (F35: a 6-line patch to `_lowering.py`, unapplied, only in
-  `/tmp/claude-0/s/952080804529/scratchpad/mathspec_divisor.patch`); F18,
+  `scripts/flat-entity-parity/mathspec_divisor.patch`); F18,
   F19, F20/F39, F24, F25/F40, F27, F28 (D5).
 
 ## Decisions
