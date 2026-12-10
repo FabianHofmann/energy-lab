@@ -1,0 +1,44 @@
+# f10_periods_scenarios
+
+Status: **A (scenarios) ported; B (investment periods) not expressible** as the record and mathspec stand (Fa). Whole `test/test_flat_entity.py` at `1f7cc5cc`: 81 passed (24 min). B adds no period math: an unverified spec would be worse than none. The suite now refuses what B would bring (a multi-period record, an inactive entity, `overnight_cost`, `fom_cost`) instead of ignoring it.
+
+## A. Scenarios
+
+Nothing was wrong in the math for more than one scenario (Fe). New: CVaR (`cvar`, `value_at_risk`, `cvar_excess`, two rows), the cost of operation per scenario, and v2's refusal of a `tech_capacity_expansion_limit` with scenarios. Run: `uv run python f10_periods_scenarios.py` in `scripts/flat-entity-parity`. v2 = `n.optimize(include_objective_constant=False)`; for the reference network that is the stored objective plus its stored constant (21915277.5).
+
+| Network | Type | Objective v2 | Objective flat | Rel. gap | Primal gap | Dual gap |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ac_dc_meshed_stochastic` as listed (stored baseline, unique) | LP | 22563101.776223928 | 22563101.776223928 | 0 | 1.4e-12 (all power, all capacities) | nodal 1.7e-12, `mu` 4.5e-13 |
+| same, risk preference alpha 0.9, omega 0.5 (live) | LP | 22563997.68059301 | 22563997.68059301 | 0 | capacities 1.0e-12, CVaR 1.8e-12 | `mu` 9.1e-13 |
+| `stochastic_limited` (test) | LP | 16630.177374649225 | 16630.177374649225 | 0 | capacities 7.1e-15 | `mu` 6.9e-18 |
+| same, risk preference alpha 0.5, omega 0.4 | LP | 16696.408256228173 | 16696.408256228173 | 0 | capacities 7.1e-15, CVaR 0 | `mu` 0 |
+| `stochastic_committed` (test) | MILP | 136273.3 | 136273.29999999973 | 1.9e-15 | capacity 3.5e-11 | – |
+| `stochastic_maintained` (test) | MILP | 27260.3 | 27260.3 | 0 | capacities 0 | – |
+| `multi_period`, `multi_period_storage_stochastic` | LP | 106764.6, 628626.7 | refused (Fa, Fg) | – | – | – |
+
+`mu` is compared with the dual of v2's model rows (Ff). Test networks, two scenarios with weights 0.3 and 0.7 and a load that differs: `stochastic_limited` = `energy_limited` (f07) with `p_nom_min`, `p_nom_max`, `capital_cost`, `marginal_cost`, a limit's `constant` and `state_of_charge_initial` that differ by scenario (the `p_nom_min` of one scenario binds the shared build); `stochastic_committed` = `commitment_ramped_extendable` (big-M fallback, status per scenario); `stochastic_maintained` = `maintenance_mixed` with a unit maintainable in one scenario only. Also equal in objective under two scenarios, in a scratch run: `three_bus`, `storage_units`, `commitment`, `commitment_extendable`, `multiport`, `modular_commitment`.
+
+## Lines
+
+PyPSA `git diff --numstat 1f7cc5cc^..1f7cc5cc`: flat YAML +89 / −14; flat Python +32 / −9 (`record.py`, `build.py`); tests +117 / −2; datarecord, linopy, mathspec 0. Workspace: `f10_periods_scenarios.py` 162.
+
+v2 lines part A needs: `system.yaml` about 80 (two CVaR parameters, three variables, `scenario_opex`, `risk_weighted_opex`, two rows, one assumption); Python `_system.py` `_scenario_weight` and `_cvar`, 14 lines, both dead on the flat route (the record holds the weights; the preference is a keyword). `_capacity._nom_bound` was dead since f06. v2 lines part B would need, not ported: 220 YAML lines name a period or the activity mask (`storage.yaml` 63, `system.yaml` 36, `capacity.yaml` 25, `ramping.yaml` 16, `passive_branch.yaml` 16, `commitment.yaml` 14, others 50); Python `_capacity.py` 30, `_storage.py` 17, `_global_constraints.py` about 65, `_system.py` 14, `sources.active*` 17.
+
+## Model size (variables / constraints / non-zeros), flat vs v2
+
+`ac_dc_meshed_stochastic` 477/1028/2226 vs 359/919/1997; with risk 481/1031/2354 vs 361/922/2125; `stochastic_limited` 204/422/848 vs 216/484/922; `stochastic_committed` 417/1086/2554 vs 385/1054/2490; `stochastic_maintained` 708/1143/2604 vs 692/1125/2570. The flat surplus is the Load `power` and its `power_set` row (f01). CVaR adds 2 + scenarios variables and 1 + scenarios rows in both.
+
+## Findings
+
+- **Fa (record and mathspec; blocks B).** A multi-period record declares `snapshot` over `{period, timestep}`; a single-period one declares it a plain datetime dimension. mathspec orders no dimension with members: `mathspec.to_spec({"dimensions": {"period": {"dtype": "int", "ordered": True}, "timestep": {"dtype": "datetime", "ordered": True}, "snapshot": {"over": ["period", "timestep"], "ordered": True}}})` → "`ordered: true` is on a dimension with `over:`". `flat.yaml` steps along `snapshot` in 14 places (`shift`, `position`, `sum_back`: storage, ramping, commitment). So `contract` refuses the record ("say different things about the dimension 'snapshot'"), and no patch can declare the record's shape. mathspec's advice, entries over `[period, timestep]` that step along `timestep`, changes the dims of every entry and cannot carry a level, a ramp or an up time from one period into the next, which v2 does by default. **Left unported.** One of three things is needed: (1) mathspec orders a dimension with members by the order of its rows. It refuses that on purpose in at least three places (`spec.py:442`, `_expression_resolver.py:776` for `within=`, `_condition_resolver.py:491` for `position`), so this is a language change, not a fix; linopy already labels a tuple by its row position (`attach.py:24`), its stepping over one is not tested; (2) the record keeps `snapshot` plain in a multi-period network and gives it a property `period`, as v2's own spec reads it (`snapshot_period`); (3) a second spec over `[period, timestep]`. With (1) or (2) the rest is data the record already holds: `period`, `period_weighting_objective`, `period_weighting_years`, `build_year`, `lifetime`, `active`, the four `*_per_period` flags, `investment_period`, `max_growth`, `max_relative_growth`. Step 4's guess is then right but for one patch of the dimension `snapshot` in case (1). Test: `test_a_multi_period_record_is_refused`.
+- **Fb (record).** The record does not hold the risk preference: `n.set_risk_preference(alpha=0.9, omega=0.5); n.to_datarecord()` writes no attribute for it and raises nothing; PyPSA's record schema has no attribute without dims. Done: `build_model(record, risk_preference=n.risk_preference)`, a keyword like `committable_big_m`. The schema would need two scalars; a record can hold one, as the result `cvar` shows (`set_results` now writes a result without dims).
+- **Fc (linopy, not fixed).** An objective that reads a masked variable without `missing: 0` is empty, with no error: variables `x` and `extra: {dims: [], where: share > 0}`, objective `sum(cost * x) + share * extra`, `share` 0 → `m.objective` prints `LinearExpression: None`. The flat objective was 0 until the three CVaR variables got `missing: 0`.
+- **Fd (linopy).** A parameter without dims takes one number: a one-row table is refused ("declared with no dims … arrived as DataFrame"), and a hole only passes as `xr.DataArray(nan)`. So `cvar_alpha` reads `missing: 0` and the route always passes two floats; the source test allows a float for such a parameter.
+- **Fe (what is shared across scenarios).** As v2: `power_capacity`, `energy_capacity` and `module_count` are over `entity` alone; status, maintenance and dispatch are per scenario; `capacity_lower` and `capacity_upper` hold in every scenario, which equals v2's tightest bound. The big-M fallback sums the Loads' `p_set` over all scenarios in both routes (earlier F54): equal, and questionable in both. `committable` is over `entity` in the record; `maintainable` is per scenario, and both routes maintain a unit that is maintainable in any scenario.
+- **Ff (PyPSA v2, not the flat route).** With scenarios `n.c.global_constraints.static.mu` is 0 where the model's dual is not (`stochastic_limited`). `n.optimize()` crashes in `consistency_check` for a delay longer than the horizon (`MultiIndex.astype(str)`, test network `delayed`). `n.set_scenarios` refuses piecewise data, so curves that differ by scenario cannot be built or checked.
+- **Fg (record).** `to_datarecord()` refuses integer timesteps of a multi-period network too (f03's Fa).
+- **Fh (silent before).** The flat spec ignored `active`, `overnight_cost` and `fom_cost`. Two assumptions now refuse them (`entity_is_active`, `capital_cost_is_stored`); test `test_what_periods_bring_is_refused`.
+
+## Left out
+
+All of B: the `active` condition over `[entity, period]` and its place in `rating_available`; period weights in the objective and `capital_weight`; the annuity of `overnight_cost` and `fom_cost`; per-period cycling and initial levels; per-period ramp and commitment starts and `opening_late`; delays per period; a cycle basis per period; `investment_period` and period years in global constraints; carrier growth limits and the period helpers of step 7. Of A: curves that differ by scenario (Ff); risk rows are checked on LPs only.
