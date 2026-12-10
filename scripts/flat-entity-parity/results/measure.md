@@ -1,5 +1,4 @@
 # Build cost of the flat route against v2
-
 PyPSA e13b46ba, linopy 3a6f4b53, datarecord 8da6aebd, mathspec 9a9ac290; 4 cores, 15 GiB.
 
 ## Method
