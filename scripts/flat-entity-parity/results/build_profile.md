@@ -2,8 +2,7 @@
 37 × 8760, PyPSA e13b46ba, linopy 3a6f4b53, datarecord 8da6aebd, mathspec 9a9ac290; 4 cores, one process at a time.
 
 ## Method
-- `build_profile.py`: `--mode time` (median of 3 fresh processes, build only), `--mode phases` (one run, timers wrapped around the spec builder's steps; exclusive seconds per step and per declaration, plus dense and active cells), `--mode profile` (one run under `cProfile`). Raw timings: `build_profile.jsonl`.
-- Both routes build through the same interpreter: v2's `create_model` also calls `Model.from_spec`, with `expressions=False` and one declaration per component type (132 declarations; flat has 42).
+- `build_profile.py`: `--mode time` (median of 3 fresh processes, build only), `--mode phases` (one run, timers wrapped around the spec builder's steps; exclusive seconds per step and per declaration, plus dense and active cells), `--mode profile` (one run under `cProfile`). Raw timings: `build_profile.jsonl`. Both routes build through the same interpreter: v2's `create_model` also calls `Model.from_spec`, with `expressions=False` and one declaration per component type (132 declarations; flat has 42).
 - `flat-static`: the six parameters that repeat a static value per snapshot (`efficiency`, `marginal_cost`, `efficiency_dispatch`, `efficiency_store`, `s_max_pu`, `p_min_pu`) declared and fed without `snapshot`; the named expression `power_min_pu` loses `snapshot` too. Spec edited in memory, nothing in `repos/` changed. Same variable and constraint counts as flat.
 - This machine ran slower than for `measure.md` (same commits): v2 11.3 s against 7.5 s, flat 30.3 s against 18.8 s. The ratio is 2.7 here, 2.5 there. All seconds below are from this session.
 
@@ -33,8 +32,7 @@
 
 Slowest declarations (flat-static, no expressions; v2 counterparts): `energy_balance` 3.0 (Store + StorageUnit 1.0), `power_upper` + `power_lower` 5.5 (all `p` bounds 2.4), `power_set` 1.7 (94 % of its cells masked), `energy_upper` 1.6 (0.2), `nodal_balance` 1.5 (2.1), `global_constraint_upper` 1.0 (3.0). Dense cells: flat 30.8 M variables for 8.0 M active, 23.7 M constraints for 15.6 M; v2 8.7 M / 8.4 M and 21.8 M / 17.2 M.
 
-Top 10 by cumulative time (`cProfile`). Flat (34.3 s): `from_spec`, `builder.build` 33.7, `_from_terms` 24.0, `_built` 17.7, `terms.materialised` 17.0, `_constraints` 16.5, `_expressions` 12.7, `context.kept` 9.2, `terms._combined` 8.0, `csr._interleaved` 7.9. v2 (14.7 s): `create_model`, `from_spec` 11.6, `_constraints` 7.3, `_from_terms` 6.5, `_built` 5.1, `terms.linear` 5.1, `context.kept` 4.2, `terms.table` 3.4, `terms.materialised` 3.0, `layers.build_spec` 2.3.
-Most self time in flat: `_interleaved` 3.1, `terms._key` 3.0, `ndarray.repeat` 2.8, `coo_tocsr` 2.5, `numpy.full` 1.8, `xarray where` 1.7 s; v2 has none above 0.9 s.
+Top 10 by cumulative time (`cProfile`). Flat (34.3 s): `from_spec`, `builder.build` 33.7, `_from_terms` 24.0, `_built` 17.7, `terms.materialised` 17.0, `_constraints` 16.5, `_expressions` 12.7, `context.kept` 9.2, `terms._combined` 8.0, `csr._interleaved` 7.9. v2 (14.7 s): `create_model`, `from_spec` 11.6, `_constraints` 7.3, `_from_terms` 6.5, `_built` 5.1, `terms.linear` 5.1, `context.kept` 4.2, `terms.table` 3.4, `terms.materialised` 3.0, `layers.build_spec` 2.3. Most self time in flat: `_interleaved` 3.1, `terms._key` 3.0, `ndarray.repeat` 2.8, `coo_tocsr` 2.5, `numpy.full` 1.8, `xarray where` 1.7 s; v2 has none above 0.9 s.
 
 ## Causes of flat's extra 19.0 s
 | cause | s | how known | change that removes it |
