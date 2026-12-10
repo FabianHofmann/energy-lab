@@ -18,7 +18,7 @@ All v2 objectives equal the stored ones. The baseline marks `ramping_extendable_
 
 ## Lines (`git diff --numstat abeb80a0^..abeb80a0`, added / removed)
 
-flat YAML +143 / −63 (`flat.yaml` +141 / −1, `linearized_uc.yaml` +2 / −62); flat Python 0; tests +63 / −6; datarecord, linopy, mathspec 0. Workspace: `f05_ramping.py` 94.
+flat YAML +143 / −63 (`flat.yaml` +141 / −1, `linearized_uc.yaml` +2 / −62); flat Python 0; tests +63 / −6; datarecord, linopy, mathspec 0. Workspace: `f05_ramping.py` 100.
 
 v2 lines this feature needs. YAML: `traits/ramping.yaml` 313: the limits, about 200 lines (parameters 30, `previous_p`, `p_carried_over`, four rates and two allowances 76, three conditions 14, six rows 80), are ported; the ramp costs, about 85 lines (two parameters, the `ramp_up` variable, `ramp_down`, `ramp_down_brought_in`, `ramp_opex`, `ramp_priced`, the cost row, two assumptions), are not. Python: `_p_init` in `_commitment.py`, 12 lines: its first-window branch is dead on the flat route (the spec states `initial_power`); its solved branch serves a rolling horizon. `_status_initial` was dead since f04.
 
