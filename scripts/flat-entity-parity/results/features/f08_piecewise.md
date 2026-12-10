@@ -38,17 +38,7 @@ Workspace: `f08_piecewise.py` 115. v2 lines this feature needs, counted by hand,
 
 ## Model size (variables / constraints / non-zeros)
 
-| Network | flat | v2 |
-| --- | --- | --- |
-| `piecewise_costs` | 24 / 40 / 77 | 22 / 39 / 74 |
-| `piecewise_convex_marginal` | 3 / 8 / 11 | 2 / 7 / 9 |
-| `piecewise_convex_capital` | 4 / 9 / 13 | 3 / 9 / 12 |
-| `curved_costs` | 100 / 173 / 338 | 118 / 183 / 378 |
-| `curved_ports` | 124 / 192 / 386 | 116 / 184 / 370 |
-| `curved_primary` | 66 / 109 / 232 | 63 / 106 / 226 |
-| `curved_storage` | 18 / 42 / 66 | 18 / 46 / 68 |
-
-The flat surplus is the Load `power` with its `power_set` row (f01) and one per-unit curve variable per curved row. Flat is smaller where v2 picks the MILP for a whole component and flat picks it per entity (Fh).
+flat vs v2: `piecewise_costs` 24/40/77 vs 22/39/74; `piecewise_convex_marginal` 3/8/11 vs 2/7/9; `piecewise_convex_capital` 4/9/13 vs 3/9/12; `curved_costs` 100/173/338 vs 118/183/378; `curved_ports` 124/192/386 vs 116/184/370; `curved_primary` 66/109/232 vs 63/106/226; `curved_storage` 18/42/66 vs 18/46/68. The flat surplus is the Load `power` with its `power_set` row (f01) and one per-unit curve variable per curved row. Flat is smaller where v2 picks the MILP for a whole component and flat picks it per entity (Fh).
 
 ## Findings
 
