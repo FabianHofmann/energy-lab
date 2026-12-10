@@ -1,0 +1,73 @@
+{
+ "name": "multi_period_storage_stochastic",
+ "feature": "f10_periods_scenarios",
+ "type": "LP",
+ "objective": 628626.7099242425,
+ "n_objective": 628626.7099242425,
+ "n_objective_constant": 0.0,
+ "nvars": 932,
+ "ncons": 2312,
+ "nnz": 4864,
+ "build_seconds": 1.838111404000074,
+ "solve_seconds": 0.2752905180000198,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "multi_investment_periods": "True"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "StorageUnit-p_dispatch",
+  "StorageUnit-p_nom",
+  "StorageUnit-p_store",
+  "StorageUnit-state_of_charge"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "StorageUnit-energy_balance",
+  "StorageUnit-ext-p_dispatch-lower",
+  "StorageUnit-ext-p_dispatch-upper",
+  "StorageUnit-ext-p_nom-lower",
+  "StorageUnit-ext-p_store-lower",
+  "StorageUnit-ext-p_store-upper",
+  "StorageUnit-ext-state_of_charge-lower",
+  "StorageUnit-ext-state_of_charge-upper"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 30.55000000000021,
+  "Line-s": 30.550000000000182,
+  "StorageUnit-p_dispatch": 30.550000000000182,
+  "StorageUnit-p_store": 30.550000000000182,
+  "StorageUnit-state_of_charge": 30.550000000000182
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 24.288461538460677,
+  "Generator-ext-p_nom-lower": 24.288461538460666,
+  "Generator-ext-p-upper": 24.28846153846068,
+  "StorageUnit-energy_balance": 1.8347785547788646,
+  "StorageUnit-ext-p_dispatch-lower": 1.2000000000000028,
+  "StorageUnit-ext-p_store-lower": 1.2000000000000028,
+  "StorageUnit-ext-state_of_charge-lower": 1.834778554778893,
+  "StorageUnit-ext-state_of_charge-upper": 2.4347785547788448,
+  "Bus-nodal_balance": 1.8347785547788646
+ },
+ "alternative_objective_gap": 0.0
+}

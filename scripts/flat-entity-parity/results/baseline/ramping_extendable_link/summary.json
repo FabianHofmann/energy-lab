@@ -1,0 +1,57 @@
+{
+ "name": "ramping_extendable_link",
+ "feature": "f05_ramping",
+ "type": "LP",
+ "objective": 114000.0,
+ "n_objective": 114000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 62,
+ "ncons": 234,
+ "nnz": 416,
+ "build_seconds": 0.8445295919998443,
+ "solve_seconds": 0.12763365599994358,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Link-p"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-p-ramp_limit_down",
+  "Generator-p-ramp_limit_up",
+  "Link-fix-p-lower",
+  "Link-fix-p-upper",
+  "Link-p-ramp_limit_down",
+  "Link-p-ramp_limit_up"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 60.0,
+  "Link-p": 60.0
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 30.0,
+  "Generator-p-ramp_limit_down": 35.0,
+  "Generator-p-ramp_limit_up": 17.5,
+  "Bus-nodal_balance": 20.0,
+  "Generator-ext-p_nom-lower": 22.5,
+  "Generator-ext-p-upper": 20.0,
+  "Link-fix-p-upper": 20.0
+ },
+ "alternative_objective_gap": 0.0
+}

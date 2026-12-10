@@ -1,0 +1,53 @@
+{
+ "name": "modular",
+ "feature": "f06_capacity",
+ "type": "MILP",
+ "objective": 258000.0,
+ "n_objective": 258000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 20,
+ "ncons": 38,
+ "nnz": 59,
+ "build_seconds": 0.7961486449999029,
+ "solve_seconds": 0.16760004200000367,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-n_mod",
+  "Generator-p",
+  "Generator-p_nom",
+  "Store-e",
+  "Store-e_nom",
+  "Store-n_mod",
+  "Store-p",
+  "Store-p_store"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-ext-p_nom-upper",
+  "Generator-p_nom_modularity",
+  "Store-e_nom_modularity",
+  "Store-energy_balance",
+  "Store-ext-e-lower",
+  "Store-ext-e-upper",
+  "Store-ext-e_nom-lower",
+  "Store-ext-e_nom-upper",
+  "Store-ext-p_store-lower",
+  "Store-ext-p_store-upper"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

@@ -1,0 +1,57 @@
+{
+ "name": "ac_dc_meshed",
+ "feature": "f01_passive_branch",
+ "type": "LP",
+ "objective": -3474256.0405499237,
+ "n_objective": -3474256.0405499237,
+ "n_objective_constant": 21915277.518279143,
+ "nvars": 188,
+ "ncons": 468,
+ "nnz": 1007,
+ "build_seconds": 1.1288426670000717,
+ "solve_seconds": 0.15968931099996553,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "Link-p",
+  "Link-p_nom",
+  "objective_constant"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "GlobalConstraint-co2_limit",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "Link-ext-p-lower",
+  "Link-ext-p-upper",
+  "Link-ext-p_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 101.14709872849426,
+  "Generator-ext-p-upper": 101.14709872849431,
+  "Link-ext-p-lower": 0.23433366940537326,
+  "Link-ext-p_nom-lower": 0.421800604929787,
+  "Link-ext-p-upper": 0.23433366940525957,
+  "Generator-ext-p_nom-lower": 101.14709872849431
+ },
+ "alternative_objective_gap": 0.0
+}

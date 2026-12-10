@@ -1,0 +1,55 @@
+{
+ "name": "maintenance_extendable",
+ "feature": "f09_maintenance",
+ "type": "MILP",
+ "objective": 22479.999999999905,
+ "n_objective": 22479.999999999905,
+ "n_objective_constant": 0.0,
+ "nvars": 51,
+ "ncons": 104,
+ "nnz": 222,
+ "build_seconds": 0.6244481399999131,
+ "solve_seconds": 0.13267142800009424,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-maintenance",
+  "Generator-maintenance_capacity",
+  "Generator-maintenance_start",
+  "Generator-p",
+  "Generator-p_nom"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-ext-p_nom-upper",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-maint-event-count",
+  "Generator-maint-start-horizon",
+  "Generator-maint-window",
+  "Generator-maintcap_lower_nommax",
+  "Generator-maintcap_lower_nommin",
+  "Generator-maintcap_upper",
+  "Generator-maintcap_upper_nommax"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-maintenance": 1.0000000000000018,
+  "Generator-maintenance_capacity": 80.00000000000011,
+  "Generator-maintenance_start": 0.9999999999999991,
+  "Generator-p": 80.0
+ },
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 2.1827872842550278e-11
+}

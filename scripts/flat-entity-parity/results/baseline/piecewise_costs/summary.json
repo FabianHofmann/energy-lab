@@ -1,0 +1,52 @@
+{
+ "name": "piecewise_costs",
+ "feature": "f08_piecewise",
+ "type": "MILP",
+ "objective": 7970.0,
+ "n_objective": 7970.0,
+ "n_objective_constant": 0.0,
+ "nvars": 22,
+ "ncons": 39,
+ "nnz": 74,
+ "build_seconds": 0.7966961120000633,
+ "solve_seconds": 0.13677195000013853,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-capital_cost_piecewise",
+  "Generator-marginal_cost_piecewise",
+  "Generator-marginal_cost_piecewise_delta",
+  "Generator-marginal_cost_piecewise_order",
+  "Generator-p",
+  "Generator-p_nom"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-capital_cost_piecewise_chord",
+  "Generator-capital_cost_piecewise_domain_hi",
+  "Generator-capital_cost_piecewise_domain_lo",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-ext-p_nom-upper",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-marginal_cost_piecewise_binary_order",
+  "Generator-marginal_cost_piecewise_cost_ungated",
+  "Generator-marginal_cost_piecewise_delta_bound",
+  "Generator-marginal_cost_piecewise_fill_order",
+  "Generator-marginal_cost_piecewise_p_ungated"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

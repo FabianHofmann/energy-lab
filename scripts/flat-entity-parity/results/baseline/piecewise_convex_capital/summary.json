@@ -1,0 +1,44 @@
+{
+ "name": "piecewise_convex_capital",
+ "feature": "f08_piecewise",
+ "type": "LP",
+ "objective": 100.0,
+ "n_objective": 100.0,
+ "n_objective_constant": 0.0,
+ "nvars": 3,
+ "ncons": 9,
+ "nnz": 12,
+ "build_seconds": 1.0252251009999327,
+ "solve_seconds": 0.06142154499980279,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "piecewise_options": "[{'component': 'Generator', 'attribute': 'capital_cost', 'sign': '>=', 'method': 'lp'}]"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-capital_cost_piecewise",
+  "Generator-p",
+  "Generator-p_nom"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-capital_cost_piecewise_chord",
+  "Generator-capital_cost_piecewise_domain_hi",
+  "Generator-capital_cost_piecewise_domain_lo",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-ext-p_nom-upper"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": true,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

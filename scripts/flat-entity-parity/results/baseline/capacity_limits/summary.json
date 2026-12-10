@@ -1,0 +1,72 @@
+{
+ "name": "capacity_limits",
+ "feature": "f06_capacity",
+ "type": "LP",
+ "objective": 50495.166666666664,
+ "n_objective": 50495.166666666664,
+ "n_objective_constant": 100.0,
+ "nvars": 84,
+ "ncons": 168,
+ "nnz": 284,
+ "build_seconds": 1.0906406120000156,
+ "solve_seconds": 0.3068577470000946,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "Link-p",
+  "Store-e",
+  "Store-e_nom",
+  "Store-p",
+  "Store-p_store",
+  "objective_constant"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-ext-p_nom-upper",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-p_nom_set",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "Line-ext-s_nom-upper",
+  "Line-fix-s-lower",
+  "Line-fix-s-upper",
+  "Link-fix-p-lower",
+  "Link-fix-p-upper",
+  "Store-energy_balance",
+  "Store-ext-e-lower",
+  "Store-ext-e-upper",
+  "Store-ext-e_nom-lower",
+  "Store-ext-e_nom-upper",
+  "Store-ext-p_store-lower",
+  "Store-ext-p_store-upper"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 7.350000000000001,
+  "Line-s": 28.249999999999993,
+  "Link-p": 28.249999999999993
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 36.111111111111114,
+  "Generator-ext-p_nom-lower": 10.833333333333329,
+  "Generator-ext-p-upper": 36.111111111111114
+ },
+ "alternative_objective_gap": 0.0
+}

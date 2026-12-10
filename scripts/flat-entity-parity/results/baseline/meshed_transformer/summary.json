@@ -1,0 +1,42 @@
+{
+ "name": "meshed_transformer",
+ "feature": "f01_passive_branch",
+ "type": "LP",
+ "objective": 4000.0,
+ "n_objective": 4000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 5,
+ "ncons": 14,
+ "nnz": 21,
+ "build_seconds": 0.6685275560000719,
+ "solve_seconds": 0.08943215699991924,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Line-s",
+  "Transformer-s"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Kirchhoff-Voltage-Law",
+  "Line-fix-s-lower",
+  "Line-fix-s-upper",
+  "Transformer-fix-s-lower",
+  "Transformer-fix-s-upper"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": true,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

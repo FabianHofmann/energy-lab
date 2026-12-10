@@ -1,0 +1,60 @@
+{
+ "name": "multilink",
+ "feature": "f03_multiport",
+ "type": "LP",
+ "objective": 1916.6666666666667,
+ "n_objective": 1916.6666666666667,
+ "n_objective_constant": 0.0,
+ "nvars": 318,
+ "ncons": 649,
+ "nnz": 1144,
+ "build_seconds": 0.9104757349998636,
+ "solve_seconds": 0.193496094000011,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Link-p",
+  "Link-p_nom",
+  "Store-e",
+  "Store-e_nom",
+  "Store-p",
+  "Store-p_store"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "GlobalConstraint-co2_limit",
+  "Link-ext-p-lower",
+  "Link-ext-p-upper",
+  "Link-ext-p_nom-lower",
+  "Link-fix-p-lower",
+  "Link-fix-p-upper",
+  "Store-energy_balance",
+  "Store-ext-e-lower",
+  "Store-ext-e-upper",
+  "Store-ext-e_nom-lower",
+  "Store-ext-p_store-lower",
+  "Store-ext-p_store-upper",
+  "Store-fix-e-lower",
+  "Store-fix-e-upper",
+  "Store-fix-p_store-lower",
+  "Store-fix-p_store-upper"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Link-p": 15.833333333333334,
+  "Link-p_nom": 12.166666666666668,
+  "Store-e": 22.083333333333314,
+  "Store-e_nom": 7.5,
+  "Store-p": 17.0
+ },
+ "dual_unique": true,
+ "dual_differs": {},
+ "alternative_objective_gap": 2.2737367544323206e-13
+}

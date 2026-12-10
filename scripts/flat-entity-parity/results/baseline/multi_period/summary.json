@@ -1,0 +1,54 @@
+{
+ "name": "multi_period",
+ "feature": "f10_periods_scenarios",
+ "type": "LP",
+ "objective": 106764.61538461539,
+ "n_objective": 106764.61538461539,
+ "n_objective_constant": 0.0,
+ "nvars": 292,
+ "ncons": 712,
+ "nnz": 1452,
+ "build_seconds": 1.5019654979998904,
+ "solve_seconds": 0.1356487760001528,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "multi_investment_periods": "True"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": false,
+ "dual_differs": {
+  "Bus-nodal_balance": 179.97727272727275,
+  "Generator-ext-p-lower": 177.00000000000006,
+  "Generator-ext-p_nom-lower": 180.00000000000006,
+  "Generator-ext-p-upper": 179.97727272727275,
+  "Kirchhoff-Voltage-Law": 3.799999999999998,
+  "Line-ext-s-lower": 8.346153846153832,
+  "Line-ext-s_nom-lower": 8.692307692307693,
+  "Line-ext-s-upper": 38.0
+ },
+ "alternative_objective_gap": 0.0
+}

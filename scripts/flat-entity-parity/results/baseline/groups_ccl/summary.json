@@ -1,0 +1,53 @@
+{
+ "name": "groups_ccl",
+ "feature": "f11_groups_overrides",
+ "type": "LP",
+ "objective": 42200.0,
+ "n_objective": 42200.0,
+ "n_objective_constant": 0.0,
+ "nvars": 65,
+ "ncons": 137,
+ "nnz": 221,
+ "build_seconds": 0.9933939810000538,
+ "solve_seconds": 0.11397787299983975,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "overrides": "['\\nconstraints:\\n  ccl_min:\\n    dims: [scenario, ccl]\\n    expression: sum(Generator_p_nom_ext, over=Generator, by=Generator_ccl[ccl]) >= ccl_min\\n  ccl_max:\\n    dims: [scenario, ccl]\\n    expression: sum(Generator_p_nom_ext, over=Generator, by=Generator_ccl[ccl]) <= ccl_max\\n']"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Line-fix-s-lower",
+  "Line-fix-s-upper",
+  "ccl_max",
+  "ccl_min"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 83.33333333333334,
+  "Line-s": 40.0
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 0.9000000000000057,
+  "Generator-ext-p_nom-lower": 0.9000000000000057,
+  "Generator-ext-p-upper": 0.9000000000000057
+ },
+ "alternative_objective_gap": 0.0
+}

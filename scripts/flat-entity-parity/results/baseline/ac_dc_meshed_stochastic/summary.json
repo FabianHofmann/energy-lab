@@ -1,0 +1,57 @@
+{
+ "name": "ac_dc_meshed_stochastic",
+ "feature": "f10_periods_scenarios",
+ "type": "LP",
+ "objective": 647824.2579447845,
+ "n_objective": 647824.2579447845,
+ "n_objective_constant": 21915277.518279143,
+ "nvars": 359,
+ "ncons": 919,
+ "nnz": 1997,
+ "build_seconds": 1.4688630639998337,
+ "solve_seconds": 0.16140050600006361,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "Link-p",
+  "Link-p_nom",
+  "objective_constant"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "GlobalConstraint-co2_limit",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "Link-ext-p-lower",
+  "Link-ext-p-upper",
+  "Link-ext-p_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 101.01890474030142,
+  "Generator-ext-p_nom-lower": 101.01890474030145,
+  "Generator-ext-p-upper": 101.01890474030145,
+  "Link-ext-p-lower": 0.234333669405828,
+  "Link-ext-p_nom-lower": 0.4218006049298112,
+  "Link-ext-p-upper": 0.234333669405828
+ },
+ "alternative_objective_gap": 1.1641532182693481e-10
+}

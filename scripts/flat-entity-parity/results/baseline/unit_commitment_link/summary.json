@@ -1,0 +1,47 @@
+{
+ "name": "unit_commitment_link",
+ "feature": "f04_commitment",
+ "type": "MILP",
+ "objective": 267333.0,
+ "n_objective": 267333.0,
+ "n_objective_constant": 0.0,
+ "nvars": 24,
+ "ncons": 56,
+ "nnz": 95,
+ "build_seconds": 0.8051362070000323,
+ "solve_seconds": 0.15545728600000075,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Link-p",
+  "Link-shut_down",
+  "Link-start_up",
+  "Link-status"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Link-com-p-lower",
+  "Link-com-p-upper",
+  "Link-com-transition-shut-down",
+  "Link-com-transition-start-up",
+  "Link-com-up-time",
+  "Link-shut_down-p-fixed-upper",
+  "Link-start_up-p-fixed-upper",
+  "Link-status-p-fixed-upper"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

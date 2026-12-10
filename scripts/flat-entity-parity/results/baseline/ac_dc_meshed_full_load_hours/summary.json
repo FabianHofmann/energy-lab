@@ -1,0 +1,61 @@
+{
+ "name": "ac_dc_meshed_full_load_hours",
+ "feature": "f11_groups_overrides",
+ "type": "LP",
+ "objective": -2052244.921276127,
+ "n_objective": -2052244.921276127,
+ "n_objective_constant": 21915277.518279143,
+ "nvars": 188,
+ "ncons": 471,
+ "nnz": 1040,
+ "build_seconds": 1.561834066999836,
+ "solve_seconds": 0.1758717580000848,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "overrides": "['\\nparameters:\\n  Generator_full_load_hours_min:\\n    dims: [Generator]\\nconstraints:\\n  Generator_full_load_hours:\\n    dims: [scenario, Generator]\\n    where: Generator_full_load_hours_min > 0 AND Generator_p_nom_extendable\\n    expression: >-\\n      sum(Generator_p * snapshot_weighting_generators, over=snapshot)\\n      >= Generator_full_load_hours_min * Generator_p_nom_ext\\n']"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "Link-p",
+  "Link-p_nom",
+  "objective_constant"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p-upper",
+  "Generator-ext-p_nom-lower",
+  "Generator_full_load_hours",
+  "GlobalConstraint-co2_limit",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "Link-ext-p-lower",
+  "Link-ext-p-upper",
+  "Link-ext-p_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 9.998836965468346,
+  "Generator-ext-p-upper": 14.998255448200894,
+  "Generator_full_load_hours": 5.291973790603265,
+  "Link-ext-p-lower": 0.21145888803793733,
+  "Link-ext-p_nom-lower": 0.38062599846634293,
+  "Link-ext-p-upper": 0.21145888803793733,
+  "Generator-ext-p_nom-lower": 15.36704378823822
+ },
+ "alternative_objective_gap": 2.0954757928848267e-09
+}

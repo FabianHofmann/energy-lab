@@ -1,0 +1,40 @@
+{
+ "name": "maintenance_partial",
+ "feature": "f09_maintenance",
+ "type": "MILP",
+ "objective": 5000.0,
+ "n_objective": 5000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 40,
+ "ncons": 62,
+ "nnz": 110,
+ "build_seconds": 0.540436987000021,
+ "solve_seconds": 0.07290079400013383,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-maintenance",
+  "Generator-maintenance_start",
+  "Generator-p"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-maint-event-count",
+  "Generator-maint-start-horizon",
+  "Generator-maint-window"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

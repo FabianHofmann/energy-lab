@@ -1,0 +1,63 @@
+{
+ "name": "scigrid_de_4h",
+ "feature": "f01_passive_branch",
+ "type": "LP",
+ "objective": 1038959.8073416828,
+ "n_objective": 1038959.8073416828,
+ "n_objective_constant": 0.0,
+ "nvars": 9940,
+ "ncons": 23828,
+ "nnz": 39870,
+ "build_seconds": 1.0518974599999638,
+ "solve_seconds": 0.5041952670001137,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Line-s",
+  "StorageUnit-p_dispatch",
+  "StorageUnit-p_store",
+  "StorageUnit-state_of_charge",
+  "Transformer-s"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Kirchhoff-Voltage-Law",
+  "Line-fix-s-lower",
+  "Line-fix-s-upper",
+  "StorageUnit-energy_balance",
+  "StorageUnit-fix-p_dispatch-lower",
+  "StorageUnit-fix-p_dispatch-upper",
+  "StorageUnit-fix-p_store-lower",
+  "StorageUnit-fix-p_store-upper",
+  "StorageUnit-fix-state_of_charge-lower",
+  "StorageUnit-fix-state_of_charge-upper",
+  "Transformer-fix-s-lower",
+  "Transformer-fix-s-upper"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 780.2528098318564,
+  "Line-s": 692.2819660386298,
+  "StorageUnit-p_store": 525.0,
+  "StorageUnit-state_of_charge": 498.75,
+  "Transformer-s": 692.2819660386298
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "StorageUnit-energy_balance": 5.820711720554524,
+  "StorageUnit-fix-p_dispatch-lower": 6.12706496900476,
+  "StorageUnit-fix-p_store-lower": 5.529676134526799,
+  "StorageUnit-fix-state_of_charge-lower": 6.8607977989744064
+ },
+ "alternative_objective_gap": 0.0
+}

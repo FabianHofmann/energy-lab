@@ -1,0 +1,59 @@
+{
+ "name": "ac_dc_meshed_half_override",
+ "feature": "f11_groups_overrides",
+ "type": "LP",
+ "objective": 14956176.415467458,
+ "n_objective": 14956176.415467458,
+ "n_objective_constant": 21915277.518279143,
+ "nvars": 188,
+ "ncons": 468,
+ "nnz": 1007,
+ "build_seconds": 1.2609178879999945,
+ "solve_seconds": 0.15346891399985907,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "overrides": "[{'constraints': {'Generator_ext_p_upper': None, 'Generator_p_half': {'dims': ['Generator', 'scenario', 'snapshot'], 'where': 'Generator_p_nom_extendable AND not Generator_committable AND Generator_activity_mask', 'expression': 'Generator_p <= 0.5 * Generator_p_max_pu * Generator_p_nom_ext'}}}]"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-p_nom",
+  "Line-s",
+  "Line-s_nom",
+  "Link-p",
+  "Link-p_nom",
+  "objective_constant"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-ext-p-lower",
+  "Generator-ext-p_nom-lower",
+  "Generator_p_half",
+  "GlobalConstraint-co2_limit",
+  "Kirchhoff-Voltage-Law",
+  "Line-ext-s-lower",
+  "Line-ext-s-upper",
+  "Line-ext-s_nom-lower",
+  "Link-ext-p-lower",
+  "Link-ext-p-upper",
+  "Link-ext-p_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": false,
+ "dual_differs": {
+  "Generator-ext-p-lower": 28.279594963140937,
+  "Generator-ext-p_nom-lower": 14.139797481567513,
+  "Generator_p_half": 28.279594963135025,
+  "Link-ext-p-lower": 0.23433366940617623,
+  "Link-ext-p_nom-lower": 0.4218006049282522,
+  "Link-ext-p-upper": 0.23433366940617623
+ },
+ "alternative_objective_gap": 0.0
+}

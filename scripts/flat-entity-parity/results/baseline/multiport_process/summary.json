@@ -1,0 +1,40 @@
+{
+ "name": "multiport_process",
+ "feature": "f03_multiport",
+ "type": "LP",
+ "objective": 2571.4285714285716,
+ "n_objective": 2571.4285714285716,
+ "n_objective_constant": 0.0,
+ "nvars": 10,
+ "ncons": 28,
+ "nnz": 37,
+ "build_seconds": 0.6450336810000863,
+ "solve_seconds": 0.08195379900007538,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Process-p",
+  "Process-p_nom"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Process-ext-p-lower",
+  "Process-ext-p-upper",
+  "Process-ext-p_nom-lower"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": true,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

@@ -1,0 +1,37 @@
+{
+ "name": "ramping",
+ "feature": "f05_ramping",
+ "type": "LP",
+ "objective": 156000.0,
+ "n_objective": 156000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 24,
+ "ncons": 104,
+ "nnz": 160,
+ "build_seconds": 0.6422694150001007,
+ "solve_seconds": 0.053826545999982045,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Generator-p-ramp_limit_down",
+  "Generator-p-ramp_limit_up"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": true,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}

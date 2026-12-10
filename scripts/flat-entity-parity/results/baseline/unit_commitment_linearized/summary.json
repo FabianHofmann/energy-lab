@@ -1,0 +1,68 @@
+{
+ "name": "unit_commitment_linearized",
+ "feature": "f04_commitment",
+ "type": "LP",
+ "objective": 1241250.0,
+ "n_objective": 1241250.0,
+ "n_objective_constant": 0.0,
+ "nvars": 6400,
+ "ncons": 18120,
+ "nnz": 46025,
+ "build_seconds": 1.6633684950002134,
+ "solve_seconds": 0.3900494739998521,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {
+  "linearized_unit_commitment": "True"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Generator-shut_down",
+  "Generator-start_up",
+  "Generator-status"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-com-down-time",
+  "Generator-com-p-before",
+  "Generator-com-p-current",
+  "Generator-com-p-lower",
+  "Generator-com-p-upper",
+  "Generator-com-partly-shut-down",
+  "Generator-com-partly-start-up",
+  "Generator-com-transition-shut-down",
+  "Generator-com-transition-start-up",
+  "Generator-com-up-time",
+  "Generator-shut_down-p-fixed-upper",
+  "Generator-start_up-p-fixed-upper",
+  "Generator-status-p-fixed-upper"
+ ],
+ "unique": false,
+ "primal_differs": {
+  "Generator-p": 25.0,
+  "Generator-start_up": 1.0,
+  "Generator-status": 1.0,
+  "Generator-shut_down": 0.5166666666666666
+ },
+ "dual_unique": false,
+ "dual_differs": {
+  "Bus-nodal_balance": 114.99999999999994,
+  "Generator-com-down-time": 9200.0,
+  "Generator-com-p-before": 200.0,
+  "Generator-com-p-current": 12.857142857142858,
+  "Generator-com-p-lower": 200.0,
+  "Generator-com-p-upper": 114.99999999999994,
+  "Generator-com-partly-shut-down": 62.307692307692314,
+  "Generator-com-partly-start-up": 36.0,
+  "Generator-com-transition-shut-down": 9400.0,
+  "Generator-com-transition-start-up": 2700.0,
+  "Generator-com-up-time": 3240.0
+ },
+ "alternative_objective_gap": 0.0
+}

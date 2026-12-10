@@ -1,0 +1,43 @@
+{
+ "name": "maintenance_process",
+ "feature": "f09_maintenance",
+ "type": "MILP",
+ "objective": 14000.0,
+ "n_objective": 14000.0,
+ "n_objective_constant": 0.0,
+ "nvars": 50,
+ "ncons": 92,
+ "nnz": 150,
+ "build_seconds": 0.6185654850000901,
+ "solve_seconds": 0.08769594900013544,
+ "status": "ok",
+ "condition": "optimal",
+ "options": {},
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "mip_rel_gap": 0.0,
+  "output_flag": false
+ },
+ "variables": [
+  "Generator-p",
+  "Process-maintenance",
+  "Process-maintenance_start",
+  "Process-p"
+ ],
+ "constraints": [
+  "Bus-nodal_balance",
+  "Generator-fix-p-lower",
+  "Generator-fix-p-upper",
+  "Process-fix-p-lower",
+  "Process-fix-p-upper",
+  "Process-maint-event-count",
+  "Process-maint-start-horizon",
+  "Process-maint-window"
+ ],
+ "unique": true,
+ "primal_differs": {},
+ "dual_unique": null,
+ "dual_differs": {},
+ "alternative_objective_gap": 0.0
+}
