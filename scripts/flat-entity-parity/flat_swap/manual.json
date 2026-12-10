@@ -1,0 +1,18 @@
+{
+  "test/test_lopf_storage.py::test_store_max_hours_limits_power[1]": "results not written: Store mu_upper, mu_p_upper",
+  "test/test_lopf_storage.py::test_store_energy_bound_dual_with_max_hours[False]": "results not written: Store mu_upper, mu_p_upper",
+  "test/test_lopf_storage.py::test_store_energy_bound_dual_with_max_hours[True]": "results not written: Store mu_upper, mu_p_upper",
+  "test/test_lopf_storage.py::test_cycles_max[1-False]": "numeric: cycles_max ignored without a refusal",
+  "test/test_lopf_storage.py::test_cycles_max[1-True]": "numeric: cycles_max ignored without a refusal",
+  "test/test_lopf_storage.py::test_cycles_max[3-False]": "numeric: cycles_max ignored without a refusal",
+  "test/test_lopf_storage.py::test_cycles_max[3-True]": "numeric: cycles_max ignored without a refusal",
+  "test/test_lopf_storage.py::test_store_results_unchanged[store_kwargs3-5400-p3]": "numeric: marginal_cost_quadratic dropped without a refusal",
+  "test/test_lopf_global_constraints.py::test_custom_variable_warnings": "v2 refusal or warning not reproduced",
+  "test/test_objective_constant.py::test_none_warns_and_keeps_constant[create_model]": "harness: warning points at the plugin",
+  "test/test_objective_constant.py::test_none_warns_and_keeps_constant[optimize]": "harness: warning points at the plugin",
+  "test/test_committable_extendable.py::test_non_negative_constraint[0.0-True]": "reads v2 model names",
+  "test/test_committable_extendable.py::test_ramp_big_m_constraint_names": "reads v2 model names",
+  "test/test_committable_extendable.py::test_ramp_big_m_coexistence_com_fix_and_com_ext": "reads v2 model names",
+  "test/test_phase_shift_transformer.py::TestMixedFixedAndVariable::test_mixed_solve": "left out: variable phase shift",
+  "test/test_groups_optimization.py::test_group_data_fails_only_where_an_override_uses_it[unknown-label]": "record refuses the network: unknown group label"
+}

@@ -116,6 +116,7 @@ def create_model(
         overrides=list(overrides or ()),
     )
     n._optimize_window = SnapshotWindow.build(n, n.snapshots)
+    n._model = None
     model_kwargs = {**options.params.optimize.model_kwargs, **kwargs}
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as folder:
         record = open_network(recorded(n), f"{folder}/r", spec)

@@ -1,0 +1,309 @@
+{"test": "test/test_committable_extendable.py::test_big_m_formulation_constraints", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_big_m_scale_fallback_without_load", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_committable_extendable.py::test_big_m_scale_infers_peak_load", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_committable_extendable.py::test_big_m_validation", "without": "passed", "with": "failed", "dated": true, "calls": 4, "class": "refused with another message"}
+{"test": "test/test_committable_extendable.py::test_big_m_warning_emitted", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_can_switch_off", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_generator", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_linearized_uc", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_linearized_vs_milp", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_link_with_ramp_limits", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_modular_generator", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_modular_link", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_multiple_generators", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_committable_extendable_with_ramp_limits", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_component_api_get_committable_big_m_values", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_committable_extendable.py::test_component_api_get_committable_big_m_values_without_max_pu", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_committable_extendable.py::test_edge_cases[0.0-300-4]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_edge_cases[0.3-800-1]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_edge_cases[0.3-inf-3]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_edge_cases[1.0-250-4]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_extreme_min_pu[0.01-300]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_extreme_min_pu[0.5-500]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_extreme_min_pu[0.9-300]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_many_generators_performance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_modular_linearized_uc_raises[Generator-p_nom_mod]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_committable_extendable.py::test_modular_linearized_uc_raises[Link-p_nom_mod]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_committable_extendable.py::test_no_start_costs", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_non_negative_constraint[-0.1-False]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_committable_extendable.py::test_non_negative_constraint[0.0-True]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_ramp_big_m_coexistence_com_fix_and_com_ext", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_ramp_big_m_constraint_names", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_ramp_big_m_startup_shutdown_limits", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_ramp_big_m_with_explicit_big_m", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_committable_extendable.py::test_snapshot_interval_up_down_time_calculation", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: a subset of snapshots"}
+{"test": "test/test_groups_optimization.py::test_a_blank_bool_is_false", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_composite_name_is_no_group_name[pair]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_composite_name_is_no_group_name[pair_limit]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_direct_column_wins_over_a_chain[False]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_direct_column_wins_over_a_chain[True]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_dual_over_periods_warns", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_groups_optimization.py::test_a_generated_entry_the_formulation_holds_fails_where_used[demand-None-Load_demand]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_generated_entry_the_formulation_holds_fails_where_used[operational-limit-operational_limit]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_group_a_stored_override_uses_stays", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_group_constraint_holds_in_other_runs[committable]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_group_constraint_holds_in_other_runs[periods]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_groups_optimization.py::test_a_group_constraint_holds_in_other_runs[rolling-horizon]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: a subset of snapshots"}
+{"test": "test/test_groups_optimization.py::test_a_group_name_is_no_composite_name[composite_type]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_group_name_is_no_composite_name[pair]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_group_name_is_no_composite_name[pair_limit]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_a_new_solve_replaces_the_duals_of_the_groups[False]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_new_solve_replaces_the_duals_of_the_groups[True]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_parameter_of_a_built_in_group_names_the_gap", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_placeholder_column_takes_the_dual", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_a_registered_source_clashes", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_groups_optimization.py::test_a_stored_override_fails_once_a_group_generates_its_entry_differently", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_an_override_may_declare_what_a_group_generates[per-call]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_an_override_may_declare_what_a_group_generates[stored-after]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_an_override_may_declare_what_a_group_generates[stored-before]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_an_override_may_restate_a_generated_entry_in_its_own_words[dimension-with-default]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_an_override_may_restate_a_generated_entry_in_its_own_words[dims-in-other-order]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[dimension-per-call]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[dimension-stored]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[relation-per-call]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[relation-stored]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[removal-per-call]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_groups_optimization.py::test_an_override_must_declare_a_generated_entry_as_the_group_does[removal-stored]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_ccl_of_pypsa_eur", "without": "passed", "with": "failed", "dated": false, "calls": 0, "class": "left out: extra_functionality"}
+{"test": "test/test_groups_optimization.py::test_clustering_drops_the_duals_of_a_group", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_duals_follow_scenarios", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_duals_of_components_follow_the_table[False]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_duals_of_components_follow_the_table[True]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_duals_round_trip[csv_folder]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_duals_round_trip[excel]", "without": "skipped", "with": "skipped", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_duals_round_trip[hdf5]", "without": "skipped", "with": "skipped", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_duals_round_trip[netcdf]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_dynamic_column_and_dual[False]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_dynamic_column_and_dual[True]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_group_data_fails_only_where_an_override_uses_it[no-path]", "without": "failed", "with": "failed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_group_data_fails_only_where_an_override_uses_it[tie]", "without": "passed", "with": "failed", "dated": true, "calls": 2, "class": "refused with another message"}
+{"test": "test/test_groups_optimization.py::test_group_data_fails_only_where_an_override_uses_it[unknown-label]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "record refuses the network: unknown group label"}
+{"test": "test/test_groups_optimization.py::test_group_sizes[empty]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_group_sizes[row-without-members]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_group_sizes[single-row]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_merge_checks_group_names_against_composite_names", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_merge_takes_an_override_on_the_groups_of_the_other_network[new-group]", "without": "failed", "with": "failed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_merge_takes_an_override_on_the_groups_of_the_other_network[shared-group]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: stored overrides"}
+{"test": "test/test_groups_optimization.py::test_no_group_takes_a_dimension_of_the_formulation", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_solar_potential_of_pypsa_eur", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "override in v2's words"}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[blank-bool]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[blank-float]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[bool]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[float]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[int]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_dtype_of_a_parameter_follows_the_values[str]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_groups_optimization.py::test_the_spec_holds_what_an_override_uses", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[kvl-ac_dc_network]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[kvl-ac_dc_stochastic]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[shared-var-ac_dc_network]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[shared-var-ac_dc_stochastic]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[static-ac_dc_network]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[static-ac_dc_stochastic]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[var-ac_dc_network]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_dims_lead_with_name[var-ac_dc_stochastic]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_model_keeps_base_scenario", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_ac_dc.py::test_optimize", "without": "passed", "with": "passed", "dated": false, "calls": 1, "class": ""}
+{"test": "test/test_lopf_ac_dc.py::test_optimize_link_only_network_skips_topology", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_ac_dc.py::test_optimize_v_ang_zero_at_slack[infinite_reactance]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_ac_dc.py::test_optimize_v_ang_zero_at_slack[losses]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: transmission losses"}
+{"test": "test/test_lopf_global_constraints.py::test_1449", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: `active` (refused)"}
+{"test": "test/test_lopf_global_constraints.py::test_1884", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_assign_all_duals[False]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_global_constraints.py::test_assign_all_duals[True]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_global_constraints.py::test_assign_custom_variable", "without": "passed", "with": "passed", "dated": false, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_assign_duals_noname", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_global_constraints.py::test_custom_variable_warnings", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "v2 refusal or warning not reproduced"}
+{"test": "test/test_lopf_global_constraints.py::test_each_global_constraint_keeps_its_dual", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_named_like_a_generator", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[<-100]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[<=-100]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[=-100]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[==-100]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[>-150]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_sense_aliases[>=-150]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_global_constraint_unknown_sense_raises", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_investment_period_without_multi_invest_raises[operational_limit-gas]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_global_constraints.py::test_investment_period_without_multi_invest_raises[primary_energy-co2_emissions]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_global_constraints.py::test_operational_limit_n_ac_dc_meshed", "without": "passed", "with": "passed", "dated": false, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_operational_limit_storage_hvdc", "without": "passed", "with": "passed", "dated": false, "calls": 1, "class": ""}
+{"test": "test/test_lopf_global_constraints.py::test_transmission_cost_limit_overnight_cost", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: annuity of overnight_cost (refused)"}
+{"test": "test/test_lopf_maintenance.py::test_basic_maintenance_scheduling", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_committable_fractional_maintenance_allows_shutdown[0.3]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_committable_fractional_maintenance_allows_shutdown[0.5]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_committable_fractional_maintenance_allows_shutdown[0.8]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_committable_full_maintenance_allows_shutdown", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_committable_maintainable", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_extendable_committable_maintainable", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_extendable_maintainable", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_fixed_modular_committable_maintenance[Generator-p]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_maintenance.py::test_fixed_modular_committable_maintenance[Link-p0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_maintenance.py::test_fixed_modular_committable_maintenance[Process-p]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_maintenance.py::test_full_horizon_duration", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_invalid_duration_exceeds_horizon", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_invalid_infinite_p_nom_max", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_invalid_total_duration_exceeds_horizon", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_invalid_zero_duration", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_invalid_zero_events", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_linearized_uc_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_link_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_maintenance_respects_active_periods", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_lopf_maintenance.py::test_mixed_committable_generators_with_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_mixed_extendable_generators_with_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_mixed_fixed_generators_with_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_modular_committable_fractional_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_modular_committable_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_multiple_events", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_multiple_generators_no_simultaneous_overlap", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_no_maintenance_without_flag", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_non_uniform_weightings", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_optimal_timing", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_partial_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_process_maintenance", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_single_snapshot_duration", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_weighted_duration[2-1]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_weighted_duration[3-2]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_maintenance.py::test_weighted_duration[4-2]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_modularity.py::test_modular_committable_with_ramp_limits", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "record refuses a solved network (stored result)"}
+{"test": "test/test_lopf_modularity.py::test_modular_components", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_modularity.py::test_modular_fixed_committable_dispatch", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_modularity.py::test_modular_fixed_committable_ramp_limits", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_modularity.py::test_modular_fixed_committable_ramp_limits_first_snapshot", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_modularity.py::test_modular_fixed_committable_start_up_ramp_limits", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_multilink.py::test_attribution_assignment", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_multilink.py::test_optimize", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_co2_constraint_with_only_segmented_gens", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_gen", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_gen_with_status", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_needs_fixed_nominal[p_nom--10.0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_needs_fixed_nominal[p_nom-0.0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_needs_fixed_nominal[p_nom_extendable-True]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_rejects_lp_equality", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: piecewise option (refused)"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_two_primary_energy_constraints", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseGeneratorEfficiency::test_piecewise_efficiency_uses_equality_formulation", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_efficiency_two_port_in[piecewise_two_port_process_network_r0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_efficiency_two_port_out[piecewise_two_port_link_network]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_efficiency_two_port_out[piecewise_two_port_process_network_r1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_efficiency_with_delay", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_efficiency_with_status", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom--10.0-piecewise_two_port_link_network-Link_efficiency]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom--10.0-piecewise_two_port_process_network_r1-Process_rate]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom-0.0-piecewise_two_port_link_network-Link_efficiency]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom-0.0-piecewise_two_port_process_network_r1-Process_rate]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom_extendable-True-piecewise_two_port_link_network-Link_efficiency]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort2Bus::test_piecewise_port_curve_needs_fixed_nominal[p_nom_extendable-True-piecewise_two_port_process_network_r1-Process_rate]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "refused with another message"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort3Bus::test_piecewise_efficiency_two_port_out[piecewise_two_port_link_network]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_piecewise_efficiency.py::TestPiecewiseMultiPort3Bus::test_piecewise_efficiency_two_port_out[piecewise_two_port_process_network_r1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_lopf_process.py::test_process_component_basics", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_get_bounds_pu", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_multi_port_optimization", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_multi_port_pf", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_optimization_sign_convention", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_optimize_then_pf_consistency", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_pf_sign_convention", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_ramp_limits", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_process.py::test_process_statistics", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_quadratic_costs.py::test_optimize_quadratic", "without": "skipped", "with": "skipped", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_lopf_quadratic_costs.py::test_quadratic_costs_ignore_inactive_generators[0.0-0.0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: `active` (refused)"}
+{"test": "test/test_lopf_quadratic_costs.py::test_quadratic_costs_ignore_inactive_generators[0.0-0.1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: `active` (refused)"}
+{"test": "test/test_lopf_quadratic_costs.py::test_quadratic_costs_ignore_inactive_generators[1.0-0.0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: `active` (refused)"}
+{"test": "test/test_lopf_quadratic_costs.py::test_quadratic_costs_ignore_inactive_generators[1.0-0.1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: `active` (refused)"}
+{"test": "test/test_lopf_storage.py::test_cycles_max[1-False]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "numeric: cycles_max ignored without a refusal"}
+{"test": "test/test_lopf_storage.py::test_cycles_max[1-True]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "numeric: cycles_max ignored without a refusal"}
+{"test": "test/test_lopf_storage.py::test_cycles_max[3-False]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "numeric: cycles_max ignored without a refusal"}
+{"test": "test/test_lopf_storage.py::test_cycles_max[3-True]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "numeric: cycles_max ignored without a refusal"}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[1-False]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[1-True]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[20-False]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[20-True]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[3-False]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[3-True]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[inf-False]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_dispatch_is_net[inf-True]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_finite_in_one_scenario", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_cycles_max_rolling_horizon[20-daily1]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: a subset of snapshots"}
+{"test": "test/test_lopf_storage.py::test_cycles_max_rolling_horizon[3-daily0]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: a subset of snapshots"}
+{"test": "test/test_lopf_storage.py::test_optimize", "without": "passed", "with": "passed", "dated": false, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_per_period_flags_ignored_without_investment_periods[cyclic_per_period-StorageUnit-attrs1]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_per_period_flags_ignored_without_investment_periods[cyclic_per_period-Store-attrs0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_per_period_flags_ignored_without_investment_periods[initial_per_period-StorageUnit-attrs1]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_per_period_flags_ignored_without_investment_periods[initial_per_period-Store-attrs0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_spill_cost", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: a subset of snapshots"}
+{"test": "test/test_lopf_storage.py::test_storage_energy_marginal_cost", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_storage_unit_p_set", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_energy_balance[store_kwargs0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_energy_balance[store_kwargs1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_energy_balance[store_kwargs2]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_energy_balance[store_kwargs3]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_energy_bound_dual_with_max_hours[False]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "results not written: Store mu_upper, mu_p_upper"}
+{"test": "test/test_lopf_storage.py::test_store_energy_bound_dual_with_max_hours[True]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "results not written: Store mu_upper, mu_p_upper"}
+{"test": "test/test_lopf_storage.py::test_store_inflow_and_spill", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_marginal_cost_attributes[marginal_cost-90]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_marginal_cost_attributes[marginal_cost_dispatch-105]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_marginal_cost_attributes[marginal_cost_store-95]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_max_hours_limits_power[0.9]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: split Store (refused)"}
+{"test": "test/test_lopf_storage.py::test_store_max_hours_limits_power[1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "results not written: Store mu_upper, mu_p_upper"}
+{"test": "test/test_lopf_storage.py::test_store_p_set", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs0-pu_kwargs0]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs0-pu_kwargs1]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs1-pu_kwargs0]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs1-pu_kwargs1]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs2-pu_kwargs0]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_power_limits_ignored_without_max_hours[nom_kwargs2-pu_kwargs1]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_results_unchanged[store_kwargs0-4374-p0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_results_unchanged[store_kwargs1-2990.227136-p1]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_results_unchanged[store_kwargs2-5808-p2]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_storage.py::test_store_results_unchanged[store_kwargs3-5400-p3]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "numeric: marginal_cost_quadratic dropped without a refusal"}
+{"test": "test/test_lopf_varying_inputs.py::test_time_dependent_generator_efficiency", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_varying_inputs.py::test_time_dependent_standing_losses_storage_units", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_lopf_varying_inputs.py::test_time_dependent_standing_losses_stores", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_create_model_with_include_objective_constant", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_objective_constant.py::test_flag_and_old_key_agree[False]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_objective_constant.py::test_flag_and_old_key_agree[None]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_objective_constant.py::test_flag_and_old_key_agree[True]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_objective_constant.py::test_include_objective_constant_false", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_include_objective_constant_false_suppresses_warning", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_include_objective_constant_true", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_include_objective_constant_true_suppresses_warning", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_keyword_overrides_flag", "without": "passed", "with": "passed", "dated": true, "calls": 3, "class": ""}
+{"test": "test/test_objective_constant.py::test_no_objective_constant_when_no_extendables", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_objective_constant.py::test_none_warns_and_keeps_constant[create_model]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "harness: warning points at the plugin"}
+{"test": "test/test_objective_constant.py::test_none_warns_and_keeps_constant[optimize]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "harness: warning points at the plugin"}
+{"test": "test/test_objective_constant.py::test_objective_constant_investment_periods[False-None-101000.0]", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_objective_constant.py::test_objective_constant_investment_periods[True-None-100500.0]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_objective_constant.py::test_objective_constant_investment_periods[True-scenarios2-100500.0]", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_objective_constant.py::test_objective_value_consistency", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestFixedPhaseShiftInKVL::test_baseline_equal_split", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestFixedPhaseShiftInKVL::test_negative_phase_shift_reverses_sign", "without": "passed", "with": "passed", "dated": true, "calls": 2, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestFixedPhaseShiftInKVL::test_positive_phase_shift_shifts_flow", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_lopf_flows_match_lpf[-15.0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_lopf_flows_match_lpf[-5.0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_lopf_flows_match_lpf[0.0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_lopf_flows_match_lpf[15.0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_lopf_flows_match_lpf[5.0]", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestLOPFMatchesLinearPowerFlow::test_variable_result_consistent_with_lpf", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestMixedFixedAndVariable::test_mixed_solve", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "left out: variable phase shift"}
+{"test": "test/test_phase_shift_transformer.py::TestMultiInvestmentPeriod::test_fixed_phase_shift_isolated_per_period", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_phase_shift_transformer.py::TestMultiInvestmentPeriod::test_variable_phase_shift_multi_period", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_fixed_no_variable_registered", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_fixed_phase_shift_reports_setpoint", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_variable_only_cycle_keeps_kvl_row", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_variable_preserves_set_input", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_variable_rejects_unbounded", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_variable_respects_bounds", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_phase_shift_transformer.py::TestVariablePhaseShift::test_variable_writes_dynamic_phase_shift", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_riskaversion.py::test_cvar_constraints_cover_many_settings", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_riskaversion.py::test_cvar_constraints_multiperiod_opt", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "left out: investment periods"}
+{"test": "test/test_riskaversion.py::test_cvar_with_quadratic_opex_raises", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "v2 refusal or warning not reproduced"}
+{"test": "test/test_riskaversion.py::test_cvar_with_zero_opex", "without": "passed", "with": "failed", "dated": false, "calls": 1, "class": "reads v2 model names"}
+{"test": "test/test_riskaversion.py::test_monotone_objective_vs_omega", "without": "passed", "with": "failed", "dated": false, "calls": 2, "class": "record refuses a solved network (stored result)"}
+{"test": "test/test_riskaversion.py::test_objective_includes_standby_cost_for_committable", "without": "passed", "with": "passed", "dated": true, "calls": 1, "class": ""}
+{"test": "test/test_riskaversion.py::test_objective_without_any_costs_raises[generator0]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "v2 refusal or warning not reproduced"}
+{"test": "test/test_riskaversion.py::test_objective_without_any_costs_raises[generator1]", "without": "passed", "with": "failed", "dated": true, "calls": 1, "class": "v2 refusal or warning not reproduced"}
+{"test": "test/test_riskaversion.py::test_risk_neutral_equivalence_omega_zero", "without": "passed", "with": "failed", "dated": false, "calls": 2, "class": "record refuses a solved network (stored result)"}
+{"test": "test/test_riskaversion.py::test_set_and_get_risk_preference_dict_and_flags", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_set_risk_preference_requires_scenarios", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_set_risk_preference_validation[-0.1-0.5-ValueError-Alpha must be between 0 and 1]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_set_risk_preference_validation[0.2--0.01-ValueError-Omega must be between 0 and 1]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_set_risk_preference_validation[0.2-1.01-ValueError-Omega must be between 0 and 1]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_set_risk_preference_validation[1.0-0.5-ValueError-Alpha must be between 0 and 1]", "without": "passed", "with": "passed", "dated": false, "calls": 0, "class": ""}
+{"test": "test/test_riskaversion.py::test_worst_case_equivalence_omega_one_single_tail", "without": "passed", "with": "passed", "dated": false, "calls": 2, "class": ""}

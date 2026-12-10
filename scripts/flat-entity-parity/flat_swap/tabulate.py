@@ -12,64 +12,78 @@ RULES: list[tuple[str, str]] = [
     (r"flat: a subset of snapshots", "left out: a subset of snapshots"),
     (r"flat: extra_functionality", "left out: extra_functionality"),
     (r"flat: stored overrides", "left out: stored overrides"),
+    (r"store_charges_with_its_net_power", "left out: split Store (refused)"),
+    (r"entity_is_active", "left out: `active` (refused)"),
+    (r"capital_cost_is_stored", "left out: annuity of overnight_cost (refused)"),
+    (r"piecewise option for .* is not supported", "left out: piecewise option (refused)"),
+    (r"record holds rows of", "record refuses a solved network (stored result)"),
+    (r"Regex pattern did not match", "refused with another message"),
+    (r"DID NOT RAISE|DID NOT WARN", "v2 refusal or warning not reproduced"),
+    (r"references undeclared dimension|SchemaError|no label of `country`", "override in v2's words"),
+    (r"in linopy\.model\.(Variables|Constraints)|^KeyError: '[A-Za-z]+-|CVaR|not in variables", "reads v2 model names"),
+    (r"Generator-com-ext|in constraint_names|any\(", "reads v2 model names"),
 ]
 
 
-def outcomes(path: Path) -> dict[str, str]:
+def junit(path: Path) -> dict[str, str]:
     found: dict[str, str] = {}
     for case in ET.parse(path).getroot().iter("testcase"):
-        file = case.get("file") or case.get("classname", "").replace(".", "/") + ".py"
-        name = case.get("name", "")
-        classname = case.get("classname", "")
-        parts = classname.split(".")
-        module = next((i for i, p in enumerate(parts) if p.startswith("test_")), len(parts) - 1)
-        test_id = "/".join(parts[: module + 1]) + ".py::" + "::".join([*parts[module + 1 :], name])
+        parts = case.get("classname", "").split(".")
+        module = next(i for i, p in enumerate(parts) if p.startswith("test_"))
+        test = "test/" + parts[module] + ".py::" + "::".join([*parts[module + 1 :], case.get("name", "")])
         state = "passed"
         for child in case:
-            if child.tag in ("failure", "error"):
-                state = "failed"
-            elif child.tag == "skipped":
-                state = "skipped"
-        found[test_id.split("test/", 1)[-1]] = state
-        _ = file
+            state = {"failure": "failed", "error": "failed", "skipped": "skipped"}.get(child.tag, state)
+        found[test] = state
     return found
 
 
-def errors(path: Path) -> dict[str, dict]:
-    found: dict[str, dict] = {}
-    if not path.exists():
-        return found
-    for line in path.read_text().splitlines():
-        row = json.loads(line)
-        if "error" in row:
-            found.setdefault(row["test"].split("test/", 1)[-1], row)
-    return found
+def swapped(paths: list[Path]) -> tuple[dict[str, dict], dict[str, dict]]:
+    runs: dict[str, dict] = {}
+    errors: dict[str, dict] = {}
+    for path in paths:
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            if "error" in row:
+                errors.setdefault(row["test"], row)
+            else:
+                runs[row["test"]] = row
+    for test, row in runs.items():
+        row.setdefault("outcome", "failed" if test in errors else "passed")
+    return runs, errors
 
 
-def classify(row: dict | None, manual: dict[str, str], test: str) -> str:
+def classify(error: dict | None, manual: dict[str, str], test: str) -> str:
     if test in manual:
         return manual[test]
-    if row is None:
+    if error is None:
         return "unclassified"
-    text = f"{row['error']}: {row['message']}"
-    for pattern, cause in RULES:
-        if re.search(pattern, text):
-            return cause
-    return "unclassified"
+    text = f"{error['error']}: {error['message']}"
+    return next((cause for pattern, cause in RULES if re.search(pattern, text)), "unclassified")
 
 
-def main(without: str, with_: str, log: str, manual: str, out: str) -> None:
-    before, after = outcomes(Path(without)), outcomes(Path(with_))
-    errs = errors(Path(log))
-    hand = json.loads(Path(manual).read_text()) if Path(manual).exists() else {}
+def main(without: str, manual: str, out: str, *logs: str) -> None:
+    before = junit(Path(without))
+    runs, errors = swapped([Path(p) for p in logs])
+    hand = json.loads(Path(manual).read_text())
     rows = []
-    for test in sorted(after):
-        added = after[test] == "failed" and before.get(test) == "passed"
-        cause = classify(errs.get(test), hand, test) if added else ""
-        rows.append({"test": test, "without": before.get(test, "absent"), "with": after[test], "class": cause})
+    for test, run in sorted(runs.items()):
+        added = run["outcome"] == "failed" and before.get(test) == "passed"
+        rows.append(
+            {
+                "test": test,
+                "without": before.get(test, "absent"),
+                "with": run["outcome"],
+                "dated": run["dated"],
+                "calls": run["calls"],
+                "class": classify(errors.get(test), hand, test) if added else "",
+            }
+        )
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in rows))
-    print(Counter((r["without"], r["with"]) for r in rows))
-    print(Counter(r["class"] for r in rows if r["class"]))
+    print(len(rows), Counter((r["without"], r["with"], r["dated"]) for r in rows))
+    for cause, count in Counter(r["class"] for r in rows if r["class"]).most_common():
+        example = next(r["test"] for r in rows if r["class"] == cause)
+        print(f"{count:4d}  {cause}  |  {example}")
 
 
 if __name__ == "__main__":
