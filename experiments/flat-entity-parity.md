@@ -17,10 +17,9 @@ Issue: #26
 - **Memory and time: flat loses.** On the scaled proxy network at
   37 × 8760, flat peaks at 8.6 GiB against 3.1 GiB and takes 43.2 s against
   7.5 s. Flat does not fit 128 × 8760 or 512 × 2190 under 11 GiB; v2 does.
-- **The cost sits in the route, not in the math.** Kept named expressions,
-  static tables repeated per snapshot, dense allocation and a fixed cost per
-  record query explain the gap. Each has a fix upstream. Only two fixes
-  were measured, and they do not close the build-time gap alone.
+- **The cost sits in the route, not in the math.** Kept expressions,
+  repeated static tables, dense allocation and a slow record query explain
+  it. Each has a fix upstream; the two measured fixes do not close it alone.
 - **Silent wrong answers are the main risk.** The flat route ignores
   `cycles_max` and `marginal_cost_quadratic` without an error. `contract`
   must refuse every non-default attribute the spec does not read [F54].
@@ -48,23 +47,16 @@ The workspace branch is `claude/flat-entity-parity-u91q2r`, not
 
 ## Method
 
-- **Baseline.** `n.optimize()` on 35 reference networks (26 LP, 9 MILP),
-  three per feature and five core, with primals, duals and a uniqueness
-  probe. 22 have a unique primal.
-- **Parity.** Objective to 1e-6 relative, unique primals equal, the record
-  as the only input, no pandas, no rename, no per-type copy of a formula.
-  A non-unique optimum passes when v2's model, fixed to the flat solution,
-  stays optimal. Per feature: `results/features/f01…f11_*.md`.
-- **Lines.** `results/lines.md`, from git objects, without blank lines,
-  comments and docstrings. "Ported part" counts the v2 lines the ported
-  parts need.
-- **Memory and time.** `results/measure.md`, `results/build_profile.md`:
-  fresh process per run, median of 3, killed above 11 GiB. The network is a
-  scaled proxy network, not PyPSA-Eur, and full sizes are built, not solved
-  [D1]. 512 nodes run at 2190 snapshots [D2]. Proxy parity at 37 × 168:
-  objective gap 1.5e-15.
-- **v2 tests.** A pytest plugin swaps the flat route in behind
-  `n.optimize()` and runs 15 of v2's test files (`results/v2_tests.md`).
+- **Parity** (`results/features/`): 35 reference networks (26 LP, 9 MILP;
+  22 with a unique primal). Objective to 1e-6 relative, unique primals
+  equal, the record as the only input, no pandas, no rename, no per-type
+  formula. A non-unique optimum passes when v2, fixed to it, stays optimal.
+- **Lines** (`results/lines.md`): from git objects, without blank lines,
+  comments and docstrings.
+- **Memory and time** (`results/measure.md`, `build_profile.md`): fresh
+  process, median of 3, killed above 11 GiB. A scaled proxy network stands
+  in for PyPSA-Eur, built only at full size [D1]; 512 nodes run at 2190
+  snapshots [D2]. Proxy parity at 37 × 168: objective gap 1.5e-15.
 
 ## Result
 
@@ -123,14 +115,13 @@ saving depends on the feature:
   takes no alias [F22]. A `given` alias, or one name per quantity in the
   record, removes them.
 
-Outside the feature rows, v2 machinery becomes unused (measured: the flat
-route imports only `PiecewiseOptions` from `pypsa.optimization`): `spec/`
-`sources.py` 386, `layers.py` 280, `groups.py` 170, `render.py` 139,
-`naming.py` 108, `build.py` 88, `symbols.yaml` 311; `_multiport.py` 108,
-`_piecewise.py` 75, `_maintenance.py` 58, and parts of the other `_*.py`.
-`checks.py` (196) and `scaling.py` (141) are not called, but no counterpart
-was verified for each check. The flat route adds datarecord
-`tools/mathspec.py` (280 lines); linopy `spec/` serves both routes [C4].
+Outside these rows, the flat route leaves unused (measured from its
+imports): `spec/` `sources.py` 386, `layers.py` 280, `groups.py` 170,
+`render.py` 139, `naming.py` 108, `build.py` 88, `symbols.yaml` 311;
+`_multiport.py` 108, `_piecewise.py` 75, `_maintenance.py` 58, and parts of
+the other `_*.py`. `checks.py` and `scaling.py` are not called either. The
+flat route adds datarecord `tools/mathspec.py` (280); linopy `spec/` serves
+both routes [C4].
 
 ### Where the memory and time go
 
@@ -153,17 +144,15 @@ flat 30.3 s; ratio 2.7 against 2.5 above).
   512 × 2190, whatever the data size. A fixed cost of about 0.14 s per
   query dominates: 12 s over 87 parameter queries. A query on the
   `WorkingRecord` takes 0.33 s, on the plain record 0.03 s (one bench).
-- **Writing the record** takes 6.5 s at 37 nodes and 10.6 s at 512 × 8760.
-  Most goes to the checks of `Store.write` and to
-  `WorkingRecord.__init__`; DuckDB spends 2.3 s binding 4936 relations.
-- Two causes follow from the flat shape: one row over every type, and
-  masks over every entity. Their fixes sit in the engine or the spec's
+- **Writing the record** takes 6.5 to 10.6 s, mostly in the checks of
+  `Store.write` and `WorkingRecord.__init__`.
+- Two causes follow from the flat shape (one row over every type, masks
+  over every entity), but their fixes sit in the engine or the spec's
   dimensions, not in the math (inferred).
 
 ### What the flat form could not express
 
-Each reason is a measured refusal with a reproducer in the feature file,
-unless marked.
+Reasons are measured refusals with reproducers in the feature files.
 
 | Left out | Why | Feature |
 | --- | --- | --- |
@@ -184,7 +173,8 @@ group members (F46).
 
 ### v2's tests on the flat build
 
-15 of v2's test files, 304 tests that pass on v2 (measured):
+A pytest plugin puts the flat route behind `n.optimize()` in 15 of v2's
+test files: 304 tests that pass on v2 (measured).
 
 | Outcome | tests |
 | --- | ---: |
@@ -223,8 +213,7 @@ Codes are this experiment's own; the feature files use local labels.
   masked variable without `missing: 0` is empty, with no error.
 - **datarecord.** [F37] A static curve repeats per scenario and snapshot.
   [F47] A group column is renamed when another group shares its name.
-- **PyPSA record.** [F41] The risk preference is dropped; the route passes
-  it as a keyword.
+- **PyPSA record.** [F41] The risk preference is dropped.
 - **Flat spec.** [F6] Per-type names cost case expressions (F22). [F8] The
   derived cycle basis is denser: 6.1 against 4.0 entries per KVL row.
   [F16] A build option, such as the linearized commitment, is a spec
@@ -235,9 +224,8 @@ Codes are this experiment's own; the feature files use local labels.
   crashes on a long delay, and `set_scenarios` refuses piecewise data.
   (U2) `drop(inplace=True)` in the group duals fails under pandas 3.1.2;
   fixed, but 2 failures remain in the test file.
-- **Corrections.** [C2] The baseline marks `unit_commitment_link` unique,
-  but its Link `shut_down` is free. [C3] Workspace commit `51daec9` has a
-  co-author line.
+- **Corrections.** [C2] The baseline marks `unit_commitment_link` unique;
+  its Link `shut_down` is free. [C3] Commit `51daec9` has a co-author line.
 
 ## Follow-ups
 
@@ -256,12 +244,11 @@ Upstream PRs in landing order, from `exp/flat-entity-parity`:
 
 Issues to open, none opened yet. The first ones are proposals:
 
-- PyPSA: `contract` refuses a non-default attribute the spec does not read
-  (F54). `flat/build.py` passes `expressions=False` (F50). Static
-  attributes lose `snapshot` in the record schema and `flat.yaml` (F52).
-  `to_datarecord` accepts integer and `now` snapshots (F5, F12). The record
-  holds line types (F4), the bus carrier (F29), the risk preference (F41)
-  and group members (F46). v2 bugs (U1).
+- PyPSA: `contract` refuses unread non-default attributes (F54);
+  `expressions=False` (F50); static attributes without `snapshot` (F52);
+  integer and `now` snapshots in the record (F5, F12); the record holds
+  line types (F4), bus carrier (F29), risk preference (F41), group members
+  (F46); v2 bugs (U1).
 - linopy: allocate only the rows `where` admits (F51); build each case over
   its own rows; broadcast a table that lacks a declared dim (F52); clip a
   too-long window (D4); F42; F36.
@@ -269,19 +256,15 @@ Issues to open, none opened yet. The first ones are proposals:
   checks for a record from `to_datarecord` (F53); F47; F37.
 - mathspec: a readable multi-period record (F44, after D6); a sum grouped
   by two relations of one key (F45); the link zero-divisor check reads
-  `where` (F35); F20/F39, F18, F19, F24, F25/F40, F27, F28 (D5). For F35, a
-  6-line patch to `_lowering.py` passes each curve's `where` to
-  `zero_divisor_refusals`. It is unapplied and lives only in the session
-  scratchpad (`/tmp/claude-0/s/952080804529/scratchpad/mathspec_divisor.patch`).
+  `where` (F35: a 6-line patch to `_lowering.py`, unapplied, only in
+  `/tmp/claude-0/s/952080804529/scratchpad/mathspec_divisor.patch`); F18,
+  F19, F20/F39, F24, F25/F40, F27, F28 (D5).
 
 ## Decisions
 
-- **D1, D2.** As above: scaled proxy network, built only at full size;
-  512 nodes at 2190 snapshots.
-- **D3.** The flat objective holds no constant, since linopy refuses one;
-  v2 is compared with `include_objective_constant=False`.
-- **D4, D5.** The route clips the windows; the spec restates the default
-  `==`. Engine changes are in the issues above.
+- **D1, D2** as in Method. [D3] The flat objective holds no constant,
+  which linopy refuses; v2 is compared with `include_objective_constant=False`.
+  **D4, D5**: the route clips windows and the spec restates `==`.
 - **D6, open.** How a multi-period record becomes readable: (1) mathspec
   orders a dimension with members; (2) the record keeps `snapshot` plain,
   with a property `period`; (3) a second spec over `[period, timestep]`.
