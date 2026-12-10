@@ -28,6 +28,7 @@ STORAGE = {"energy": {"Store": "e", "StorageUnit": "state_of_charge"}, "store_po
 EVENTS = ("status", "start_up", "shut_down", "spill", "maintenance", "maintenance_start")
 LABEL_DIMS = ("entity", "committable", "maintainable", "storage")
 CALLS: list[str] = []
+STATE: list[str] = []
 BACK: dict[int, dict[Any, Any]] = {}
 DATED = os.environ.get("FLAT_SWAP_DATED") == "1"
 
@@ -269,21 +270,29 @@ def pytest_configure(config: pytest.Config) -> None:
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_protocol(item: pytest.Item, nextitem: pytest.Item | None) -> Iterator[None]:
     CALLS.clear()
+    STATE.clear()
     yield
     if LOG:
         with open(LOG, "a") as f:
-            f.write(json.dumps({"test": item.nodeid, "calls": CALLS.count("create_model"), "dated": "dated" in CALLS}) + "\n")
+            f.write(json.dumps({"test": item.nodeid, "calls": CALLS.count("create_model"), "dated": "dated" in CALLS, "outcome": outcome()}) + "\n")
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo) -> Iterator[None]:
     outcome = yield
     report = outcome.get_result()
+    STATE.append(report.outcome)
     if LOG and report.failed:
         text = str(call.excinfo.value) if call.excinfo else ""
         kind = call.excinfo.typename if call.excinfo else ""
         with open(LOG, "a") as f:
             f.write(json.dumps({"test": item.nodeid, "when": report.when, "error": kind, "message": text[:400], "where": where(call)}) + "\n")
+
+
+def outcome() -> str:
+    if "failed" in STATE:
+        return "failed"
+    return "skipped" if "skipped" in STATE else "passed"
 
 
 def where(call: pytest.CallInfo) -> str:
