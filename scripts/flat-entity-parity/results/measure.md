@@ -1,7 +1,6 @@
 # Build cost of the flat route against v2
 
-PyPSA `exp/flat-entity-parity` e13b46ba, linopy 3a6f4b53, datarecord 8da6aebd,
-mathspec 9a9ac290. Machine: 4 cores, 15 GiB, one process at a time.
+PyPSA e13b46ba, linopy 3a6f4b53, datarecord 8da6aebd, mathspec 9a9ac290; 4 cores, 15 GiB.
 
 ## Method
 
@@ -26,23 +25,20 @@ mathspec 9a9ac290. Machine: 4 cores, 15 GiB, one process at a time.
 | 512 × 8760 | v2 | killed at 11.0 | | | | | killed | | | |
 | 512 × 8760 | flat | killed at 11.1 | | | 10.6 | 31.6 (1.7 / 27.8 / 2.0) | killed | | | |
 
-Killed runs ran once. Every flat kill happened in `Model.from_spec`; the phases before it finished
-(peak of the read phase: 1.9, 2.0 and 6.5 GiB). The v2 kill at 512 × 8760 happened in `create_model`.
+Killed runs ran once. Flat runs were killed in `Model.from_spec` (read-phase peak 1.9, 2.0, 6.5 GiB); v2 in `create_model`.
 
 | size | peak flat/v2 | held flat/v2 | time flat/v2 | build-only flat/v2 | vars flat/v2 | cons flat/v2 | nnz flat/v2 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 37 × 168 | 1.58 | 1.58 | 12.1 | 0.62 | 0.961 | 0.905 | 0.964 |
 | 37 × 8760 | 2.78 | 2.46 | 5.76 | 2.51 | 0.961 | 0.906 | 0.964 |
 
-The flat model is smaller. Per snapshot it has 37 fewer variables: the Load `power` adds 37, and
-storage has one `store_power` for 74 entities where v2 has `p_store` and `p_dispatch`/`p` for all 148.
+Flat has 37 fewer variables per snapshot: Load `power` adds 37; `store_power` exists for 74 storage entities, v2's store variable for all 148.
 
 ## `tables()`: the fixed cost per query dominates
 
-`tables()` issues 120 queries: 32 dimensions (about 3 ms each) and 88 parameters and relations
-(mean 0.16 s, median 0.065 s). `breakpoint` alone takes 1.9 s, though the proxy has no curves: it runs
-one aggregate per curve parameter. Reading `flags()` and the entries adds 0.6 s. The derived tables
-issue 40 DuckDB queries in 1.6 s.
+`tables()` issues 120 queries: 32 dimensions (3 ms each), 88 parameters and relations (mean 0.16 s).
+`breakpoint` takes 1.9 s with no curves (one aggregate per curve parameter); `flags()` 0.6 s.
+The derived tables issue 40 DuckDB queries in 1.6 s.
 
 | size | Arrow MiB | `tables()` s | derived s |
 |---|---:|---:|---:|
@@ -74,9 +70,7 @@ Six tables repeat static values once per snapshot. At 128 × 8760 they hold 25.9
    `linear_arrival` about 0.23 GiB each). With `expressions=False`: peak 6.1, held 3.6 GiB (one run).
 2. Variables and constraints are allocated dense over all entities, even where masked:
    `curve_delivery`, `curve_primary` and `curve_running_cost` have no active rows but take
-   141 MiB at 37 × 2190. Variables plus constraints take 2.1 GiB on the flat side at 37 × 8760.
-   For v2 they take 0.35 GiB at 37 × 2190, against 0.54 GiB for flat.
-3. Default HiGHS simplex is slow on both LPs (37 × 24: 14 s each); the parity check uses IPM.
+   141 MiB at 37 × 2190. Variables plus constraints: flat 0.54, v2 0.35 GiB at 37 × 2190.
 
 ## Changes
 
@@ -84,5 +78,4 @@ Six tables repeat static values once per snapshot. At 128 × 8760 they hold 25.9
   times, rows, bytes, distinct rows, derived query count); `--check` (parity solve);
   `--timeout-s` (default 1800, records `status: "timeout"`); summary with spread; ruff-formatted.
   The old flat path ran unchanged; it had no bug.
-- No change to `proxy.py` or to code in `repos/`.
-- `measure_final.jsonl`: all runs above, plus one `profile` row per size.
+- No change to `proxy.py` or to code in `repos/`. `measure_final.jsonl` also holds one `profile` row per size.
