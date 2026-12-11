@@ -1,0 +1,1101 @@
+{
+ "route": "flat: n.to_datarecord() -> Workspace.write -> WorkingRecord -> contract/sources -> Arrow tables (stops before Model.from_spec)",
+ "network": "proxy(37, snapshots, seed=0)",
+ "method": "exclusive wall time per hop, monkeypatched wrappers, median of 3 fresh processes per size; DuckDB bind/submit counts from one extra run per size with duckdb._seam.bind/submit replaced by timed copies",
+ "hops": [
+  {
+   "id": "to_datarecord",
+   "phase": "write",
+   "label": "wrap network as record",
+   "package": "pypsa",
+   "where": "repos/PyPSA/pypsa/network/io/mixin.py:717",
+   "in": "pypsa.Network: static 0.47 MB, 3 dynamic frames 15.8 MB at 8760 (0.3 MB at 168)",
+   "out": "lazy RecordLike (schema + LazyRelations); no data read yet",
+   "runs": 1,
+   "s_168": 0.217,
+   "s_8760": 0.224,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "to_spec",
+   "phase": "write",
+   "label": "parse flat spec",
+   "package": "mathspec",
+   "where": "repos/mathspec/src/mathspec/_validation.py:48 (from repos/PyPSA/pypsa/optimization/flat/build.py:35)",
+   "in": "flat.yaml",
+   "out": "mathspec Spec / Program",
+   "runs": 1,
+   "s_168": 0.229,
+   "s_8760": 0.234,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "widened",
+   "phase": "write",
+   "label": "widen schema with spec",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/tools/mathspec.py:139",
+   "in": "lazy record + Program",
+   "out": "_Widened record: schema plus result attributes and spec dims",
+   "runs": 1,
+   "s_168": 0.092,
+   "s_8760": 0.094,
+   "duckdb_calls_8760": {
+    "bind_n": 14,
+    "bind_s": 0.011
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "source_relations",
+   "phase": "write",
+   "label": "build source DuckDB relations",
+   "package": "pypsa",
+   "where": "repos/datarecord/src/datarecord/store/write.py:715 -> repos/PyPSA/pypsa/network/io/datarecord/source.py:1355 (_as_long_rel), :1627 (_melt_dynamic)",
+   "in": "pandas frames per component type and attribute",
+   "out": "one unexecuted DuckDB relation per axis/attribute: series as Arrow LargeList via from_arrow, statics via from_df; 553 relations bound",
+   "runs": 116,
+   "s_168": 0.348,
+   "s_8760": 0.331,
+   "duckdb_calls_8760": {
+    "bind_n": 553,
+    "bind_s": 0.305
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "validate",
+   "phase": "write",
+   "label": "check shapes and types",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/write.py:515 (_validate_frame), schema require_takes/cast_declared/refuse_partial_tuples",
+   "in": "relation (columns and types only) + written file",
+   "out": "nothing (raises on mismatch); cast relation",
+   "runs": 116,
+   "s_168": 0.387,
+   "s_8760": 0.373,
+   "duckdb_calls_8760": {
+    "bind_n": 406,
+    "bind_s": 0.198,
+    "submit_n": 98,
+    "submit_s": 0.118
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "write_parquet",
+   "phase": "write",
+   "label": "execute and write Parquet",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/write.py:279 (_write_frame) -> duck.py:106 (COPY ... TO parquet)",
+   "in": "relation: Arrow list unnest x snapshot labels, cast to declared types",
+   "out": "7 dimensions/*.parquet (15 kB) + 109 attributes/*.parquet: 0.28 MB at 168, 11.6 MB at 8760",
+   "runs": 116,
+   "s_168": 0.337,
+   "s_8760": 0.467,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "write_layer_rest",
+   "phase": "write",
+   "label": "read files back",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/write.py:199 (con.read_parquet per file, loop)",
+   "in": "Parquet file URI",
+   "out": "read_parquet relation per file, plus loop overhead",
+   "runs": 116,
+   "s_168": 0.547,
+   "s_8760": 0.548,
+   "duckdb_calls_8760": {
+    "bind_n": 499,
+    "bind_s": 0.222
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "refuse_twice_axes",
+   "phase": "write",
+   "label": "check duplicate labels/rows",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/axes.py:147 (from store/write.py:222 and :347)",
+   "in": "read-back Parquet relation of each axis and attribute",
+   "out": "nothing; 2 GROUP BY queries per file (232 queries, 464 relations)",
+   "runs": 116,
+   "s_168": 0.638,
+   "s_8760": 0.685,
+   "duckdb_calls_8760": {
+    "bind_n": 464,
+    "bind_s": 0.266,
+    "submit_n": 232,
+    "submit_s": 0.364
+   },
+   "why_slow": "A fixed ~5 ms per file (2 queries + 4 binds) on files that were just built from one network; time is flat from 168 to 8760, so it is per-query overhead, not scanning.",
+   "evidence": "measured",
+   "fix": "datarecord store/write.py: check all attributes in one UNION ALL query, or skip for a source whose rows a tool guarantees unique (to_datarecord)."
+  },
+  {
+   "id": "fold_axes",
+   "phase": "write",
+   "label": "fold written axes",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/axes.py (Axes.resolve, from store/write.py:231)",
+   "in": "dimensions/*.parquet",
+   "out": "Axes: folded label relations + dead labels",
+   "runs": 3,
+   "s_168": 0.194,
+   "s_8760": 0.184,
+   "duckdb_calls_8760": {
+    "bind_n": 260,
+    "bind_s": 0.094,
+    "submit_n": 38,
+    "submit_s": 0.069
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "refuse_unordered",
+   "phase": "write",
+   "label": "check broadcast ambiguity",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/write.py:321 (unsettled pairs, settle.py:237)",
+   "in": "read-back attribute Parquet relation",
+   "out": "nothing; one query per pair of NULL patterns (109 queries)",
+   "runs": 109,
+   "s_168": 0.253,
+   "s_8760": 0.253,
+   "duckdb_calls_8760": {
+    "bind_n": 218,
+    "bind_s": 0.121,
+    "submit_n": 109,
+    "submit_s": 0.127
+   },
+   "why_slow": "One small query per attribute for crossing NULL patterns; fixed cost, flat with data size.",
+   "evidence": "measured",
+   "fix": "datarecord store/write.py: fold into the same batched check as refuse_twice / refuse_unheld."
+  },
+  {
+   "id": "refuse_unheld",
+   "phase": "write",
+   "label": "check labels exist",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/axes.py:178 (_first_unheld; from store/write.py:254)",
+   "in": "read-back attribute Parquet relation + folded axes (entity, snapshot, scenario, connection fields)",
+   "out": "nothing; one anti-join UNION query per attribute",
+   "runs": 110,
+   "s_168": 1.334,
+   "s_8760": 1.348,
+   "duckdb_calls_8760": {
+    "bind_n": 1906,
+    "bind_s": 0.712,
+    "submit_n": 110,
+    "submit_s": 0.533
+   },
+   "why_slow": "Each of 110 attributes builds ~17 relations (project, filter, anti-join per labelled column, union, aggregate) and runs one query: 1906 binds 0.71 s + 110 queries 0.53 s, flat from 168 to 8760, so binding and per-query overhead, not label volume.",
+   "evidence": "measured",
+   "fix": "datarecord store/write.py: check every attribute's labels in one query per dimension (UNION ALL of distinct labels, then one anti-join), or let a trusted tool source skip it."
+  },
+  {
+   "id": "living_references",
+   "phase": "write",
+   "label": "check references live",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/write.py:435",
+   "in": "axes + property relations",
+   "out": "nothing",
+   "runs": 1,
+   "s_168": 0.002,
+   "s_8760": 0.002,
+   "duckdb_calls_8760": {
+    "bind_n": 4,
+    "bind_s": 0.002
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "owner_map_rows",
+   "phase": "write",
+   "label": "write owner map",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/owner_map.py:917 (stored_owner_map_rows, from store/write.py:265)",
+   "in": "every attribute Parquet file",
+   "out": "owner_map_rows.parquet, 10 kB",
+   "runs": 1,
+   "s_168": 0.082,
+   "s_8760": 0.109,
+   "duckdb_calls_8760": {
+    "bind_n": 29,
+    "bind_s": 0.034,
+    "submit_n": 5,
+    "submit_s": 0.01
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "open_record",
+   "phase": "write",
+   "label": "write manifest, open record",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/store.py:576 (manifest.json 60 kB, Workspace.at)",
+   "in": "LayerFiles + schema",
+   "out": "manifest.json; Record over DirectorySource (shared fold tables in DuckDB)",
+   "runs": 1,
+   "s_168": 0.019,
+   "s_8760": 0.019,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "store_write",
+   "phase": "write",
+   "label": "write loop overhead",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/store/store.py:539",
+   "in": "-",
+   "out": "-",
+   "runs": 1,
+   "s_168": 0.002,
+   "s_8760": 0.002,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "working_tables",
+   "phase": "write",
+   "label": "create staging tables",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/mutable.py:437 (create_table per axis and attribute)",
+   "in": "schema",
+   "out": "240 empty staging tables (469 tables in the staging schema in all)",
+   "runs": 240,
+   "s_168": 0.291,
+   "s_8760": 0.292,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "working_fill_axes",
+   "phase": "write",
+   "label": "copy axes to staging",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/mutable.py:487",
+   "in": "folded axes of the Record",
+   "out": "staged axis tables (rows copied)",
+   "runs": 239,
+   "s_168": 0.117,
+   "s_8760": 0.109,
+   "duckdb_calls_8760": {
+    "bind_n": 118,
+    "bind_s": 0.031,
+    "submit_n": 1,
+    "submit_s": 0.001
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "working_owners",
+   "phase": "write",
+   "label": "read frozen owner map",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/record.py:228 (_frozen_owners)",
+   "in": "owner map of the frozen layer",
+   "out": "per-attribute owners dict",
+   "runs": 1,
+   "s_168": 0.011,
+   "s_8760": 0.01,
+   "duckdb_calls_8760": {
+    "bind_n": 1,
+    "bind_s": 0.002,
+    "submit_n": 1,
+    "submit_s": 0.007
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "working_init",
+   "phase": "write",
+   "label": "staging setup rest",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/mutable.py:385",
+   "in": "Record",
+   "out": "WorkingRecord (DirectorySource + StagedSource); owner staging tables per attribute",
+   "runs": 1,
+   "s_168": 0.859,
+   "s_8760": 0.811,
+   "duckdb_calls_8760": {
+    "bind_n": 574,
+    "bind_s": 0.271
+   },
+   "why_slow": "Together with its staging tables, axis copies and owner tables (mutable.py:437-452) it creates 469 DuckDB tables and binds 574 relations up front, 1.3 s at both sizes, though the route stages edits in only a few of them.",
+   "evidence": "measured",
+   "fix": "datarecord mutable.py: create a staging table on first edit of its axis/attribute; or PyPSA: do not stage at all (see param_run)."
+  },
+  {
+   "id": "one_scenario",
+   "phase": "write",
+   "label": "stage base scenario",
+   "package": "pypsa",
+   "where": "repos/PyPSA/pypsa/optimization/flat/record.py:173",
+   "in": "WorkingRecord",
+   "out": "staged scenario label + scenario_weight row",
+   "runs": 1,
+   "s_168": 0.087,
+   "s_8760": 0.085,
+   "duckdb_calls_8760": {
+    "bind_n": 92,
+    "bind_s": 0.03,
+    "submit_n": 13,
+    "submit_s": 0.016
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "contract",
+   "phase": "read",
+   "label": "merge record into spec",
+   "package": "pypsa",
+   "where": "repos/PyPSA/pypsa/optimization/flat/record.py:146 (fragment + mathspec.to_spec + merge)",
+   "in": "schema + flat.yaml",
+   "out": "merged Spec (fragment + spec)",
+   "runs": 1,
+   "s_168": 0.098,
+   "s_8760": 0.109,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "prepare",
+   "phase": "read",
+   "label": "stage subsets and groups",
+   "package": "pypsa",
+   "where": "repos/PyPSA/pypsa/optimization/flat/record.py:173-243 (as_one_scenario, as_subsets, as_members)",
+   "in": "WorkingRecord",
+   "out": "staged edits: subset axes (storage, ...), entity.<group> properties",
+   "runs": 3,
+   "s_168": 1.218,
+   "s_8760": 1.238,
+   "duckdb_calls_8760": {
+    "bind_n": 842,
+    "bind_s": 0.664,
+    "submit_n": 15,
+    "submit_s": 0.393
+   },
+   "why_slow": "Each staged add/set validates against the WorkingRecord's folded axes: 842 binds 0.66 s + 15 queries 0.39 s.",
+   "evidence": "measured",
+   "fix": "PyPSA: emit scenario, subsets and group members in to_datarecord's source so they are written, not staged."
+  },
+  {
+   "id": "tables_flags",
+   "phase": "read",
+   "label": "fold flags and entries",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/record.py:749 (Fold.flags over the folded owner map) + tools/mathspec.py:237",
+   "in": "WorkingRecord owner map (folded above frozen layer)",
+   "out": "Flags per attribute; entry list",
+   "runs": 1,
+   "s_168": 0.188,
+   "s_8760": 0.177,
+   "duckdb_calls_8760": {
+    "bind_n": 1,
+    "bind_s": 0.004,
+    "submit_n": 1,
+    "submit_s": 0.182
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "tables_dims",
+   "phase": "read",
+   "label": "read dimension labels",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/tools/mathspec.py:129 (_labels, :330)",
+   "in": "folded axis relation",
+   "out": "Arrow table per dimension",
+   "runs": 19,
+   "s_168": 0.033,
+   "s_8760": 0.029,
+   "duckdb_calls_8760": {
+    "bind_n": 19,
+    "bind_s": 0.004,
+    "submit_n": 19,
+    "submit_s": 0.022
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "tables_breakpoint",
+   "phase": "read",
+   "label": "count curve breakpoints",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/tools/mathspec.py:346 (_positions -> _longest :358)",
+   "in": "9 curve attributes, none holding curves",
+   "out": "Arrow range(0) table",
+   "runs": 1,
+   "s_168": 1.13,
+   "s_8760": 1.124,
+   "duckdb_calls_8760": {
+    "bind_n": 25,
+    "bind_s": 0.012,
+    "submit_n": 9,
+    "submit_s": 1.104
+   },
+   "why_slow": "One full WorkingRecord attribute fold per curve parameter (9 queries x 0.12 s) only to count breakpoints that do not exist.",
+   "evidence": "measured",
+   "fix": "datarecord tools/mathspec.py: read which attributes hold breakpoints from the owner map's `breakpoints` column (or flags) and skip the rest."
+  },
+  {
+   "id": "param_plan_attribute",
+   "phase": "read",
+   "label": "plan attribute fold",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/record.py:975 (_relation -> _read :1002)",
+   "in": "owners of the attribute (both layers, ranked, every storage way: record.py:1088-1110 since _fixed)",
+   "out": "folded long relation, 23.5 kB SQL on the WorkingRecord vs 2.1 kB on the plain record",
+   "runs": 95,
+   "s_168": 2.136,
+   "s_8760": 2.134,
+   "duckdb_calls_8760": {
+    "bind_n": 701,
+    "bind_s": 1.089
+   },
+   "why_slow": "On a WorkingRecord `_fixed` is true, so every attribute is planned for ranking across both layers and every way of storing a dimension (record.py:1102-1110): 701 binds 1.09 s plus Python rendering of 23 kB SQL.",
+   "evidence": "measured",
+   "fix": "datarecord resolve/record.py: plan an attribute the staged layer holds no rows of as the frozen read (no ranking, no staged arm)."
+  },
+  {
+   "id": "param_plan_layers",
+   "phase": "read",
+   "label": "plan layer rows",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/owner_map.py:407 (owned_rows per layer)",
+   "in": "attributes/<name>.parquet + staged attribute table",
+   "out": "one relation per owning layer (unexecuted)",
+   "runs": 138,
+   "s_168": 0.469,
+   "s_8760": 0.464,
+   "duckdb_calls_8760": {
+    "bind_n": 650,
+    "bind_s": 0.335
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "param_plan_ownermap",
+   "phase": "read",
+   "label": "plan owner-map fold",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/record.py:1041 (_owners_of) -> resolve/owner_map.py:1009 (_table, _fold_onto :829)",
+   "in": "frozen owner_map table + staged owner tables + restated axes",
+   "out": "per-attribute owner-map relation: 14.5 kB SQL vs 0.27 kB (a filtered table scan) on the plain record",
+   "runs": 80,
+   "s_168": 2.205,
+   "s_8760": 2.188,
+   "duckdb_calls_8760": {
+    "bind_n": 1495,
+    "bind_s": 1.674,
+    "submit_n": 1,
+    "submit_s": 0.002
+   },
+   "why_slow": "For each of 80 attributes the staged owner tables are folded onto the frozen owner map from scratch: ~19 binds per attribute (1495 binds, 1.67 s).",
+   "evidence": "measured",
+   "fix": "datarecord resolve/owner_map.py: when the staged layer holds no owner rows of the attribute, return the frozen map filtered by attribute."
+  },
+  {
+   "id": "param_plan_template",
+   "phase": "read",
+   "label": "bind read template",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/templates.py:149",
+   "in": "ReadPlan template + slots (values, owner map, dead labels)",
+   "out": "folded long relation (unexecuted)",
+   "runs": 95,
+   "s_168": 0.001,
+   "s_8760": 0.001,
+   "duckdb_calls_8760": {},
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "param_plan_axes",
+   "phase": "read",
+   "label": "plan axis relations",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/resolve/record.py:848-855",
+   "in": "folded axes",
+   "out": "axis / property relation (unexecuted)",
+   "runs": 222,
+   "s_168": 0.142,
+   "s_8760": 0.143,
+   "duckdb_calls_8760": {
+    "bind_n": 241,
+    "bind_s": 0.112
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "param_plan_settle",
+   "phase": "read",
+   "label": "plan broadcast settle",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/settle.py:34 (from tools/mathspec.py:399)",
+   "in": "long relation + axes + flags",
+   "out": "settled relation over dims (unexecuted)",
+   "runs": 87,
+   "s_168": 0.404,
+   "s_8760": 0.394,
+   "duckdb_calls_8760": {
+    "bind_n": 874,
+    "bind_s": 0.313
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "param_plan_rest",
+   "phase": "read",
+   "label": "plan projection and filters",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/tools/mathspec.py:366 (_table, _rows, project)",
+   "in": "settled relation",
+   "out": "relation: flat dims + typed value",
+   "runs": 100,
+   "s_168": 0.249,
+   "s_8760": 0.253,
+   "duckdb_calls_8760": {
+    "bind_n": 298,
+    "bind_s": 0.189
+   },
+   "why_slow": null,
+   "evidence": "measured",
+   "fix": null
+  },
+  {
+   "id": "param_run",
+   "phase": "read",
+   "label": "optimise and run query",
+   "package": "datarecord",
+   "where": "repos/datarecord/src/datarecord/tools/mathspec.py:135 (to_arrow_table)",
+   "in": "one relation per parameter/relation: 26.5 kB SQL, 115 SELECTs, 14 anti-joins, 271 physical operators on the WorkingRecord (plain record: 4.4 kB, 28 operators)",
+   "out": "100 Arrow tables (+19 dims, breakpoint): 0.19 M rows 7.7 MB at 168, 9.5 M rows 391 MB at 8760",
+   "runs": 100,
+   "s_168": 6.431,
+   "s_8760": 6.733,
+   "duckdb_calls_8760": {
+    "submit_n": 100,
+    "submit_s": 6.828
+   },
+   "why_slow": "DuckDB's optimizer, not execution: for marginal_cost 0.14 s of a 0.21 s query is optimizer (cte_inlining, projection_pullup, common_subplan lead), operators 0.04 s; the same query on the plain record takes 0.002 s to optimize and 0.014 s in all.",
+   "evidence": "measured",
+   "fix": "PyPSA flat/build.py + to_datarecord: write scenario/subsets/members into the record and read the plain Record that Workspace.write returns, without a WorkingRecord; or datarecord: the frozen-path fixes in param_plan_attribute / param_plan_ownermap."
+  },
+  {
+   "id": "derived",
+   "phase": "read",
+   "label": "build route-derived tables",
+   "package": "pypsa",
+   "where": "repos/PyPSA/pypsa/optimization/flat/record.py:290-306 (committed, cycles, positions, windows, limits, switched, curve_values, ...)",
+   "in": "Arrow tables + WorkingRecord",
+   "out": "17 derived Arrow tables",
+   "runs": 1,
+   "s_168": 1.46,
+   "s_8760": 1.514,
+   "duckdb_calls_8760": {
+    "bind_n": 565,
+    "bind_s": 0.399,
+    "submit_n": 35,
+    "submit_s": 0.391
+   },
+   "why_slow": "565 binds 0.40 s + 35 queries 0.39 s, partly against the WorkingRecord (limits reads its properties); the rest pyarrow work. Fixed cost, flat with data size.",
+   "evidence": "measured",
+   "fix": "PyPSA flat/record.py: read the derived inputs from the Arrow tables already read, not from the record; plain Record helps the rest (inferred)."
+  }
+ ],
+ "totals": {
+  "write": {
+   "s_168": 5.992,
+   "s_8760": 6.183
+  },
+  "read": {
+   "s_168": 16.183,
+   "s_8760": 16.567
+  }
+ },
+ "unaccounted": {
+  "write": {
+   "s_168": -0.055,
+   "s_8760": 0.003
+  },
+  "read": {
+   "s_168": 0.019,
+   "s_8760": 0.067
+  }
+ },
+ "meta": {
+  "168": {
+   "network": {
+    "static_bytes": 465249,
+    "dynamic_bytes": 302400,
+    "dynamic_frames": 3
+   },
+   "tables_out": {
+    "tables": 120,
+    "rows": 188859,
+    "bytes": 7662819
+   },
+   "files": {
+    "dimensions": {
+     "files": 7,
+     "bytes": 15975
+    },
+    "attributes": {
+     "files": 109,
+     "bytes": 283359
+    },
+    "root": {
+     "manifest.json": 59548,
+     "owner_map_rows.parquet": 10022
+    }
+   },
+   "sources_out": {
+    "tables": 137,
+    "bytes": 7675871
+   },
+   "staging_tables": 469
+  },
+  "8760": {
+   "network": {
+    "static_bytes": 465249,
+    "dynamic_bytes": 15768000,
+    "dynamic_frames": 3
+   },
+   "tables_out": {
+    "tables": 120,
+    "rows": 9476811,
+    "bytes": 391197885
+   },
+   "files": {
+    "dimensions": {
+     "files": 7,
+     "bytes": 14810
+    },
+    "attributes": {
+     "files": 109,
+     "bytes": 11620443
+    },
+    "root": {
+     "manifest.json": 59548,
+     "owner_map_rows.parquet": 10118
+    }
+   },
+   "sources_out": {
+    "tables": 137,
+    "bytes": 391349483
+   },
+   "staging_tables": 469
+  }
+ },
+ "query_bench": {
+  "168": {
+   "mode": "query",
+   "nodes": 37,
+   "snapshots": 168,
+   "rewrite_s": 23.44949421000001,
+   "records": {
+    "working": {
+     "flags_s": 0.5979807869998695,
+     "marginal_cost": {
+      "plan_py_s": 0.11343675399984932,
+      "sql_chars": 26535,
+      "selects": 115,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 10,
+      "run_s": 0.2077604450000763,
+      "rows": 37296,
+      "bind_s": 0.00879311,
+      "planner_s": 0.011870564,
+      "optimizer_s": 0.147094138,
+      "physical_s": 0.001806352,
+      "operators_s": 0.03714285199999999,
+      "query_s": 0.189264426,
+      "operators": 271,
+      "top_optimizers": {
+       "projection_pullup": 0.0288,
+       "cte_inlining": 0.0281,
+       "common_subplan": 0.0213
+      }
+     },
+     "p_max_pu": {
+      "plan_py_s": 0.11072179199982202,
+      "sql_chars": 26034,
+      "selects": 112,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 9,
+      "run_s": 0.20130945899995822,
+      "rows": 24864,
+      "bind_s": 0.007543657,
+      "planner_s": 0.010590114,
+      "optimizer_s": 0.13967931,
+      "physical_s": 0.001462379,
+      "operators_s": 0.045589667000000014,
+      "query_s": 0.183792282,
+      "operators": 262,
+      "top_optimizers": {
+       "cte_inlining": 0.0301,
+       "projection_pullup": 0.0249,
+       "common_subplan": 0.0201
+      }
+     },
+     "efficiency": {
+      "plan_py_s": 0.11286920699990333,
+      "sql_chars": 26824,
+      "selects": 115,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 10,
+      "run_s": 0.19378751099998226,
+      "rows": 70224,
+      "bind_s": 0.007628125,
+      "planner_s": 0.010507319,
+      "optimizer_s": 0.134168609,
+      "physical_s": 0.00112739,
+      "operators_s": 0.03921272299999999,
+      "query_s": 0.177154348,
+      "operators": 271,
+      "top_optimizers": {
+       "cte_inlining": 0.0256,
+       "projection_pullup": 0.0232,
+       "common_subplan": 0.0193
+      }
+     },
+     "attribute_plan_s": 0.10031336599990937,
+     "attribute_sql_chars": 23470,
+     "owner_map_sql_chars": 14487,
+     "axis_sql_chars": {
+      "snapshot": 308,
+      "scenario": 308,
+      "entity": 306
+     }
+    },
+    "plain": {
+     "flags_s": 0.9771379409999099,
+     "marginal_cost": {
+      "plan_py_s": 0.040640490999976464,
+      "sql_chars": 4426,
+      "selects": 26,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 3,
+      "run_s": 0.013568825999982437,
+      "rows": 37296,
+      "bind_s": 0.001421435,
+      "planner_s": 0.001763293,
+      "optimizer_s": 0.002065793,
+      "physical_s": 8.6373e-05,
+      "operators_s": 0.0034607799999999997,
+      "query_s": 0.009212131,
+      "operators": 28,
+      "top_optimizers": {
+       "unused_columns": 0.0004,
+       "join_order": 0.0004,
+       "cte_inlining": 0.0002
+      }
+     },
+     "p_max_pu": {
+      "plan_py_s": 0.017312971999899673,
+      "sql_chars": 3967,
+      "selects": 23,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 2,
+      "run_s": 0.011606650999965495,
+      "rows": 24864,
+      "bind_s": 0.001378052,
+      "planner_s": 0.001694876,
+      "optimizer_s": 0.001900387,
+      "physical_s": 7.9118e-05,
+      "operators_s": 0.0037070410000000003,
+      "query_s": 0.008703642,
+      "operators": 23,
+      "top_optimizers": {
+       "join_order": 0.0005,
+       "unused_columns": 0.0003,
+       "expression_rewriter": 0.0002
+      }
+     },
+     "efficiency": {
+      "plan_py_s": 0.030085447999908865,
+      "sql_chars": 4569,
+      "selects": 26,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 3,
+      "run_s": 0.01479505300017081,
+      "rows": 70224,
+      "bind_s": 0.001512269,
+      "planner_s": 0.001848561,
+      "optimizer_s": 0.002009526,
+      "physical_s": 9.0037e-05,
+      "operators_s": 0.005117625000000001,
+      "query_s": 0.011778343,
+      "operators": 28,
+      "top_optimizers": {
+       "join_order": 0.0004,
+       "unused_columns": 0.0004,
+       "filter_pushdown": 0.0002
+      }
+     },
+     "attribute_plan_s": 0.005430117000059909,
+     "attribute_sql_chars": 2109,
+     "owner_map_sql_chars": 266,
+     "axis_sql_chars": {
+      "snapshot": 100,
+      "scenario": 100,
+      "entity": 96
+     }
+    }
+   },
+   "catalog_tables": [
+    [
+     true,
+     492
+    ]
+   ]
+  },
+  "8760": {
+   "mode": "query",
+   "nodes": 37,
+   "snapshots": 8760,
+   "rewrite_s": 23.365774723999948,
+   "records": {
+    "working": {
+     "flags_s": 0.5729708110000047,
+     "marginal_cost": {
+      "plan_py_s": 0.1095252810000602,
+      "sql_chars": 26535,
+      "selects": 115,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 10,
+      "run_s": 0.2877244359999622,
+      "rows": 1944720,
+      "bind_s": 0.008243518,
+      "planner_s": 0.011238074,
+      "optimizer_s": 0.142043655,
+      "physical_s": 0.001279469,
+      "operators_s": 0.12309115900000007,
+      "query_s": 0.268271004,
+      "operators": 271,
+      "top_optimizers": {
+       "cte_inlining": 0.0269,
+       "projection_pullup": 0.0266,
+       "common_subplan": 0.0205
+      }
+     },
+     "p_max_pu": {
+      "plan_py_s": 0.12081237500001407,
+      "sql_chars": 26034,
+      "selects": 112,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 9,
+      "run_s": 0.2347728500001267,
+      "rows": 1296480,
+      "bind_s": 0.007693592,
+      "planner_s": 0.010606797,
+      "optimizer_s": 0.135561491,
+      "physical_s": 0.001305256,
+      "operators_s": 0.18691618599999998,
+      "query_s": 0.21672778,
+      "operators": 262,
+      "top_optimizers": {
+       "cte_inlining": 0.0263,
+       "projection_pullup": 0.0239,
+       "common_subplan": 0.0198
+      }
+     },
+     "efficiency": {
+      "plan_py_s": 0.1217672150000908,
+      "sql_chars": 26824,
+      "selects": 115,
+      "joins": 25,
+      "anti_joins": 14,
+      "unions": 10,
+      "run_s": 0.38726456800009146,
+      "rows": 3661680,
+      "bind_s": 0.007879933,
+      "planner_s": 0.01089453,
+      "optimizer_s": 0.147046818,
+      "physical_s": 0.001658173,
+      "operators_s": 0.21550660800000004,
+      "query_s": 0.369425766,
+      "operators": 271,
+      "top_optimizers": {
+       "cte_inlining": 0.0296,
+       "projection_pullup": 0.028,
+       "common_subplan": 0.0208
+      }
+     },
+     "attribute_plan_s": 0.1004289190000236,
+     "attribute_sql_chars": 23470,
+     "owner_map_sql_chars": 14487,
+     "axis_sql_chars": {
+      "snapshot": 308,
+      "scenario": 308,
+      "entity": 306
+     }
+    },
+    "plain": {
+     "flags_s": 0.925466108999899,
+     "marginal_cost": {
+      "plan_py_s": 0.041688538000016706,
+      "sql_chars": 4426,
+      "selects": 26,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 3,
+      "run_s": 0.08815611599993645,
+      "rows": 1944720,
+      "bind_s": 0.001385165,
+      "planner_s": 0.00175522,
+      "optimizer_s": 0.001930238,
+      "physical_s": 8.4273e-05,
+      "operators_s": 0.07721698400000006,
+      "query_s": 0.084827711,
+      "operators": 28,
+      "top_optimizers": {
+       "join_order": 0.0004,
+       "unused_columns": 0.0003,
+       "expression_rewriter": 0.0002
+      }
+     },
+     "p_max_pu": {
+      "plan_py_s": 0.019964910999988206,
+      "sql_chars": 3967,
+      "selects": 23,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 2,
+      "run_s": 0.04967232600006355,
+      "rows": 1296480,
+      "bind_s": 0.001460519,
+      "planner_s": 0.00203923,
+      "optimizer_s": 0.002125989,
+      "physical_s": 7.369e-05,
+      "operators_s": 0.131630836,
+      "query_s": 0.04668277,
+      "operators": 23,
+      "top_optimizers": {
+       "join_order": 0.0004,
+       "unused_columns": 0.0004,
+       "cte_inlining": 0.0003
+      }
+     },
+     "efficiency": {
+      "plan_py_s": 0.03335303899984865,
+      "sql_chars": 4569,
+      "selects": 26,
+      "joins": 4,
+      "anti_joins": 0,
+      "unions": 3,
+      "run_s": 0.18640087599987964,
+      "rows": 3661680,
+      "bind_s": 0.001836322,
+      "planner_s": 0.002194126,
+      "optimizer_s": 0.002565492,
+      "physical_s": 0.000143522,
+      "operators_s": 0.172477993,
+      "query_s": 0.18278315,
+      "operators": 28,
+      "top_optimizers": {
+       "common_subplan": 0.0004,
+       "join_order": 0.0004,
+       "unused_columns": 0.0004
+      }
+     },
+     "attribute_plan_s": 0.006965854999862131,
+     "attribute_sql_chars": 2109,
+     "owner_map_sql_chars": 266,
+     "axis_sql_chars": {
+      "snapshot": 100,
+      "scenario": 100,
+      "entity": 96
+     }
+    }
+   },
+   "catalog_tables": [
+    [
+     true,
+     492
+    ]
+   ]
+  }
+ },
+ "tables_bench": {
+  "168": {
+   "mode": "tables",
+   "nodes": 37,
+   "snapshots": 168,
+   "working_s": 12.288804818000017,
+   "working_rows": 188859,
+   "plain_s": 2.370200289000195,
+   "plain_rows": 188859
+  },
+  "8760": {
+   "mode": "tables",
+   "nodes": 37,
+   "snapshots": 8760,
+   "working_s": 12.676072373000125,
+   "working_rows": 9476811,
+   "plain_s": 2.9599079619999884,
+   "plain_rows": 9476811
+  }
+ }
+}
