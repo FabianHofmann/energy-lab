@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flat-entity-parity: where the time goes</title>
+<style>
+:root{--surface:#fff;--plane:#f9f9f9;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#f47230;--s2:#00b894;--s3:#257de0;--onfill:#fff}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#e76624;--s2:#00a888;--s3:#338ced}}
+body{margin:0;background:var(--plane);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--ink2);margin:0 0 14px}
+section{background:var(--surface);border-radius:10px;padding:20px 20px 14px;margin:0 0 18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink2);font-size:13px;margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-size:13px}
+svg .t2{fill:var(--ink2);font-size:12px}
+svg .in{fill:var(--onfill);font-size:12px;font-weight:600}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--axis);stroke-width:1}
+svg rect.m{cursor:default}
+svg rect.m:hover{opacity:.85}
+.note{color:var(--ink2);font-size:12.5px;margin:8px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:300px;display:none}
+#tip b{display:block;margin-bottom:2px}
+details{margin-top:10px;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13px;color:var(--ink)}
+td,th{padding:3px 12px 3px 0;text-align:left}
+td.n,th.n{text-align:right}
+</style>
+</head>
+<body>
+<main>
+<h1>Why the flat route builds slower than v2</h1>
+<p class="sub">Scaled proxy network, 37 nodes × 8760 snapshots, build only (no solve). Median of 3 fresh processes.</p>
+
+<section>
+<h2>1 · The steps and how long they take</h2>
+<p class="sub">v2 reads the network directly. Flat writes it to a record, reads it back, then builds.</p>
+<div class="legend">
+<span><i class="sw" style="background:var(--s1)"></i>Write the record</span>
+<span><i class="sw" style="background:var(--s2)"></i>Read the record into tables</span>
+<span><i class="sw" style="background:var(--s3)"></i>Build the model</span>
+</div>
+<svg id="c1" viewBox="0 0 880 150" role="img" aria-label="Stacked bars: v2 takes 7.5 s, all model build. Flat takes 43.1 s: 6.5 s write, 17.8 s read, 18.8 s build."></svg>
+<p class="note">Flat total is 5.8 times v2. Writing and reading (24.3 s) are steps that v2 does not have.</p>
+<details><summary>Table view</summary>
+<table><tr><th>Route</th><th class="n">Write s</th><th class="n">Read s</th><th class="n">Build s</th><th class="n">Total s</th></tr>
+<tr><td>v2</td><td class="n">0</td><td class="n">0</td><td class="n">7.5</td><td class="n">7.5</td></tr>
+<tr><td>flat</td><td class="n">6.5</td><td class="n">17.8</td><td class="n">18.8</td><td class="n">43.1</td></tr></table>
+</details>
+</section>
+
+<section>
+<h2>2 · Inside the read step</h2>
+<p class="sub">The time hardly grows with data size: it is a fixed cost of about 0.14 s for each of 87 queries.</p>
+<svg id="c2" viewBox="0 0 880 210" role="img" aria-label="tables() read time by network size: 14.5 s at 37x168, 14.7 s at 37x8760, 14.9 s at 128x8760, 17.1 s at 512x2190, 27.8 s at 512x8760."></svg>
+<p class="note">Arrow data grows from 7 MiB to 1.3 GiB between the first and the third bar, while time stays near 15 s.</p>
+<details><summary>Table view</summary>
+<table><tr><th>Size</th><th class="n">tables() s</th></tr>
+<tr><td>37 × 168</td><td class="n">14.5</td></tr><tr><td>37 × 8760</td><td class="n">14.7</td></tr><tr><td>128 × 8760</td><td class="n">14.9</td></tr><tr><td>512 × 2190</td><td class="n">17.1</td></tr><tr><td>512 × 8760</td><td class="n">27.8</td></tr></table>
+</details>
+</section>
+
+<section>
+<h2>3 · Why the build step is slower</h2>
+<p class="sub">Flat's extra build time split by cause. Profiled on a slower machine run: v2 11.3 s, flat 30.3 s, so 19 s extra.</p>
+<div class="legend">
+<span><i class="sw" style="background:var(--s3)"></i>Measured</span>
+<span><i class="sw" style="background:url(#) ;background-image:repeating-linear-gradient(45deg,var(--s3) 0 3px,transparent 3px 6px);outline:1px solid var(--s3)"></i>Inferred</span>
+</div>
+<svg id="c3" viewBox="0 0 880 200" role="img" aria-label="Causes of extra build time: named expressions kept 10.7 s measured; static values repeated per snapshot 3.5 s measured; one formula spans every type about 2.8 s inferred; arrays over masked entities about 2.4 s inferred."></svg>
+<p class="note">The first two are settings in PyPSA's flat build. Together they remove about 14 of the 19 s.</p>
+<details><summary>Table view</summary>
+<table><tr><th>Cause</th><th class="n">Seconds</th><th>How known</th><th>Fix</th></tr>
+<tr><td>Named expressions built and kept</td><td class="n">10.7</td><td>measured</td><td>PyPSA flat build: expressions=False</td></tr>
+<tr><td>Static values repeated per snapshot</td><td class="n">3.5</td><td>measured</td><td>PyPSA: static attributes without snapshot</td></tr>
+<tr><td>One formula spans every type</td><td class="n">≈2.8</td><td>inferred</td><td>linopy: build each case over its own rows</td></tr>
+<tr><td>Arrays cover masked entities</td><td class="n">≈2.4</td><td>inferred</td><td>linopy or spec: allocate admitted rows only</td></tr></table>
+</details>
+</section>
+</main>
+<div id="tip"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--s3)" opacity=".28"/><rect width="3" height="6" fill="var(--s3)"/></pattern>
+</defs></svg>
+<script>
+const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const hover=(e,h)=>{e.addEventListener("mousemove",v=>{tip.innerHTML=h;tip.style.display="block";tip.style.left=Math.min(v.clientX+14,innerWidth-310)+"px";tip.style.top=v.clientY+14+"px"});e.addEventListener("mouseleave",()=>tip.style.display="none")};
+const bar=(p,x,y,w,h,fill,last)=>{const r=Math.min(4,w/2);const d=last?`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`:`M${x},${y}H${x+w}V${y+h}H${x}Z`;return el(p,"path",{d,fill,class:"m"})};
+function axis(s,L,W,max,step,top,bot,unit){for(let v=0;v<=max;v+=step){const x=L+v/max*W;el(s,"line",{x1:x,x2:x,y1:top,y2:bot,class:v?"grid":"axis"});el(s,"text",{x,y:bot+16,"text-anchor":"middle",class:"t2"},v+(v===max?" "+unit:""))}}
+
+(()=>{const s=document.getElementById("c1"),L=60,W=780,max=45,sc=W/max;axis(s,L,W,max,5,8,112,"s");
+const rows=[["v2",[[0,0,0],[0,0,0],[7.5,"--s3","Build the model: 7.5 s (create_model)"]]],["flat",[[6.5,"--s1","Write the record: 6.5 s<br>consistency checks about 3 s; DuckDB binding 4936 relations 2.3 s; almost the same at every size"],[17.8,"--s2","Read the record: 17.8 s<br>prepare 1.4 s · tables() 14.7 s · route-derived tables 1.6 s"],[18.8,"--s3","Build the model: 18.8 s (Model.from_spec), 2.5 × v2"]]]];
+rows.forEach(([name,segs],i)=>{const y=18+i*50,h=34;el(s,"text",{x:L-10,y:y+h/2+5,"text-anchor":"end"},name);let x=L;const live=segs.filter(q=>q[0]>0);let tot=0;
+live.forEach((q,j)=>{const w=q[0]*sc,g=j<live.length-1?2:0;const r=bar(s,x,y,w-g,h,`var(${q[1]})`,j===live.length-1);hover(r,`<b>${name}</b>${q[2]}`);if(w>40)el(s,"text",{x:x+(w-g)/2,y:y+h/2+4,"text-anchor":"middle",class:"in"},q[0]+" s");x+=w;tot+=q[0]});
+el(s,"text",{x:x+8,y:y+h/2+5,"font-weight":"600"},`${tot.toFixed(1)} s total`)})})();
+
+(()=>{const s=document.getElementById("c2"),L=110,W=700,max=40,sc=W/max;axis(s,L,W,max,5,8,172,"s");
+[["37 × 168",14.5,"7 MiB of tables"],["37 × 8760",14.7,""],["128 × 8760",14.9,"1.3 GiB of tables"],["512 × 2190",17.1,""],["512 × 8760",27.8,"about half is data volume"]].forEach(([n,v,t],i)=>{const y=14+i*31,h=22;el(s,"text",{x:L-10,y:y+h/2+5,"text-anchor":"end"},n);const r=bar(s,L,y,v*sc,h,"var(--s2)",true);hover(r,`<b>${n}</b>tables(): ${v} s${t?"<br>"+t:""}`);el(s,"text",{x:L+v*sc+8,y:y+h/2+5},v+" s");if(t)el(s,"text",{x:L+v*sc+50,y:y+h/2+5,class:"t2"},t)})})();
+
+(()=>{const s=document.getElementById("c3"),L=250,W=560,max=12,sc=W/max;axis(s,L,W,max,2,8,162,"s");
+[["Named expressions built and kept",10.7,1,"PyPSA flat build: pass expressions=False, as v2 already does"],["Static values repeated per snapshot",3.5,1,"81 % of table bytes at 128 nodes; declare static attributes without snapshot"],["One formula spans every type",2.8,0,"Remainder; power balance alone 3.0 s vs 1.0 s in v2"],["Arrays cover masked entities",2.4,0,"30.8 M variable cells for 8.0 M active"]].forEach(([n,v,m,t],i)=>{const y=14+i*36,h=24;el(s,"text",{x:L-10,y:y+h/2+5,"text-anchor":"end"},n);const r=bar(s,L,y,v*sc,h,m?"var(--s3)":"url(#hatch)",true);hover(r,`<b>${n}</b>${m?"":"≈"}${v} s, ${m?"measured":"inferred"}<br>${t}`);el(s,"text",{x:L+v*sc+8,y:y+h/2+5},(m?"":"≈")+v+" s"+(m?"":"  inferred"))})})();
+</script>
+</body>
+</html>
