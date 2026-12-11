@@ -14,7 +14,9 @@ Issue: none (the question came from a chat; open one if it needs tracking)
   PyPSA fixes give the rest: `types()` no longer builds a query to test a
   key, and traits are no longer loaded once per component.
 - **Load: 2.4 → 1.9 s.** The largest cost was one join per attribute in a
-  chained query, which was not on the list of suspects.
+  chained query, which was not on the list of suspects. Note: the fix for
+  it (`de429c0`) was reverted in PyPSA/PyPSA#2250, which costs about 0.5 s
+  of that gain. See [After the merge](#after-the-merge).
 - **Import: 1.5 s, untouched.** It is now the largest single phase.
 
 ## Question
@@ -57,7 +59,7 @@ noise about ±0.2 s):
 
 | Commit | What | Gain |
 | ------ | ---- | ---- |
-| `de429c0` | a type's static values join in one SQL statement, not one join per attribute (951 of 2176 binds) | load −0.3 to −0.4 s |
+| `de429c0` | a type's static values join in one SQL statement, not one join per attribute (951 of 2176 binds); reverted in PyPSA/PyPSA#2250 | load −0.3 to −0.4 s |
 | `4711226` | member metadata read once per open; `types()` tests `dim in record.properties` instead of building a relation (108 calls per model) | model −0.5 to −0.7 s, load −0.2 s |
 | `aab403d` | no curve probe for a record without breakpoints | ≈ 0 here, 170 binds fewer at open |
 | `22487b6` | a type's ports read once when deriving the registry schema | small |
@@ -88,6 +90,20 @@ Where the head still spends time, in a fresh process:
   xarray constructors; reading data from the record about 0.35 s; GC about
   0.2 s.
 
+## After the merge
+
+PyPSA/PyPSA#2250 reverted `de429c0`. The review of #2244 found that
+hand-written SQL does not compose with the rest of the datarecord backend,
+and that its `_scratch` helper copied `datarecord.duck.scratch_table`.
+Without it, opening scigrid_de takes about 0.5 s longer (load 2.01 → 2.49 s,
+minimum of 5 fresh-process runs, on a slower machine than the tables above).
+
+The cost itself stays open. After any change to DuckDB's tables,
+duckdb-python binds every step of a relation's query again, at 10–20 ms per
+step. A long chain of joins pays this many times. Two fixes are possible:
+datarecord's templating layer, or an opt-out in duckdb-python that accepts
+an out-of-date `rel.columns` until the query runs.
+
 ## Follow-ups
 
 Upstream PRs in landing order:
@@ -99,6 +115,9 @@ Upstream PRs in landing order:
    the merge of #1045.
 
 Open decisions:
+
+- the rebind cost of chained relations: a templating layer in datarecord,
+  or an opt-out proposed to duckdb-python.
 
 - a grouped `flags` query in datarecord (about 0.15 s, more with many types);
   new public API.
