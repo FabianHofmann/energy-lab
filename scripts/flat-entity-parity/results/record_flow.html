@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flat-entity-parity: writing and reading the record</title>
+<style>
+:root{--surface:#fff;--plane:#f9f9f9;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--pill:#efefef;--fixed:#257de0;--grow:#f47230;--wr:#6a4ce2;--onfill:#fff}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--plane:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--pill:#2a2a2a;--fixed:#338ced;--grow:#e76624;--wr:#9887ef}}
+body{margin:0;background:var(--plane);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--ink2);margin:0 0 14px}
+section{background:var(--surface);border-radius:10px;padding:20px 20px 14px;margin:0 0 18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink2);font-size:13px;margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tag{display:inline-block;border:1.5px solid var(--wr);color:var(--wr);border-radius:4px;font-size:10.5px;font-weight:700;padding:0 4px;line-height:15px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-size:13px}
+svg .t2{fill:var(--ink2);font-size:12px}
+svg .b{font-weight:650}
+svg .lane{font-size:12px;font-weight:700;fill:var(--ink2);letter-spacing:.06em}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--axis);stroke-width:1}
+svg .pill{fill:var(--pill)}
+svg .arrow{stroke:var(--axis);stroke-width:1.5;fill:none}
+svg .wr{fill:none;stroke:var(--wr);stroke-width:1.5}
+svg .wrt{fill:var(--wr);font-size:10.5px;font-weight:700}
+svg .m:hover{opacity:.85}
+.note{color:var(--ink2);font-size:12.5px;margin:8px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:340px;display:none}
+#tip b{display:block;margin-bottom:2px}
+details{margin-top:10px;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13px;color:var(--ink)}
+td,th{padding:3px 12px 3px 0;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Writing and reading the record: where the time goes</h1>
+<p class="sub">Flat route, scaled proxy network at 37 nodes. Median of 3 fresh processes per size. The data grows 50 times from 168 to 8760 snapshots; the time grows only 3 %.</p>
+
+<section>
+<h2>1 · The data flow, step by step</h2>
+<p class="sub">Grey pills are the data between steps. The bar is the time of the step at 8760 snapshots. Hover for what the step does and why it is slow.</p>
+<div class="legend">
+<span><i class="sw" style="background:var(--fixed)"></i>Fixed cost: same at 168 snapshots</span>
+<span><i class="sw" style="background:var(--grow)"></i>Extra time from more data</span>
+<span><span class="tag">WR</span> Cost of the two-layer WorkingRecord</span>
+</div>
+<svg id="flow" viewBox="0 0 940 900" role="img" aria-label="Data flow of writing and reading the record with time per step; described in the table view below."></svg>
+<details><summary>Table view</summary><table id="tbl"></table></details>
+</section>
+
+<section>
+<h2>2 · Why one query is slow: the two-layer record</h2>
+<p class="sub">The WorkingRecord keeps the written files and a staging layer for edits. Every read folds both layers, so each query is a large SQL plan. The same rows in a plain record give a small plan. Query shown: <code>marginal_cost</code> at 8760 snapshots.</p>
+<div class="legend">
+<span><i class="sw" style="background:var(--wr)"></i>WorkingRecord</span>
+<span><i class="sw" style="background:var(--fixed)"></i>Plain record, same rows</span>
+</div>
+<svg id="cmp" viewBox="0 0 940 300" role="img" aria-label="WorkingRecord against plain record: SQL size 26.5 against 4.4 kB; plan operators 271 against 28; optimiser time 142 against 1.9 ms; all tables() 12.7 against 3.0 s."></svg>
+<p class="note">Measured: reading all tables from a plain record takes 3.0 s instead of 12.7 s, with the same 9.5 million rows. Turning today's WorkingRecord into a plain record costs 23 s, so the fix is to write the scenario, subsets and groups into the record at the start.</p>
+</section>
+</main>
+<div id="tip"></div>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--axis)"/></marker></defs></svg>
+<script>
+const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const hover=(e,h)=>{e.addEventListener("mousemove",v=>{tip.innerHTML=h;tip.style.display="block";tip.style.left=Math.min(v.clientX+14,innerWidth-350)+"px";tip.style.top=v.clientY+14+"px"});e.addEventListener("mouseleave",()=>tip.style.display="none")};
+const rbar=(p,x,y,w,h,fill)=>{const r=Math.min(4,w/2);return el(p,"path",{d:`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`,fill,class:"m"})};
+
+const D=[
+["lane","WRITE · 6.2 s"],
+["pill","PyPSA network: pandas frames, 16 MB"],
+["step","Wrap network, parse spec",0.54,0.55,"PyPSA, mathspec","1 time","Wraps the network as a lazy record (nothing read yet), parses flat.yaml and widens the schema.",null,0],
+["pill","Lazy record: schema only"],
+["step","Build, check, write Parquet",1.07,1.17,"PyPSA, datarecord","×116 files","One DuckDB relation per attribute, a type check, then execute and write a Parquet file.","Small per-file costs add up over 116 files; only this step grows with data (0.13 s).",0],
+["pill","116 Parquet files, 11.6 MB"],
+["step","Read files back",0.55,0.55,"datarecord","×116 files","Opens each written file again as a DuckDB relation.","Fixed cost per file.",0],
+["step","Safety checks",2.23,2.29,"datarecord","451 queries","Duplicate labels (232 queries), broadcast ambiguity (109), labels exist (110 anti-join queries).","One query per file and check; 'labels exist' alone builds 1906 relations and takes 1.35 s. Flat from 168 to 8760 snapshots, so it is overhead, not scanning.",0],
+["step","Fold axes, owner map, manifest",0.30,0.31,"datarecord","1 time","Folds the label axes and writes the owner map and manifest.",null,0],
+["pill","Plain record on disk"],
+["step","Open as WorkingRecord",1.37,1.31,"datarecord","469 tables","Creates 240 empty staging tables, copies axes into them and stages the base scenario.","Sets up a second layer for edits; every later read must fold both layers.",1],
+["pill","WorkingRecord: files + staging layer"],
+["lane","READ · 16.6 s"],
+["step","Stage subsets and groups",1.32,1.35,"PyPSA","3 edits","Writes the subset dimensions (storage, …) and group members as staged edits; merges the spec.","These edits are why the record must stay a WorkingRecord.",1],
+["step","Flags, labels, curve count",1.35,1.33,"datarecord","19 dims, 9 curves","Folds flags, reads dimension labels, counts curve breakpoints.","Counting breakpoints takes 1.1 s although the network has no curves: one aggregate query per curve attribute.",0],
+["step","Plan each query in Python",5.61,5.58,"datarecord","95 attributes","Builds the SQL for each parameter: owners across both layers, owner-map fold, broadcast, projection.","Each attribute is folded across both layers and every storage form: about 19 DuckDB binds per attribute and 23.5 kB of SQL, against 2.1 kB on a plain record.",1],
+["step","DuckDB optimise and run",6.43,6.73,"DuckDB","100 queries","Runs one query per parameter or relation and returns Arrow tables.","DuckDB's optimiser, not the data: 271 plan operators per query, 0.14 s to optimise, 0.04–0.12 s to run. Only 0.3 s of 6.7 s grows with data.",1],
+["pill","120 Arrow tables, 9.5 M rows, 391 MB"],
+["step","Route-derived tables",1.46,1.51,"PyPSA","40 queries","Cycles, delays, windows, limits, maintenance windows, curves, computed in DuckDB.",null,0],
+["pill","→ Model.from_spec"]
+];
+(()=>{const s=document.getElementById("flow"),BX=40,BW=330,TX=400,TW=430,max=7,sc=TW/max;let y=8;const rows=[];
+const tb=document.getElementById("tbl");tb.innerHTML="<tr><th>Step</th><th class='n'>s at 168</th><th class='n'>s at 8760</th><th>Runs</th><th>Why slow</th></tr>";
+for(const d of D){if(d[0]==="lane"){if(y>10)y+=10;el(s,"text",{x:BX,y:y+14,class:"lane"},d[1]);y+=26;continue}
+if(d[0]==="pill"){const w=Math.min(BW,d[1].length*7+28);el(s,"rect",{x:BX+(BW-w)/2,y,width:w,height:24,rx:12,class:"pill"});el(s,"text",{x:BX+BW/2,y:y+16,"text-anchor":"middle",class:"t2"},d[1]);y+=24;if(d===D[D.length-1])continue;el(s,"line",{x1:BX+BW/2,x2:BX+BW/2,y1:y+2,y2:y+14,class:"arrow","marker-end":"url(#ah)"});y+=16;continue}
+const [,lab,a,b,pkg,runs,what,why,wr]=d,h=44;
+el(s,"rect",{x:BX,y,width:BW,height:h,rx:6,fill:"none",stroke:"var(--axis)"});
+el(s,"text",{x:BX+12,y:y+19,class:"b"},lab);el(s,"text",{x:BX+12,y:y+36,class:"t2"},`${pkg} · ${runs}`);
+if(wr){el(s,"rect",{x:BX+BW-36,y:y+8,width:26,height:16,rx:3,class:"wr"});el(s,"text",{x:BX+BW-23,y:y+20,"text-anchor":"middle",class:"wrt"},"WR")}
+const fx=Math.min(a,b),gr=Math.max(0,b-a),by=y+10,bh=24;
+const f=rbar(s,TX,by,fx*sc-(gr>0?1:0),bh,"var(--fixed)");if(gr>0.03)rbar(s,TX+fx*sc+1,by,Math.max(gr*sc-1,3),bh,"var(--grow)");
+const g=el(s,"rect",{x:BX,y,width:TX+TW-BX,height:h,fill:"transparent"});
+hover(g,`<b>${lab}</b>${b.toFixed(2)} s at 8760, ${a.toFixed(2)} s at 168 snapshots · ${runs}<br>${what}${why?"<br><br><i>Why slow:</i> "+why:""}`);
+el(s,"text",{x:TX+b*sc+8,y:by+17,class:"b"},b.toFixed(1)+" s");
+tb.insertAdjacentHTML("beforeend",`<tr><td>${lab}</td><td class='n'>${a.toFixed(2)}</td><td class='n'>${b.toFixed(2)}</td><td>${runs}</td><td>${why||""}</td></tr>`);
+y+=h;el(s,"line",{x1:BX+BW/2,x2:BX+BW/2,y1:y+2,y2:y+14,class:"arrow","marker-end":"url(#ah)"});y+=16}
+for(let v=0;v<=max;v++){const x=TX+v*sc;el(s,"line",{x1:x,x2:x,y1:30,y2:y,class:v?"grid":"axis"});s.insertBefore(s.lastChild,s.firstChild);el(s,"text",{x,y:y+14,"text-anchor":"middle",class:"t2"},v+(v===max?" s":""))}
+s.setAttribute("viewBox",`0 0 940 ${y+24}`)})();
+
+(()=>{const s=document.getElementById("cmp"),L=230,W=520;
+const M=[["SQL text per query","kB",26.5,4.4],["Operators in the plan","",271,28],["Optimiser time per query","ms",142,1.9],["Read all tables, tables()","s",12.7,3.0]];
+M.forEach(([n,u,a,b],i)=>{const y=8+i*72,sc=W/a;el(s,"text",{x:L-12,y:y+24,"text-anchor":"end",class:"b"},n);
+[[a,"var(--wr)","WorkingRecord"],[b,"var(--fixed)","Plain record"]].forEach(([v,c,k],j)=>{const by=y+6+j*26,r=rbar(s,L,by,Math.max(v*sc,3),20,c);hover(r,`<b>${n}</b>${k}: ${v} ${u}`);el(s,"text",{x:L+Math.max(v*sc,3)+8,y:by+15},`${v} ${u}`)});
+el(s,"text",{x:920,y:y+30,class:"b","text-anchor":"end"},`${(a/b).toFixed(0)} times`)});
+s.setAttribute("viewBox",`0 0 940 ${8+M.length*72}`)})();
+</script>
+</body>
+</html>
